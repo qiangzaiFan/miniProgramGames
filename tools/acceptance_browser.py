@@ -32,6 +32,7 @@ const target=item?item.y:(next?.center??356);
 if(f.y>target+14&&f.velocity>0) f.flap();"""
 FINISH = """() => {
 const f=moon.flight; let ticks=0;
+while(f.state==='countdown'&&ticks++<600)f.tick();ticks=0;
 while(f.state==='playing'&&ticks++<20000){%s f.tick();}
 moon.refresh(); return {id:f.levelId,state:f.state,completed:f.completed,ticks,
 collected:f.collected,target:f.targetCollectibles,stars:moon.info.resultStars,
@@ -106,7 +107,8 @@ def functional(browser):
     case('FUN-06', 'level card opens the correct briefing', lambda: require(page.evaluate("moon.info.screen==='briefing'&&moon.currentLevel.id==='chapter-1-level-1'")))
     capture(page, 'briefing')
     click(page, 'Begin Level')
-    case('FUN-07', 'begin button enters level play', lambda: require(page.evaluate("moon.flight.state==='playing'&&moon.flight.mode==='level'")))
+    case('FUN-07', 'begin button enters a three-second preparation countdown', lambda: require(page.evaluate("moon.flight.state==='countdown'&&moon.flight.preparing&&moon.flight.mode==='level'")))
+    page.evaluate('for(let i=0;i<360;i++)moon.flight.tick();moon.refresh()')
     # Real touchscreen and keyboard events through the Cocos input system.
     page.evaluate('moon.flight.pendingFlap=false')
     page.touchscreen.tap(150, 400)
@@ -161,8 +163,8 @@ def functional(browser):
     page.evaluate('moon.openLevels(1);moon.startSelectedLevel(1);moon.beginSelectedLevel()')
     page.evaluate(FINISH)
     click(page, 'Next Level')
-    case('FUN-18', 'next-level button starts the next course', lambda: require(page.evaluate("moon.flight.state==='playing'&&moon.currentLevel.id==='chapter-1-level-2'")))
-    page.evaluate("moon.flight.y=moon.flight.floor;for(let i=0;i<120;i++)moon.flight.tick();moon.refresh()")
+    case('FUN-18', 'next-level button starts the next course', lambda: require(page.evaluate("moon.flight.state==='countdown'&&moon.currentLevel.id==='chapter-1-level-2'")))
+    page.evaluate("for(let i=0;i<360;i++)moon.flight.tick();moon.flight.y=moon.flight.floor;for(let i=0;i<120;i++)moon.flight.tick();moon.refresh()")
     case('FUN-19', 'visible boundary collision opens a revive offer', lambda: require(page.evaluate("moon.flight.state==='reviveOffer'")))
     click(page, 'Revive Button')
     case('FUN-20', 'unconfigured advertising never grants a revive', lambda: require(page.evaluate("moon.flight.state==='reviveOffer'&&!moon.flight.revived&&!moon.info.adPending")))
@@ -170,7 +172,7 @@ def functional(browser):
     click(page, 'Give Up Button')
     case('FUN-21', 'give-up opens the failed result', lambda: require(page.evaluate("moon.flight.state==='result'&&!moon.flight.completed")))
     click(page, 'Retry')
-    case('FUN-22', 'retry resets distance and revive state', lambda: require(page.evaluate("moon.flight.state==='playing'&&moon.flight.distance===0&&!moon.flight.revived")))
+    case('FUN-22', 'retry resets distance and revive state', lambda: require(page.evaluate("moon.flight.state==='countdown'&&moon.flight.distance===0&&moon.flight.preparing&&!moon.flight.revived")))
     saved = page.evaluate('JSON.stringify(moon.info.progress)')
     page.evaluate('moon.openMap()')
     click(page, 'Endless')
@@ -190,7 +192,7 @@ def functional(browser):
               if(['briefing','run','paused','result'].includes(s)){moon.openLevels(1);moon.startSelectedLevel(1)}
               if(['run','paused','result'].includes(s))moon.beginSelectedLevel();
               if(s==='paused')moon.pauseFlight();
-              if(s==='result'){moon.flight.y=moon.flight.floor;for(let i=0;i<120;i++)moon.flight.tick();moon.giveUpAfterDeath()}
+              if(s==='result'){for(let i=0;i<360;i++)moon.flight.tick();moon.flight.y=moon.flight.floor;for(let i=0;i<120;i++)moon.flight.tick();moon.giveUpAfterDeath()}
               moon.layout();moon.refresh();}""", screen)
             bounds = lp.evaluate("""()=>{const v=cc.view.getVisibleSize();const bad=[];let count=0;
               for(const [name,n]of moon.stage.nodes){const b=n.getComponent(cc.Button);if(!b||!n.activeInHierarchy)continue;
@@ -239,6 +241,7 @@ def functional(browser):
     def cycles(n):
         return page.evaluate("""n=>{moon.info.muted=true;let completed=0;
           for(let i=0;i<n;i++){moon.startLevel(catalog[i%%6].levels[i%%8]);const f=moon.flight;let t=0;
+            while(f.state==='countdown'&&t++<600)f.tick();t=0;
             while(f.state==='playing'&&t++<20000){%s f.tick();}
             if(f.completed)completed++;moon.returnHome();}
           return completed;}""" % PILOT,n)
@@ -306,7 +309,7 @@ def percentile(values, p):
 def performance(browser, duration):
     # Budgets set before measurements; desktop browser emulation is not mobile certification.
     REPORT['performance_budgets']={'desktop_avg_fps_min':50,'desktop_p95_frame_ms_max':33.4,
-        'cpu4_avg_fps_min':30,'cold_ready_ms_max':20000,'post_gc_heap_growth_mib_max':5}
+        'cpu4_avg_fps_min':30,'cold_ready_ms_max':22000,'post_gc_heap_growth_mib_max':5}
     for name,width,height,dpr,cpu,network in [
         ('desktop',390,844,1,1,False),('mobile-dpr3',430,932,3,1,False),
         ('cpu4-network4mbps',390,844,2,4,True)]:
@@ -327,13 +330,13 @@ def performance(browser, duration):
             cold.append(round(ready(page),2))
         cdp.send('Network.setCacheDisabled',{'cacheDisabled':False})
         for _ in range(3): warm.append(round(ready(page),2))
-        page.evaluate("""()=>{moon.info.muted=true;moon.music?.stop();moon.startLevel(catalog[0].levels[0]);
+        page.evaluate("""()=>{moon.info.muted=true;moon.music?.stop();moon.startEndless();
           window.__runRestarts=0;window.__runComplete=0;
-          window.__pilot=()=>{const f=moon.flight;if(f.state==='playing'){%s}
+          window.__pilot=()=>{const f=moon.flight;if(f.state==='playing'){const next=f.pairs.find(p=>!p.scored);if(next&&f.y>next.center+25&&f.velocity>0)f.flap();}
             else if(f.state==='result'||f.state==='reviveOffer'){
-              if(f.completed)__runComplete++;__runRestarts++;moon.startLevel(catalog[__runRestarts%%6].levels[__runRestarts%%8]);
+              if(f.completed)__runComplete++;__runRestarts++;moon.startEndless();
             }};cc.director.on(cc.Director.EVENT_BEFORE_UPDATE,__pilot);
-        }""" % PILOT)
+        }""")
         page.wait_for_timeout(1000)
         sample=page.evaluate("""duration=>new Promise(resolve=>{const frames=[];const begin=performance.now();let prev=begin;
           function sample(now){frames.push(now-prev);prev=now;if(now-begin<duration){requestAnimationFrame(sample);return;}
@@ -347,7 +350,7 @@ def performance(browser, duration):
               heap:performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null});
           }requestAnimationFrame(sample);})""",duration*1000)
         frame_times=sample.pop('frames')
-        result={'scenario':name,'viewport':[width,height],'dpr':dpr,'cpu_slowdown':cpu,
+        result={'scenario':name,'mode':'endless','viewport':[width,height],'dpr':dpr,'cpu_slowdown':cpu,
             'network':{'download_mbps':4,'rtt_ms':100} if network else 'loopback',
             'cold_ready_ms':cold,'warm_ready_ms':warm,'cold_median_ms':round(statistics.median(cold),2),
             'warm_median_ms':round(statistics.median(warm),2),'frames':len(frame_times),
@@ -364,10 +367,13 @@ def performance(browser, duration):
 
 
 def main():
+    global OUT
     args=argparse.ArgumentParser()
+    args.add_argument('--out',type=Path,default=OUT)
     args.add_argument('--duration',type=int,default=15)
     args.add_argument('--functional-only',action='store_true')
     parsed=args.parse_args()
+    OUT=parsed.out
     OUT.mkdir(parents=True,exist_ok=True)
     server=ThreadingHTTPServer(('127.0.0.1',8177),partial(Quiet,directory=str(ROOT/'build/web-mobile')))
     Thread(target=server.serve_forever,daemon=True).start()

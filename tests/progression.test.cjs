@@ -4,6 +4,7 @@ const { Flight, HEIGHT, PLAYER_X, RADIUS } = require('../assets/scripts/Flight.t
 const { LEVEL_CATALOG, getLevel, isChapterUnlocked } = require('../assets/scripts/LevelCatalog.ts');
 const { ProgressStore, emptyProgress } = require('../assets/scripts/ProgressStore.ts');
 const { RewardedAdService } = require('../assets/scripts/RewardedAdService.ts');
+const { createDeviceStorage } = require('../assets/scripts/DeviceStorage.ts');
 
 function memoryStorage(initial) {
   const values = new Map(Object.entries(initial || {}));
@@ -113,6 +114,55 @@ test('a rewarded revive restores the last safe checkpoint and grants one protect
   assert.ok(events.includes('result'));
 });
 
+test('endless ad revive keeps all earned points, restores the course and is limited to once per run', () => {
+  const events = [];
+  const flight = new Flight((event) => events.push(event));
+  flight.setBounds(-65, HEIGHT + 65);
+  flight.start(91265);
+  for (let tick = 0; tick < 30000 && flight.state === 'playing' && flight.score < 14; tick++) {
+    const next = flight.pairs.find((pair) => !pair.scored);
+    if (flight.y > next.center + 25 && flight.velocity > 0) flight.flap();
+    flight.tick();
+  }
+  assert.equal(flight.score, 14);
+  const checkpoint = flight.checkpoint;
+  const bag = flight.bag.map((pair) => ({ ...pair }));
+  const pairs = flight.pairs.map((pair) => ({ ...pair }));
+  flight.y = flight.floor;
+  for (let i = 0; i < 60; i++) flight.tick();
+  assert.equal(flight.state, 'reviveOffer');
+  assert.equal(flight.score, 14);
+  assert.equal(flight.revive(), true);
+  assert.equal(flight.score, 14);
+  assert.equal(flight.distance, checkpoint.distance);
+  assert.deepEqual(flight.bag, bag);
+  assert.deepEqual(flight.pairs, pairs);
+  assert.equal(flight.state, 'countdown');
+  for (let i = 0; i < 240; i++) flight.tick();
+  assert.equal(flight.state, 'playing');
+  assert.equal(flight.invincibleTime, 2);
+  for (let tick = 0; tick < 10000 && flight.state === 'playing' && flight.score < 16; tick++) {
+    const next = flight.pairs.find((pair) => !pair.scored);
+    if (flight.y > next.center + 25 && flight.velocity > 0) flight.flap();
+    flight.tick();
+  }
+  assert.equal(flight.score, 16, 'after a revive, normal scoring and obstacle spawning continue');
+  flight.invincibleTime = 0;
+  flight.y = flight.floor;
+  for (let i = 0; i < 60; i++) flight.tick();
+  assert.equal(flight.state, 'result');
+  assert.equal(flight.revive(), false);
+  assert.equal(events.filter((event) => event === 'reviveOffer').length, 1);
+  assert.equal(events.filter((event) => event === 'revive').length, 1);
+  flight.start(7);
+  assert.equal(flight.revived, false);
+  flight.y = flight.floor;
+  for (let i = 0; i < 60; i++) flight.tick();
+  assert.equal(flight.state, 'reviveOffer');
+  assert.equal(flight.revive(), true, 'death before earning a point also has a safe initial checkpoint');
+  assert.equal(flight.score, 0);
+});
+
 test('progress keeps the highest star result and migrates malformed storage', () => {
   const storage = memoryStorage({ 'change-wont-fly-progress-v2': '{bad json' });
   const store = new ProgressStore(storage);
@@ -132,6 +182,71 @@ test('rewarded ads fail closed when no ad unit is configured', async () => {
   const service = new RewardedAdService('');
   assert.deepEqual(await service.preload(), false);
   assert.deepEqual(await service.show(), { granted: false, reason: 'unavailable' });
+});
+
+test('level preparation freezes the whole course for three seconds, ignores taps and lifts at takeoff', () => {
+  const f = new Flight();
+  f.startLevel(getLevel('chapter-1-level-1'), 3);
+  const snapshot = () => JSON.stringify([f.y, f.distance, f.elapsed, f.score, f.pairs, f.collectibles]);
+  const before = snapshot();
+  f.pendingFlap = false;
+  for (let i = 0; i < 359; i++) { f.flap(); f.tick(); }
+  assert.equal(f.state, 'countdown');
+  assert.equal(Math.ceil(f.countdown), 1);
+  assert.equal(f.pendingFlap, false);
+  assert.equal(snapshot(), before);
+  f.tick();
+  assert.equal(f.state, 'playing');
+  assert.equal(f.preparing, false);
+  assert.equal(snapshot(), before);
+  f.tick();
+  assert.ok(f.y < HEIGHT / 2);
+  assert.ok(f.distance > 0);
+  f.startLevel(getLevel('chapter-1-level-2'), 3);
+  f.pause(); f.resume();
+  for (let i = 0; i < 360; i++) f.tick();
+  f.tick();
+  assert.ok(f.velocity < 0, 'backgrounding during preparation keeps the takeoff impulse');
+});
+
+test('device storage uses browser persistence and native WeChat storage including object saves', () => {
+  const browser = memoryStorage();
+  const first = getLevel('chapter-1-level-1');
+  new ProgressStore(createDeviceStorage(browser)).recordLevel(first, 3, 4);
+  assert.equal(new ProgressStore(createDeviceStorage(browser)).load().unlockedLevel, 2);
+  const native = new Map();
+  global.wx = { getStorageSync: key => native.get(key), setStorageSync: (key, value) => native.set(key, value), removeStorageSync: key => native.delete(key) };
+  try {
+    const storage = createDeviceStorage({ getItem() { throw Error('wrong storage'); }, setItem() { throw Error('wrong storage'); } });
+    assert.equal(storage.getItem('absent'), null);
+    new ProgressStore(storage).recordLevel(first, 3, 4);
+    native.set('change-wont-fly-progress-v2', JSON.parse(native.get('change-wont-fly-progress-v2')));
+    const loaded = new ProgressStore(createDeviceStorage(browser)).load();
+    assert.equal(loaded.totalStars, 3);
+    assert.equal(loaded.unlockedLevel, 2);
+    assert.equal(loaded.levelStars[first.id], 3);
+    storage.removeItem('change-wont-fly-progress-v2');
+    assert.equal(native.has('change-wont-fly-progress-v2'), false);
+  } finally { delete global.wx; }
+});
+
+test('failed and stale storage reads retain cleared levels for this session and report write failures', () => {
+  let raw = JSON.stringify(emptyProgress()), fail = true;
+  const store = new ProgressStore({ getItem() { return raw; }, setItem(_, value) { if (fail) throw Error('quota'); raw = value; } });
+  store.recordLevel(getLevel('chapter-1-level-1'), 3, 4);
+  assert.equal(store.lastSaveSucceeded, false);
+  const p = store.recordLevel(getLevel('chapter-1-level-2'), 2, 1);
+  assert.equal(p.totalStars, 5);
+  assert.equal(p.unlockedLevel, 3);
+  assert.equal(p.moonlight, 5);
+  p.levelStars['chapter-1-level-1'] = 0;
+  assert.equal(store.load().levelStars['chapter-1-level-1'], 3, 'callers cannot mutate the session backup');
+  fail = false;
+  store.recordLevel(getLevel('chapter-1-level-2'), 1, 0);
+  assert.equal(store.lastSaveSucceeded, true);
+  const reloaded = new ProgressStore({ getItem() { return raw; }, setItem() {} }).load();
+  assert.equal(reloaded.totalStars, 5);
+  assert.equal(reloaded.unlockedLevel, 3);
 });
 
 test('rewarded ads grant only a completed video and remove per-show listeners after cancellation', async () => {

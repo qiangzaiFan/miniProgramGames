@@ -10,15 +10,20 @@ import { getChapter } from './LevelCatalog';
 import type { LevelDefinition } from './LevelCatalog';
 import { ProgressStore } from './ProgressStore';
 import { RewardedAdService } from './RewardedAdService';
+import { createDeviceStorage } from './DeviceStorage';
 
 const { ccclass, property } = _decorator;
 const SAVE_KEY = 'change-wont-fly-v1';
+const deviceStorage = createDeviceStorage({
+  getItem: (key) => sys.localStorage.getItem(key),
+  setItem: (key, value) => sys.localStorage.setItem(key, value),
+});
 
 interface SavedGame { best: number; muted: boolean }
 
 function readSave(): SavedGame {
   try {
-    const raw = sys.localStorage.getItem(SAVE_KEY);
+    const raw = deviceStorage.getItem(SAVE_KEY);
     const saved = typeof raw === 'string' ? JSON.parse(raw) : raw;
     return {
       best: Number.isSafeInteger(saved?.best) && saved.best > 0 ? saved.best : 0,
@@ -68,10 +73,7 @@ export class MoonFlight extends Component {
   rewardedVideoAdUnitId = '';
 
   private readonly flight = new Flight((event, score) => this.onFlightEvent(event, score));
-  private readonly progressStore = new ProgressStore({
-    getItem: (key) => sys.localStorage.getItem(key),
-    setItem: (key, value) => sys.localStorage.setItem(key, value),
-  });
+  private readonly progressStore = new ProgressStore(deviceStorage);
   private readonly info: Presentation = {
     screen: 'home',
     best: 0,
@@ -85,9 +87,10 @@ export class MoonFlight extends Component {
     resultStars: 0,
     resultCompleted: false,
     reviveVisible: false,
-    reviveHint: '看完视频，可从最近的月光驿站继续',
+    reviveHint: '完整观看广告，从月光驿站继续',
     adPending: false,
     startupProgress: (globalThis as { __moonStartupProgress?: number }).__moonStartupProgress ?? 0,
+    progressSaved: true,
   };
   private readonly buttons = new Map<Node, () => void>();
   private stage?: MoonStage;
@@ -156,23 +159,29 @@ export class MoonFlight extends Component {
       });
       setProgress(0.74);
       let finished = 0;
+      const paths = ['map-overview', 'chapter-1-scene',
+        ...Array.from({ length: 6 }, (_, index) => 'chapter-' + (index + 1)),
+        ...Array.from({ length: 6 }, (_, index) => 'hazard-' + (index + 1)), 'level-previews',
+        ...Array.from({ length: 6 }, (_, index) => 'endless-' + (index + 1))];
       const load = (path: string) => new Promise<SpriteFrame>((resolve, reject) => {
         bundle.load(path + '/spriteFrame', SpriteFrame, (error, value) => {
           if (error) { reject(error); return; }
-          setProgress(0.74 + 0.25 * (++finished / 14));
+          setProgress(0.74 + 0.25 * (++finished / paths.length));
           resolve(value);
         });
       });
-      const frames = await Promise.all([
-        load('map-overview'), load('chapter-1-scene'),
-        ...Array.from({ length: 6 }, (_, index) => load('chapter-' + (index + 1))),
-        ...Array.from({ length: 6 }, (_, index) => load('hazard-' + (index + 1))),
-      ]);
+      const frames = await Promise.all(paths.map(load));
       if (!this.isValid) return;
       setProgress(1);
-      await new Promise<void>((resolve) => director.once(Director.EVENT_AFTER_DRAW, () => resolve()));
+      await new Promise<void>((resolve) => {
+        const timeout = setTimeout(resolve, 250);
+        director.once(Director.EVENT_AFTER_DRAW, () => {
+          clearTimeout(timeout);
+          resolve();
+        });
+      });
       if (!this.isValid) return;
-      this.stage!.setArtwork({ map: frames[0], scene: frames[1], emblems: frames.slice(2, 8), hazards: frames.slice(8, 14) });
+      this.stage!.setArtwork({ map: frames[0], scene: frames[1], emblems: frames.slice(2, 8), hazards: frames.slice(8, 14), levelPreviews: frames[14], endlessHazards: frames.slice(15, 21) });
       this.artworkReady = true;
       this.layout();
       this.refresh();
@@ -185,6 +194,7 @@ export class MoonFlight extends Component {
 
   onDestroy() {
     this.adService?.dispose();
+    this.stage?.dispose();
     this.stage?.node('Touch Surface').off(Node.EventType.TOUCH_START, this.tapFlight, this);
     for (const [node, action] of this.buttons) node.off(Button.EventType.CLICK, action, this);
     input.off(Input.EventType.KEY_DOWN, this.keyDown, this);
@@ -222,7 +232,7 @@ export class MoonFlight extends Component {
   private save() {
     const { best, muted } = this.info;
     try {
-      sys.localStorage.setItem(SAVE_KEY, JSON.stringify({ best, muted }));
+      deviceStorage.setItem(SAVE_KEY, JSON.stringify({ best, muted }));
     } catch {
       // Keep the current session playable even if storage is disabled.
     }
@@ -282,11 +292,8 @@ export class MoonFlight extends Component {
     this.info.reviveVisible = false;
     this.info.record = false;
     this.info.scoreFlash = 0;
-    this.flight.startLevel(level);
-    if (!this.info.muted) {
-      this.music?.stop();
-      this.music?.play();
-    }
+    this.flight.startLevel(level, 3);
+    this.music?.stop();
     this.refresh();
   }
 
@@ -361,14 +368,16 @@ export class MoonFlight extends Component {
 
   private onFlightEvent(event: FlightEvent, score?: number) {
     if (event === 'score') this.info.scoreFlash = 0.6;
-    if ((event === 'result' || event === 'complete') && score !== undefined && score > this.info.best) {
+    if ((event === 'result' || event === 'complete' || event === 'reviveOffer') && score !== undefined && score > this.info.best) {
       this.info.best = score;
       this.info.record = true;
       this.save();
     }
     if (event === 'reviveOffer') {
       this.info.reviveVisible = true;
-      this.info.reviveHint = '看完视频，可从最近的月光驿站继续';
+      this.info.reviveHint = this.flight.mode === 'endless'
+        ? '完整观看广告，保留 ' + this.flight.score + ' 分继续飞行\n每局可复活一次'
+        : '完整观看广告，从月光驿站继续\n每局可复活一次';
       this.music?.pause();
       this.refresh();
     }
@@ -382,6 +391,7 @@ export class MoonFlight extends Component {
       const stars = this.calculateStars(this.currentLevel);
       this.info.resultStars = stars;
       this.info.progress = this.progressStore.recordLevel(this.currentLevel, stars, this.flight.collected);
+      this.info.progressSaved = this.progressStore.lastSaveSucceeded;
       this.info.reviveVisible = false;
       this.refresh();
     }
@@ -394,7 +404,7 @@ export class MoonFlight extends Component {
     if (!this.info.reviveVisible || this.flight.state !== 'reviveOffer' || this.reviveRequestPending) return;
     this.reviveRequestPending = true;
     this.info.adPending = true;
-    this.info.reviveHint = '正在准备视频…';
+    this.info.reviveHint = '正在准备广告…';
     this.refresh();
     let result;
     try { result = await this.adService?.show(); }
@@ -403,9 +413,10 @@ export class MoonFlight extends Component {
     if (!this.isValid || this.flight.state !== 'reviveOffer') return;
     if (result?.granted) this.flight.revive();
     else {
+      const end = this.flight.mode === 'endless' ? '本局' : '本关';
       this.info.reviveHint = result?.reason === 'cancelled'
-        ? '视频未看完，可重试或结束本关'
-        : '视频暂不可用，可重试或结束本关';
+        ? '广告未看完，可重试或结束' + end
+        : '广告暂不可用，可重试或结束' + end;
       this.refresh();
     }
   }

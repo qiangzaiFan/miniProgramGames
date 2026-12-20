@@ -1,0 +1,4424 @@
+{
+  "cases": [
+    {
+      "id": "FUN-01",
+      "title": "cold startup reaches home with a complete numeric progress",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-02",
+      "title": "physical click opens chapter map",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-03",
+      "title": "locked chapter cannot open by clicking",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-04",
+      "title": "chapter card opens the eight-level route",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-05",
+      "title": "locked level cannot start by clicking",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-06",
+      "title": "level card opens the correct briefing",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-07",
+      "title": "begin button enters a three-second preparation countdown",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-08",
+      "title": "touch input queues an upward flap",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-09",
+      "title": "keyboard input queues an upward flap",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-10",
+      "title": "pause freezes physics for repeated advances",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-11",
+      "title": "sound toggle updates stored preference",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-12",
+      "title": "resume starts a countdown and blocks early flight",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-13",
+      "title": "background event pauses; foreground keeps a manual resume",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-14",
+      "title": "return home resets the current run",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-15",
+      "title": "all 48 controller-driven levels naturally complete at three stars",
+      "status": "PASS",
+      "detail": {
+        "completed": 48,
+        "stars": 144
+      }
+    },
+    {
+      "id": "FUN-16",
+      "title": "chapter transitions and the final chapter return correctly",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-17",
+      "title": "all results persist with 144 stars and final sentinel 49",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-26",
+      "title": "Creator-compiled save normalization keeps valid string skins",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-18",
+      "title": "next-level button starts the next course",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-19",
+      "title": "visible boundary collision opens a revive offer",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-20",
+      "title": "unconfigured advertising never grants a revive",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-21",
+      "title": "give-up opens the failed result",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-22",
+      "title": "retry resets distance and revive state",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-23",
+      "title": "endless has its own mode and does not change chapter progress",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "UI-01",
+      "title": "active button bounds remain visible at five viewport/DPR combinations",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "UI-02",
+      "title": "button text uses at least 4.5:1 opaque-fill contrast",
+      "status": "PASS",
+      "detail": {
+        "primary": 7.12,
+        "secondary": 7.29,
+        "disabled": 6.01,
+        "chapter": 10.44,
+        "level-1": 6.3,
+        "level-2": 5.81,
+        "level-3": 7.08,
+        "level-4": 7.58,
+        "level-5": 5.64,
+        "level-6": 8.78
+      }
+    },
+    {
+      "id": "UI-03",
+      "title": "bundled font covers all labels observed across 48 courses",
+      "status": "PASS",
+      "detail": {
+        "observed_characters": 290,
+        "missing": []
+      }
+    },
+    {
+      "id": "FUN-24",
+      "title": "reload retains all stars, final unlock and mute preference",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "STA-01",
+      "title": "200 full-course restart cycles complete without scene node growth",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "STA-02",
+      "title": "collected JS heap grows by less than 5 MiB after 200 cycles",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-25",
+      "title": "normal session emits no uncaught JavaScript exception",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "ERR-01",
+      "title": "art bundle failure gives a hint and does not expose a false ready state",
+      "status": "PASS",
+      "detail": {
+        "ready": false,
+        "progress": 0.6,
+        "hint": "画卷载入失败，请重新打开小游戏",
+        "startActive": false
+      }
+    },
+    {
+      "id": "ERR-02",
+      "title": "denied storage allows startup and full-course completion in the current session",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "ERR-03",
+      "title": "Creator-compiled store bounds corrupted values and filters invalid IDs/skins",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "PERF-desktop",
+      "title": "real rendering performance meets the declared browser budget",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "PERF-mobile-dpr3",
+      "title": "real rendering performance meets the declared browser budget",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "PERF-cpu4-network4mbps",
+      "title": "real rendering performance meets the declared browser budget",
+      "status": "PASS",
+      "detail": true
+    }
+  ],
+  "levels": [
+    {
+      "id": "chapter-1-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 1690,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 2520.9166666666365,
+      "finish": 2520
+    },
+    {
+      "id": "chapter-1-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 1777,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 2650.691666666647,
+      "finish": 2650
+    },
+    {
+      "id": "chapter-1-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 1864,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 2780.4666666666576,
+      "finish": 2780
+    },
+    {
+      "id": "chapter-1-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 1951,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 2910.241666666668,
+      "finish": 2910
+    },
+    {
+      "id": "chapter-1-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 2038,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3040.0166666666787,
+      "finish": 3040
+    },
+    {
+      "id": "chapter-1-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 2126,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3171.283333333356,
+      "finish": 3170
+    },
+    {
+      "id": "chapter-1-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 2213,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3301.0583333333666,
+      "finish": 3300
+    },
+    {
+      "id": "chapter-1-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 2300,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3430.833333333377,
+      "finish": 3430
+    },
+    {
+      "id": "chapter-2-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 1764,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 2660.7000000000185,
+      "finish": 2660
+    },
+    {
+      "id": "chapter-2-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 1850,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 2790.4166666666747,
+      "finish": 2790
+    },
+    {
+      "id": "chapter-2-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 1936,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 2920.133333333331,
+      "finish": 2920
+    },
+    {
+      "id": "chapter-2-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 2023,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3051.3583333333204,
+      "finish": 3050
+    },
+    {
+      "id": "chapter-2-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 2109,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3181.0749999999766,
+      "finish": 3180
+    },
+    {
+      "id": "chapter-2-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 2195,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3310.791666666633,
+      "finish": 3310
+    },
+    {
+      "id": "chapter-2-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 2281,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3440.508333333289,
+      "finish": 3440
+    },
+    {
+      "id": "chapter-2-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 2367,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3570.2249999999453,
+      "finish": 3570
+    },
+    {
+      "id": "chapter-3-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 1837,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 2801.425000000095,
+      "finish": 2800
+    },
+    {
+      "id": "chapter-3-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 1922,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 2931.050000000103,
+      "finish": 2930
+    },
+    {
+      "id": "chapter-3-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 2007,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3060.6750000001107,
+      "finish": 3060
+    },
+    {
+      "id": "chapter-3-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 2092,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3190.3000000001184,
+      "finish": 3190
+    },
+    {
+      "id": "chapter-3-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 2178,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3321.4500000001262,
+      "finish": 3320
+    },
+    {
+      "id": "chapter-3-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 2263,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3451.075000000134,
+      "finish": 3450
+    },
+    {
+      "id": "chapter-3-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 2348,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3580.7000000001417,
+      "finish": 3580
+    },
+    {
+      "id": "chapter-3-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 2433,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3710.3250000001494,
+      "finish": 3710
+    },
+    {
+      "id": "chapter-4-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 1908,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 2941.4999999999523,
+      "finish": 2940
+    },
+    {
+      "id": "chapter-4-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 1992,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3070.9999999999395,
+      "finish": 3070
+    },
+    {
+      "id": "chapter-4-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 2076,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3200.499999999927,
+      "finish": 3200
+    },
+    {
+      "id": "chapter-4-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 2161,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3331.5416666665806,
+      "finish": 3330
+    },
+    {
+      "id": "chapter-4-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 2245,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3461.041666666568,
+      "finish": 3460
+    },
+    {
+      "id": "chapter-4-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 2329,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3590.541666666555,
+      "finish": 3590
+    },
+    {
+      "id": "chapter-4-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 2413,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3720.0416666665424,
+      "finish": 3720
+    },
+    {
+      "id": "chapter-4-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 2498,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3851.083333333196,
+      "finish": 3850
+    },
+    {
+      "id": "chapter-5-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 1977,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3080.8250000000635,
+      "finish": 3080
+    },
+    {
+      "id": "chapter-5-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 2060,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3210.166666666735,
+      "finish": 3210
+    },
+    {
+      "id": "chapter-5-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 2144,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3341.0666666667403,
+      "finish": 3340
+    },
+    {
+      "id": "chapter-5-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 2227,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3470.408333333412,
+      "finish": 3470
+    },
+    {
+      "id": "chapter-5-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 2311,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3601.308333333417,
+      "finish": 3600
+    },
+    {
+      "id": "chapter-5-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 2394,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3730.6500000000888,
+      "finish": 3730
+    },
+    {
+      "id": "chapter-5-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 2478,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3861.550000000094,
+      "finish": 3860
+    },
+    {
+      "id": "chapter-5-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 2561,
+      "collected": 2,
+      "target": 2,
+      "stars": 3,
+      "score": 8,
+      "distance": 3990.8916666667656,
+      "finish": 3990
+    },
+    {
+      "id": "chapter-6-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 2045,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3220.8749999999063,
+      "finish": 3220
+    },
+    {
+      "id": "chapter-6-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 2127,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3350.0249999998914,
+      "finish": 3350
+    },
+    {
+      "id": "chapter-6-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 2210,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3480.7499999998763,
+      "finish": 3480
+    },
+    {
+      "id": "chapter-6-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 2293,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3611.474999999861,
+      "finish": 3610
+    },
+    {
+      "id": "chapter-6-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 2375,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3740.6249999998463,
+      "finish": 3740
+    },
+    {
+      "id": "chapter-6-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 2458,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 3871.349999999831,
+      "finish": 3870
+    },
+    {
+      "id": "chapter-6-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 2540,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 4000.4999999998163,
+      "finish": 4000
+    },
+    {
+      "id": "chapter-6-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 2623,
+      "collected": 0,
+      "target": 0,
+      "stars": 3,
+      "score": 8,
+      "distance": 4131.224999999801,
+      "finish": 4130
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "dpr": 1,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 0,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 0,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "dpr": 3,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 0,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 0,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 1,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 0,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    }
+  ],
+  "performance": [
+    {
+      "scenario": "desktop",
+      "mode": "endless",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cpu_slowdown": 1,
+      "network": "loopback",
+      "cold_ready_ms": [
+        656.1,
+        542.5,
+        561.6
+      ],
+      "warm_ready_ms": [
+        445.3,
+        413.8,
+        448.4
+      ],
+      "cold_median_ms": 561.6,
+      "warm_median_ms": 445.3,
+      "frames": 901,
+      "avg_fps": 60.0,
+      "p50_frame_ms": 16.7,
+      "p95_frame_ms": 16.8,
+      "p99_frame_ms": 16.8,
+      "max_frame_ms": 16.9,
+      "frames_over_50ms": 0,
+      "frames_over_100ms": 0,
+      "elapsed": 15016.599999997765,
+      "longTasks": [],
+      "restarts": 0,
+      "completed": 0,
+      "state": "playing",
+      "distance": 2551.8645833333053,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resources": [
+        {
+          "name": "/style.css",
+          "bytes": 0,
+          "encoded": 1283,
+          "duration": 0
+        },
+        {
+          "name": "/src/polyfills.bundle.js",
+          "bytes": 0,
+          "encoded": 14750,
+          "duration": 0
+        },
+        {
+          "name": "/src/system.bundle.js",
+          "bytes": 0,
+          "encoded": 12259,
+          "duration": 0
+        },
+        {
+          "name": "/src/import-map.json",
+          "bytes": 0,
+          "encoded": 40,
+          "duration": 0.5
+        },
+        {
+          "name": "/index.js",
+          "bytes": 0,
+          "encoded": 818,
+          "duration": 0
+        },
+        {
+          "name": "/application.js",
+          "bytes": 0,
+          "encoded": 3302,
+          "duration": 0
+        },
+        {
+          "name": "/cocos-js/cc.js",
+          "bytes": 0,
+          "encoded": 1561517,
+          "duration": 0
+        },
+        {
+          "name": "/src/settings.json",
+          "bytes": 0,
+          "encoded": 1726,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/src/effect.bin",
+          "bytes": 0,
+          "encoded": 5755,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/src/chunks/bundle.js",
+          "bytes": 0,
+          "encoded": 10116,
+          "duration": 0
+        },
+        {
+          "name": "/assets/internal/config.json",
+          "bytes": 0,
+          "encoded": 1849,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/internal/index.js",
+          "bytes": 0,
+          "encoded": 45110,
+          "duration": 0
+        },
+        {
+          "name": "/assets/internal/import/0e/0e107f583.json",
+          "bytes": 0,
+          "encoded": 175539,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/config.json",
+          "bytes": 0,
+          "encoded": 4999,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/index.js",
+          "bytes": 0,
+          "encoded": 73650,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/import/08/082876959.json",
+          "bytes": 0,
+          "encoded": 44207,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/03/03f798cfb.json",
+          "bytes": 0,
+          "encoded": 1968,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/3b/3b4690ca-53ac-49cf-8891-b4c180b22283/NotoSansSC-MoonUI.ttf",
+          "bytes": 0,
+          "encoded": 190896,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/f5/f53ff8e8-e458-4ac8-92b5-c65c30fec85d.mp3",
+          "bytes": 0,
+          "encoded": 1436,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/main/native/a8/a8d7b19e-6370-4102-bcef-b4678271a792.mp3",
+          "bytes": 0,
+          "encoded": 2516,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/native/58/58a37de1-a50f-45e6-95f9-528c74b77f82.mp3",
+          "bytes": 0,
+          "encoded": 2276,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/35/35a64afd-668f-4d63-a2db-8badb03c235f.mp3",
+          "bytes": 0,
+          "encoded": 122924,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/import/c3/c399da9f-04b4-5696-b575-a89d47e847e2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/main/import/a5/a585510c-56b7-4feb-8db3-ca0c65ccf147.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/73/7329ca20-b752-4a63-80d1-2c0382be6808.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/import/a0/a01043fa-3fc0-4065-9153-8508f82ae876.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/import/5d/5db3f4e7-f309-4994-8182-19591d8023e2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/main/import/f4/f475fa1f-33b7-48a5-8f93-b2fbeb95dfb5.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/assets/main/import/14/14edef1e-5eb2-45a6-9b12-e04ce29a8def.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.0999999977648258
+        },
+        {
+          "name": "/assets/main/import/d9/d96e0d42-70d7-4f14-bf44-e2dfa8da9c8e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/b7/b7250e6f-773d-48ad-90df-b383cb5632c9.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.5
+        },
+        {
+          "name": "/assets/main/import/8b/8b047316-bb28-4afd-803d-091bbedc649c.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/d3/d3fce2e9-444b-4d25-9240-f4ca3faf2149.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/main/import/f9/f9c7161f-d370-47be-9914-c6ef77617667.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.100000001490116
+        },
+        {
+          "name": "/assets/main/import/b8/b8f56580-bf1d-4e07-88ea-bb64ad7aa4d5.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.099999997764826
+        },
+        {
+          "name": "/assets/main/import/3a/3a0a0e15-b745-4c6a-94a2-51bccc8c961f.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2
+        },
+        {
+          "name": "/assets/main/import/9b/9b13fede-9a7d-47a0-b95c-af442c48e668.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.600000001490116
+        },
+        {
+          "name": "/assets/main/import/7a/7ab4cd6e-b2ee-4cce-8f29-62c54d1d8d59.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.599999997764826
+        },
+        {
+          "name": "/assets/main/native/c3/c399da9f-04b4-5696-b575-a89d47e847e2.jpg",
+          "bytes": 0,
+          "encoded": 176990,
+          "duration": 1.1000000014901161
+        },
+        {
+          "name": "/assets/main/native/a5/a585510c-56b7-4feb-8db3-ca0c65ccf147.png",
+          "bytes": 0,
+          "encoded": 34716,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/5d/5db3f4e7-f309-4994-8182-19591d8023e2.png",
+          "bytes": 0,
+          "encoded": 14931,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/14/14edef1e-5eb2-45a6-9b12-e04ce29a8def.png",
+          "bytes": 0,
+          "encoded": 2371,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/d9/d96e0d42-70d7-4f14-bf44-e2dfa8da9c8e.png",
+          "bytes": 0,
+          "encoded": 94316,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/73/7329ca20-b752-4a63-80d1-2c0382be6808.png",
+          "bytes": 0,
+          "encoded": 18365,
+          "duration": 1
+        },
+        {
+          "name": "/assets/main/native/a0/a01043fa-3fc0-4065-9153-8508f82ae876.png",
+          "bytes": 0,
+          "encoded": 24137,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/main/native/f4/f475fa1f-33b7-48a5-8f93-b2fbeb95dfb5.png",
+          "bytes": 0,
+          "encoded": 181,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/main/native/b7/b7250e6f-773d-48ad-90df-b383cb5632c9.png",
+          "bytes": 0,
+          "encoded": 2503,
+          "duration": 1
+        },
+        {
+          "name": "/assets/main/native/8b/8b047316-bb28-4afd-803d-091bbedc649c.png",
+          "bytes": 0,
+          "encoded": 1838,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/assets/main/native/d3/d3fce2e9-444b-4d25-9240-f4ca3faf2149.png",
+          "bytes": 0,
+          "encoded": 595,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/native/f9/f9c7161f-d370-47be-9914-c6ef77617667.png",
+          "bytes": 0,
+          "encoded": 624,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/main/native/b8/b8f56580-bf1d-4e07-88ea-bb64ad7aa4d5.png",
+          "bytes": 0,
+          "encoded": 476,
+          "duration": 1.800000000745058
+        },
+        {
+          "name": "/assets/main/native/3a/3a0a0e15-b745-4c6a-94a2-51bccc8c961f.png",
+          "bytes": 0,
+          "encoded": 1741,
+          "duration": 1.699999999254942
+        },
+        {
+          "name": "/assets/main/native/9b/9b13fede-9a7d-47a0-b95c-af442c48e668.png",
+          "bytes": 0,
+          "encoded": 583,
+          "duration": 1.5
+        },
+        {
+          "name": "/assets/main/native/7a/7ab4cd6e-b2ee-4cce-8f29-62c54d1d8d59.png",
+          "bytes": 0,
+          "encoded": 39334,
+          "duration": 1.2999999970197678
+        },
+        {
+          "name": "/assets/main/import/7f/7f3d4e15-bdeb-495f-949c-f6752cf97814.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/import/42/42606b4c-f251-4ec0-a84f-bebc5f451e80.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/import/c8/c89c2ef4-bd7f-4510-89fc-1bfa6d383231.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/import/64/643a00ce-0766-4f10-917d-5971467a3c52.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/import/28/28cda84a-aaf1-48a2-a548-d2a1e43af21b.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.5
+        },
+        {
+          "name": "/assets/main/native/7f/7f3d4e15-bdeb-495f-949c-f6752cf97814.png",
+          "bytes": 0,
+          "encoded": 1614,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/42/42606b4c-f251-4ec0-a84f-bebc5f451e80.png",
+          "bytes": 0,
+          "encoded": 95796,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/c8/c89c2ef4-bd7f-4510-89fc-1bfa6d383231.png",
+          "bytes": 0,
+          "encoded": 98207,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/main/native/64/643a00ce-0766-4f10-917d-5971467a3c52.png",
+          "bytes": 0,
+          "encoded": 38599,
+          "duration": 1.0999999977648258
+        },
+        {
+          "name": "/assets/main/native/28/28cda84a-aaf1-48a2-a548-d2a1e43af21b.png",
+          "bytes": 0,
+          "encoded": 41919,
+          "duration": 1
+        },
+        {
+          "name": "/assets/main/import/8c/8c15e33c-a831-4ddf-8771-b00bf9266c48.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/main/import/ef/ef1fb48b-ac08-40ee-85b5-568a12d07065.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/import/03/03623f5f-5dfc-47f9-8a00-8c7c28933fd7.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.4000000022351742
+        },
+        {
+          "name": "/assets/main/import/98/98ea5dea-c358-4d96-9890-2fcaad1ec892.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.9000000022351742
+        },
+        {
+          "name": "/assets/main/import/86/86a07ee3-8f77-4441-8861-5c49aa550ad3.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.8999999985098839
+        },
+        {
+          "name": "/assets/main/import/b9/b9a1d86e-dce6-404c-88b7-7a7f8284fe60.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/main/import/97/972f991a-5e15-4723-b36d-18841299efb0.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.599999997764826
+        },
+        {
+          "name": "/assets/main/import/44/44d5bb88-c968-477d-adfe-638197ee0630.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.5
+        },
+        {
+          "name": "/assets/main/import/5c/5c18fa51-6551-4b1c-aa27-249b0e23750a.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.800000000745058
+        },
+        {
+          "name": "/assets/main/import/4d/4dcaca1c-b5ae-4d51-ae11-20ea086b1e89.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.100000001490116
+        },
+        {
+          "name": "/assets/main/import/3c/3c8165ce-84e3-44c3-aea0-7beb5c80a4df.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.099999997764826
+        },
+        {
+          "name": "/assets/main/import/8f/8f90a92b-8979-46ba-85ce-537005e85b1d.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.399999998509884
+        },
+        {
+          "name": "/assets/main/import/7a/7ab29121-8e43-486f-b832-c24badd7cd30.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.7999999970197678
+        },
+        {
+          "name": "/assets/main/import/e9/e964935e-55cf-49e7-afa3-67c53ba0329e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.699999999254942
+        },
+        {
+          "name": "/assets/main/import/8e/8ed29826-037a-4036-8410-226eb7fe244e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.900000002235174
+        },
+        {
+          "name": "/assets/main/native/8c/8c15e33c-a831-4ddf-8771-b00bf9266c48.png",
+          "bytes": 0,
+          "encoded": 68511,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/ef/ef1fb48b-ac08-40ee-85b5-568a12d07065.png",
+          "bytes": 0,
+          "encoded": 37710,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/03/03623f5f-5dfc-47f9-8a00-8c7c28933fd7.png",
+          "bytes": 0,
+          "encoded": 42067,
+          "duration": 0.7000000029802322
+        },
+        {
+          "name": "/assets/main/native/98/98ea5dea-c358-4d96-9890-2fcaad1ec892.png",
+          "bytes": 0,
+          "encoded": 94652,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/native/86/86a07ee3-8f77-4441-8861-5c49aa550ad3.png",
+          "bytes": 0,
+          "encoded": 91777,
+          "duration": 0.9000000022351742
+        },
+        {
+          "name": "/assets/main/native/e9/e964935e-55cf-49e7-afa3-67c53ba0329e.png",
+          "bytes": 0,
+          "encoded": 1852,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/8e/8ed29826-037a-4036-8410-226eb7fe244e.png",
+          "bytes": 0,
+          "encoded": 6737,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/b4/b43063cb-fdf7-4463-b757-c8b5c95289a7.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/import/e2/e2aa6810-87e5-4ebd-8146-36c27debba05.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/assets/main/import/ad/ad11083c-ee98-44da-a24e-1d7181fa4780.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/import/36/36756d59-0d41-4f9b-a7f5-c164f1137d95.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/import/54/541cea1d-3424-4451-bd09-6991090fd82a.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.5
+        },
+        {
+          "name": "/assets/main/import/b4/b4aa7cf9-2bf5-4e54-a943-089754f0b7e2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2
+        },
+        {
+          "name": "/assets/main/import/04/049f3026-26ca-493c-88c7-d202930300ba.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.8999999985098839
+        },
+        {
+          "name": "/assets/main/import/dc/dc79726e-21a8-4555-bfd0-41c5d4f54c2a.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/main/native/7a/7ab29121-8e43-486f-b832-c24badd7cd30.png",
+          "bytes": 0,
+          "encoded": 3439,
+          "duration": 2.599999997764826
+        },
+        {
+          "name": "/assets/main/native/8f/8f90a92b-8979-46ba-85ce-537005e85b1d.png",
+          "bytes": 0,
+          "encoded": 1258,
+          "duration": 2.800000000745058
+        },
+        {
+          "name": "/assets/main/native/3c/3c8165ce-84e3-44c3-aea0-7beb5c80a4df.png",
+          "bytes": 0,
+          "encoded": 6702,
+          "duration": 3.099999997764826
+        },
+        {
+          "name": "/assets/main/import/33/33130142-70dd-4e93-82f2-dd5a05ee8aad.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.5
+        },
+        {
+          "name": "/assets/main/native/4d/4dcaca1c-b5ae-4d51-ae11-20ea086b1e89.png",
+          "bytes": 0,
+          "encoded": 1166,
+          "duration": 3.300000000745058
+        },
+        {
+          "name": "/assets/main/native/5c/5c18fa51-6551-4b1c-aa27-249b0e23750a.png",
+          "bytes": 0,
+          "encoded": 4354,
+          "duration": 3.600000001490116
+        },
+        {
+          "name": "/assets/main/native/44/44d5bb88-c968-477d-adfe-638197ee0630.png",
+          "bytes": 0,
+          "encoded": 2091,
+          "duration": 3.800000000745058
+        },
+        {
+          "name": "/assets/main/native/97/972f991a-5e15-4723-b36d-18841299efb0.png",
+          "bytes": 0,
+          "encoded": 95390,
+          "duration": 4
+        },
+        {
+          "name": "/assets/main/native/b9/b9a1d86e-dce6-404c-88b7-7a7f8284fe60.png",
+          "bytes": 0,
+          "encoded": 84843,
+          "duration": 4.199999999254942
+        },
+        {
+          "name": "/assets/main/native/b4/b43063cb-fdf7-4463-b757-c8b5c95289a7.png",
+          "bytes": 0,
+          "encoded": 78,
+          "duration": 1.9000000022351742
+        },
+        {
+          "name": "/assets/main/native/04/049f3026-26ca-493c-88c7-d202930300ba.png",
+          "bytes": 0,
+          "encoded": 1038,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/native/54/541cea1d-3424-4451-bd09-6991090fd82a.png",
+          "bytes": 0,
+          "encoded": 344,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/assets/main/native/33/33130142-70dd-4e93-82f2-dd5a05ee8aad.png",
+          "bytes": 0,
+          "encoded": 9899,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/main/native/36/36756d59-0d41-4f9b-a7f5-c164f1137d95.png",
+          "bytes": 0,
+          "encoded": 963,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/main/native/ad/ad11083c-ee98-44da-a24e-1d7181fa4780.png",
+          "bytes": 0,
+          "encoded": 1173,
+          "duration": 1.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/e2/e2aa6810-87e5-4ebd-8146-36c27debba05.png",
+          "bytes": 0,
+          "encoded": 2313,
+          "duration": 2
+        },
+        {
+          "name": "/assets/main/native/dc/dc79726e-21a8-4555-bfd0-41c5d4f54c2a.png",
+          "bytes": 0,
+          "encoded": 78,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/main/native/b4/b4aa7cf9-2bf5-4e54-a943-089754f0b7e2.png",
+          "bytes": 0,
+          "encoded": 342,
+          "duration": 2.399999998509884
+        },
+        {
+          "name": "/assets/storybook/config.json",
+          "bytes": 0,
+          "encoded": 4101,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/index.js",
+          "bytes": 0,
+          "encoded": 605,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/import/39/399b7469-bd30-59b3-a65b-06a0c64b0b08@f9941.json",
+          "bytes": 0,
+          "encoded": 568,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/import/67/6765064e-7f10-528e-ade9-bb3ab7d3de47@f9941.json",
+          "bytes": 0,
+          "encoded": 571,
+          "duration": 1.0999999977648258
+        },
+        {
+          "name": "/assets/storybook/import/f3/f3267011-5c4c-5aa5-b2ea-f79ff6dc0c50@f9941.json",
+          "bytes": 0,
+          "encoded": 549,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/assets/storybook/import/8e/8eff4675-7689-5d95-bb36-8ccc3f99f158@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 1.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/ca/caf84029-00bb-5fac-bdbe-cee5c14b9e07@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 1.5
+        },
+        {
+          "name": "/assets/storybook/import/2d/2d8559db-d9a5-56dc-a237-b9262fe8bdd2@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 1.699999999254942
+        },
+        {
+          "name": "/assets/storybook/import/69/690c522e-69f2-5207-9cca-dbba4bd9e331@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/storybook/import/9e/9efdbc6f-72b7-5016-8a17-bb0d92cf5c1c@f9941.json",
+          "bytes": 0,
+          "encoded": 549,
+          "duration": 2.100000001490116
+        },
+        {
+          "name": "/assets/storybook/import/c7/c787c326-4f0d-5616-b8e9-7da4bcc5d08e@f9941.json",
+          "bytes": 0,
+          "encoded": 560,
+          "duration": 2.2999999970197678
+        },
+        {
+          "name": "/assets/storybook/import/c2/c246ace4-b551-564c-87de-f19ab751be3c@f9941.json",
+          "bytes": 0,
+          "encoded": 560,
+          "duration": 2.900000002235174
+        },
+        {
+          "name": "/assets/storybook/import/d5/d528f290-cf5b-5469-9bf7-e5e33aacad5e@f9941.json",
+          "bytes": 0,
+          "encoded": 572,
+          "duration": 2.900000002235174
+        },
+        {
+          "name": "/assets/storybook/import/ba/ba466269-4786-5d7d-be32-4947a1f29b1b@f9941.json",
+          "bytes": 0,
+          "encoded": 554,
+          "duration": 3.099999997764826
+        },
+        {
+          "name": "/assets/storybook/import/69/69cb04bf-9700-58b4-b812-6327eec321c4@f9941.json",
+          "bytes": 0,
+          "encoded": 572,
+          "duration": 3.7000000029802322
+        },
+        {
+          "name": "/assets/storybook/import/1f/1f5e175f-5f1b-5987-ba13-f68f959c5084@f9941.json",
+          "bytes": 0,
+          "encoded": 560,
+          "duration": 3.5
+        },
+        {
+          "name": "/assets/storybook/import/7d/7d7b49c8-61a3-5332-a7fc-0067b4d4985e@f9941.json",
+          "bytes": 0,
+          "encoded": 571,
+          "duration": 3.7999999970197678
+        },
+        {
+          "name": "/assets/storybook/import/03/03cc7e68a.json",
+          "bytes": 0,
+          "encoded": 936,
+          "duration": 1.5999999977648258
+        },
+        {
+          "name": "/assets/storybook/import/39/399b7469-bd30-59b3-a65b-06a0c64b0b08.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/2d/2d8559db-d9a5-56dc-a237-b9262fe8bdd2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/7d/7d7b49c8-61a3-5332-a7fc-0067b4d4985e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/1f/1f5e175f-5f1b-5987-ba13-f68f959c5084.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/assets/storybook/import/69/69cb04bf-9700-58b4-b812-6327eec321c4.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.4000000022351742
+        },
+        {
+          "name": "/assets/storybook/import/ba/ba466269-4786-5d7d-be32-4947a1f29b1b.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/storybook/import/d5/d528f290-cf5b-5469-9bf7-e5e33aacad5e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.5
+        },
+        {
+          "name": "/assets/storybook/import/c2/c246ace4-b551-564c-87de-f19ab751be3c.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/storybook/import/c7/c787c326-4f0d-5616-b8e9-7da4bcc5d08e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/storybook/import/9e/9efdbc6f-72b7-5016-8a17-bb0d92cf5c1c.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.5
+        },
+        {
+          "name": "/assets/storybook/import/69/690c522e-69f2-5207-9cca-dbba4bd9e331.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.800000000745058
+        },
+        {
+          "name": "/assets/storybook/import/ca/caf84029-00bb-5fac-bdbe-cee5c14b9e07.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.900000002235174
+        },
+        {
+          "name": "/assets/storybook/import/8e/8eff4675-7689-5d95-bb36-8ccc3f99f158.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.099999997764826
+        },
+        {
+          "name": "/assets/storybook/import/f3/f3267011-5c4c-5aa5-b2ea-f79ff6dc0c50.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.400000002235174
+        },
+        {
+          "name": "/assets/storybook/import/67/6765064e-7f10-528e-ade9-bb3ab7d3de47.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.5
+        },
+        {
+          "name": "/assets/storybook/native/2d/2d8559db-d9a5-56dc-a237-b9262fe8bdd2.png",
+          "bytes": 0,
+          "encoded": 51597,
+          "duration": 3.600000001490116
+        },
+        {
+          "name": "/assets/storybook/native/39/399b7469-bd30-59b3-a65b-06a0c64b0b08.jpg",
+          "bytes": 0,
+          "encoded": 216852,
+          "duration": 4.100000001490116
+        },
+        {
+          "name": "/assets/storybook/import/48/486060d1-66db-5d41-8776-c084b0f7dd3d@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/storybook/import/f6/f6c56ca4-aecf-5bbb-9892-c795e87188f5@f9941.json",
+          "bytes": 0,
+          "encoded": 573,
+          "duration": 2.099999997764826
+        },
+        {
+          "name": "/assets/storybook/native/67/6765064e-7f10-528e-ade9-bb3ab7d3de47.jpg",
+          "bytes": 0,
+          "encoded": 206252,
+          "duration": 2.300000000745058
+        },
+        {
+          "name": "/assets/storybook/native/9e/9efdbc6f-72b7-5016-8a17-bb0d92cf5c1c.png",
+          "bytes": 0,
+          "encoded": 83321,
+          "duration": 2.100000001490116
+        },
+        {
+          "name": "/assets/storybook/native/c7/c787c326-4f0d-5616-b8e9-7da4bcc5d08e.png",
+          "bytes": 0,
+          "encoded": 140408,
+          "duration": 2.600000001490116
+        },
+        {
+          "name": "/assets/storybook/native/c2/c246ace4-b551-564c-87de-f19ab751be3c.png",
+          "bytes": 0,
+          "encoded": 119664,
+          "duration": 2.899999998509884
+        },
+        {
+          "name": "/assets/storybook/native/d5/d528f290-cf5b-5469-9bf7-e5e33aacad5e.png",
+          "bytes": 0,
+          "encoded": 116716,
+          "duration": 3.300000000745058
+        },
+        {
+          "name": "/assets/storybook/native/ba/ba466269-4786-5d7d-be32-4947a1f29b1b.png",
+          "bytes": 0,
+          "encoded": 88704,
+          "duration": 3.699999999254942
+        },
+        {
+          "name": "/assets/storybook/native/69/69cb04bf-9700-58b4-b812-6327eec321c4.png",
+          "bytes": 0,
+          "encoded": 117859,
+          "duration": 3.899999998509884
+        },
+        {
+          "name": "/assets/storybook/native/1f/1f5e175f-5f1b-5987-ba13-f68f959c5084.png",
+          "bytes": 0,
+          "encoded": 134439,
+          "duration": 4.400000002235174
+        },
+        {
+          "name": "/assets/storybook/native/f3/f3267011-5c4c-5aa5-b2ea-f79ff6dc0c50.png",
+          "bytes": 0,
+          "encoded": 74469,
+          "duration": 4.400000002235174
+        },
+        {
+          "name": "/assets/storybook/native/8e/8eff4675-7689-5d95-bb36-8ccc3f99f158.png",
+          "bytes": 0,
+          "encoded": 75717,
+          "duration": 4.699999999254942
+        },
+        {
+          "name": "/assets/storybook/native/ca/caf84029-00bb-5fac-bdbe-cee5c14b9e07.png",
+          "bytes": 0,
+          "encoded": 68948,
+          "duration": 5.100000001490116
+        },
+        {
+          "name": "/assets/storybook/native/69/690c522e-69f2-5207-9cca-dbba4bd9e331.png",
+          "bytes": 0,
+          "encoded": 78815,
+          "duration": 5.300000000745058
+        },
+        {
+          "name": "/assets/storybook/native/7d/7d7b49c8-61a3-5332-a7fc-0067b4d4985e.png",
+          "bytes": 0,
+          "encoded": 985004,
+          "duration": 6
+        },
+        {
+          "name": "/assets/storybook/import/f6/f6c56ca4-aecf-5bbb-9892-c795e87188f5.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1
+        },
+        {
+          "name": "/assets/storybook/import/48/486060d1-66db-5d41-8776-c084b0f7dd3d.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/storybook/import/9a/9ab0eab2-6548-5e06-acfb-a520952e22c4@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 2.5
+        },
+        {
+          "name": "/assets/storybook/import/23/2309a212-c82d-5319-a026-13bb8ef0d0bc@f9941.json",
+          "bytes": 0,
+          "encoded": 573,
+          "duration": 3.2999999970197678
+        },
+        {
+          "name": "/assets/storybook/import/b8/b86fdfe4-dff5-5d0c-ad4f-d058b152e5f2@f9941.json",
+          "bytes": 0,
+          "encoded": 573,
+          "duration": 3.5
+        },
+        {
+          "name": "/assets/storybook/import/e4/e4d03f70-6da2-53bb-b48e-6762062b9738@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 3.400000002235174
+        },
+        {
+          "name": "/assets/storybook/native/f6/f6c56ca4-aecf-5bbb-9892-c795e87188f5.png",
+          "bytes": 0,
+          "encoded": 133397,
+          "duration": 1
+        },
+        {
+          "name": "/assets/storybook/native/48/486060d1-66db-5d41-8776-c084b0f7dd3d.png",
+          "bytes": 0,
+          "encoded": 253445,
+          "duration": 1.7000000029802322
+        },
+        {
+          "name": "/assets/storybook/import/9a/9ab0eab2-6548-5e06-acfb-a520952e22c4.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.7000000029802322
+        },
+        {
+          "name": "/assets/storybook/import/23/2309a212-c82d-5319-a026-13bb8ef0d0bc.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/import/b8/b86fdfe4-dff5-5d0c-ad4f-d058b152e5f2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/import/e4/e4d03f70-6da2-53bb-b48e-6762062b9738.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/native/9a/9ab0eab2-6548-5e06-acfb-a520952e22c4.png",
+          "bytes": 0,
+          "encoded": 245169,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/native/23/2309a212-c82d-5319-a026-13bb8ef0d0bc.png",
+          "bytes": 0,
+          "encoded": 263377,
+          "duration": 0.7999999970197678
+        },
+        {
+          "name": "/assets/storybook/native/b8/b86fdfe4-dff5-5d0c-ad4f-d058b152e5f2.png",
+          "bytes": 0,
+          "encoded": 187591,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/native/e4/e4d03f70-6da2-53bb-b48e-6762062b9738.png",
+          "bytes": 0,
+          "encoded": 190974,
+          "duration": 1.199999999254942
+        }
+      ],
+      "heap": {
+        "used": 32154999,
+        "total": 81291475
+      }
+    },
+    {
+      "scenario": "mobile-dpr3",
+      "mode": "endless",
+      "viewport": [
+        430,
+        932
+      ],
+      "dpr": 3,
+      "cpu_slowdown": 1,
+      "network": "loopback",
+      "cold_ready_ms": [
+        711.4,
+        609.6,
+        644.9
+      ],
+      "warm_ready_ms": [
+        463.1,
+        447.3,
+        462.2
+      ],
+      "cold_median_ms": 644.9,
+      "warm_median_ms": 462.2,
+      "frames": 900,
+      "avg_fps": 60.0,
+      "p50_frame_ms": 16.7,
+      "p95_frame_ms": 16.8,
+      "p99_frame_ms": 16.8,
+      "max_frame_ms": 17,
+      "frames_over_50ms": 0,
+      "frames_over_100ms": 0,
+      "elapsed": 15000.2,
+      "longTasks": [],
+      "restarts": 0,
+      "completed": 0,
+      "state": "playing",
+      "distance": 2546.3562499999707,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resources": [
+        {
+          "name": "/style.css",
+          "bytes": 0,
+          "encoded": 1283,
+          "duration": 0
+        },
+        {
+          "name": "/src/polyfills.bundle.js",
+          "bytes": 0,
+          "encoded": 14750,
+          "duration": 0
+        },
+        {
+          "name": "/src/system.bundle.js",
+          "bytes": 0,
+          "encoded": 12259,
+          "duration": 0
+        },
+        {
+          "name": "/src/import-map.json",
+          "bytes": 0,
+          "encoded": 40,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/index.js",
+          "bytes": 0,
+          "encoded": 818,
+          "duration": 0
+        },
+        {
+          "name": "/application.js",
+          "bytes": 0,
+          "encoded": 3302,
+          "duration": 0
+        },
+        {
+          "name": "/cocos-js/cc.js",
+          "bytes": 0,
+          "encoded": 1561517,
+          "duration": 0
+        },
+        {
+          "name": "/src/settings.json",
+          "bytes": 0,
+          "encoded": 1726,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/src/effect.bin",
+          "bytes": 0,
+          "encoded": 5755,
+          "duration": 0.5
+        },
+        {
+          "name": "/src/chunks/bundle.js",
+          "bytes": 0,
+          "encoded": 10116,
+          "duration": 0
+        },
+        {
+          "name": "/assets/internal/config.json",
+          "bytes": 0,
+          "encoded": 1849,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/internal/index.js",
+          "bytes": 0,
+          "encoded": 45110,
+          "duration": 0
+        },
+        {
+          "name": "/assets/internal/import/0e/0e107f583.json",
+          "bytes": 0,
+          "encoded": 175539,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/config.json",
+          "bytes": 0,
+          "encoded": 4999,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/index.js",
+          "bytes": 0,
+          "encoded": 73650,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/import/08/082876959.json",
+          "bytes": 0,
+          "encoded": 44207,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/03/03f798cfb.json",
+          "bytes": 0,
+          "encoded": 1968,
+          "duration": 0.30000000074505806
+        },
+        {
+          "name": "/assets/main/native/3b/3b4690ca-53ac-49cf-8891-b4c180b22283/NotoSansSC-MoonUI.ttf",
+          "bytes": 0,
+          "encoded": 190896,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/f5/f53ff8e8-e458-4ac8-92b5-c65c30fec85d.mp3",
+          "bytes": 0,
+          "encoded": 1436,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/native/a8/a8d7b19e-6370-4102-bcef-b4678271a792.mp3",
+          "bytes": 0,
+          "encoded": 2516,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/main/native/58/58a37de1-a50f-45e6-95f9-528c74b77f82.mp3",
+          "bytes": 0,
+          "encoded": 2276,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/35/35a64afd-668f-4d63-a2db-8badb03c235f.mp3",
+          "bytes": 0,
+          "encoded": 122924,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/main/import/c3/c399da9f-04b4-5696-b575-a89d47e847e2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.29999999701976776
+        },
+        {
+          "name": "/assets/main/import/a5/a585510c-56b7-4feb-8db3-ca0c65ccf147.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/73/7329ca20-b752-4a63-80d1-2c0382be6808.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/a0/a01043fa-3fc0-4065-9153-8508f82ae876.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.8999999985098839
+        },
+        {
+          "name": "/assets/main/import/f4/f475fa1f-33b7-48a5-8f93-b2fbeb95dfb5.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/main/import/5d/5db3f4e7-f309-4994-8182-19591d8023e2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/14/14edef1e-5eb2-45a6-9b12-e04ce29a8def.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/import/d9/d96e0d42-70d7-4f14-bf44-e2dfa8da9c8e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.0999999977648258
+        },
+        {
+          "name": "/assets/main/import/b7/b7250e6f-773d-48ad-90df-b383cb5632c9.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.699999999254942
+        },
+        {
+          "name": "/assets/main/import/8b/8b047316-bb28-4afd-803d-091bbedc649c.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.7000000029802322
+        },
+        {
+          "name": "/assets/main/import/d3/d3fce2e9-444b-4d25-9240-f4ca3faf2149.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/f9/f9c7161f-d370-47be-9914-c6ef77617667.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.5
+        },
+        {
+          "name": "/assets/main/import/b8/b8f56580-bf1d-4e07-88ea-bb64ad7aa4d5.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.7000000029802322
+        },
+        {
+          "name": "/assets/main/import/3a/3a0a0e15-b745-4c6a-94a2-51bccc8c961f.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.699999999254942
+        },
+        {
+          "name": "/assets/main/import/9b/9b13fede-9a7d-47a0-b95c-af442c48e668.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.8999999985098839
+        },
+        {
+          "name": "/assets/main/import/7a/7ab4cd6e-b2ee-4cce-8f29-62c54d1d8d59.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.100000001490116
+        },
+        {
+          "name": "/assets/main/native/73/7329ca20-b752-4a63-80d1-2c0382be6808.png",
+          "bytes": 0,
+          "encoded": 18365,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/a0/a01043fa-3fc0-4065-9153-8508f82ae876.png",
+          "bytes": 0,
+          "encoded": 24137,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/f4/f475fa1f-33b7-48a5-8f93-b2fbeb95dfb5.png",
+          "bytes": 0,
+          "encoded": 181,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/c3/c399da9f-04b4-5696-b575-a89d47e847e2.jpg",
+          "bytes": 0,
+          "encoded": 176990,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/5d/5db3f4e7-f309-4994-8182-19591d8023e2.png",
+          "bytes": 0,
+          "encoded": 14931,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/a5/a585510c-56b7-4feb-8db3-ca0c65ccf147.png",
+          "bytes": 0,
+          "encoded": 34716,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/14/14edef1e-5eb2-45a6-9b12-e04ce29a8def.png",
+          "bytes": 0,
+          "encoded": 2371,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/d9/d96e0d42-70d7-4f14-bf44-e2dfa8da9c8e.png",
+          "bytes": 0,
+          "encoded": 94316,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/b7/b7250e6f-773d-48ad-90df-b383cb5632c9.png",
+          "bytes": 0,
+          "encoded": 2503,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/8b/8b047316-bb28-4afd-803d-091bbedc649c.png",
+          "bytes": 0,
+          "encoded": 1838,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/d3/d3fce2e9-444b-4d25-9240-f4ca3faf2149.png",
+          "bytes": 0,
+          "encoded": 595,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/f9/f9c7161f-d370-47be-9914-c6ef77617667.png",
+          "bytes": 0,
+          "encoded": 624,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/b8/b8f56580-bf1d-4e07-88ea-bb64ad7aa4d5.png",
+          "bytes": 0,
+          "encoded": 476,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/3a/3a0a0e15-b745-4c6a-94a2-51bccc8c961f.png",
+          "bytes": 0,
+          "encoded": 1741,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/9b/9b13fede-9a7d-47a0-b95c-af442c48e668.png",
+          "bytes": 0,
+          "encoded": 583,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/7a/7ab4cd6e-b2ee-4cce-8f29-62c54d1d8d59.png",
+          "bytes": 0,
+          "encoded": 39334,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/import/7f/7f3d4e15-bdeb-495f-949c-f6752cf97814.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/42/42606b4c-f251-4ec0-a84f-bebc5f451e80.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/assets/main/import/c8/c89c2ef4-bd7f-4510-89fc-1bfa6d383231.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/main/import/8c/8c15e33c-a831-4ddf-8771-b00bf9266c48.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.300000000745058
+        },
+        {
+          "name": "/assets/main/import/64/643a00ce-0766-4f10-917d-5971467a3c52.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/main/import/28/28cda84a-aaf1-48a2-a548-d2a1e43af21b.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/ef/ef1fb48b-ac08-40ee-85b5-568a12d07065.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/main/import/03/03623f5f-5dfc-47f9-8a00-8c7c28933fd7.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.2999999970197678
+        },
+        {
+          "name": "/assets/main/import/98/98ea5dea-c358-4d96-9890-2fcaad1ec892.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.699999999254942
+        },
+        {
+          "name": "/assets/main/import/86/86a07ee3-8f77-4441-8861-5c49aa550ad3.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.699999999254942
+        },
+        {
+          "name": "/assets/main/import/b9/b9a1d86e-dce6-404c-88b7-7a7f8284fe60.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3
+        },
+        {
+          "name": "/assets/main/import/97/972f991a-5e15-4723-b36d-18841299efb0.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.300000000745058
+        },
+        {
+          "name": "/assets/main/import/44/44d5bb88-c968-477d-adfe-638197ee0630.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.300000000745058
+        },
+        {
+          "name": "/assets/main/import/5c/5c18fa51-6551-4b1c-aa27-249b0e23750a.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 3.600000001490116
+        },
+        {
+          "name": "/assets/main/import/4d/4dcaca1c-b5ae-4d51-ae11-20ea086b1e89.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 4.199999999254942
+        },
+        {
+          "name": "/assets/main/import/3c/3c8165ce-84e3-44c3-aea0-7beb5c80a4df.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 4.199999999254942
+        },
+        {
+          "name": "/assets/main/import/8f/8f90a92b-8979-46ba-85ce-537005e85b1d.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 4.300000000745058
+        },
+        {
+          "name": "/assets/main/import/7a/7ab29121-8e43-486f-b832-c24badd7cd30.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 4.699999999254942
+        },
+        {
+          "name": "/assets/main/import/e9/e964935e-55cf-49e7-afa3-67c53ba0329e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.5999999977648258
+        },
+        {
+          "name": "/assets/main/import/8e/8ed29826-037a-4036-8410-226eb7fe244e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/7f/7f3d4e15-bdeb-495f-949c-f6752cf97814.png",
+          "bytes": 0,
+          "encoded": 1614,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/8c/8c15e33c-a831-4ddf-8771-b00bf9266c48.png",
+          "bytes": 0,
+          "encoded": 68511,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/ef/ef1fb48b-ac08-40ee-85b5-568a12d07065.png",
+          "bytes": 0,
+          "encoded": 37710,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/42/42606b4c-f251-4ec0-a84f-bebc5f451e80.png",
+          "bytes": 0,
+          "encoded": 95796,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/03/03623f5f-5dfc-47f9-8a00-8c7c28933fd7.png",
+          "bytes": 0,
+          "encoded": 42067,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/c8/c89c2ef4-bd7f-4510-89fc-1bfa6d383231.png",
+          "bytes": 0,
+          "encoded": 98207,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/64/643a00ce-0766-4f10-917d-5971467a3c52.png",
+          "bytes": 0,
+          "encoded": 38599,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/28/28cda84a-aaf1-48a2-a548-d2a1e43af21b.png",
+          "bytes": 0,
+          "encoded": 41919,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/98/98ea5dea-c358-4d96-9890-2fcaad1ec892.png",
+          "bytes": 0,
+          "encoded": 94652,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/86/86a07ee3-8f77-4441-8861-5c49aa550ad3.png",
+          "bytes": 0,
+          "encoded": 91777,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/b9/b9a1d86e-dce6-404c-88b7-7a7f8284fe60.png",
+          "bytes": 0,
+          "encoded": 84843,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/97/972f991a-5e15-4723-b36d-18841299efb0.png",
+          "bytes": 0,
+          "encoded": 95390,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/44/44d5bb88-c968-477d-adfe-638197ee0630.png",
+          "bytes": 0,
+          "encoded": 2091,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/5c/5c18fa51-6551-4b1c-aa27-249b0e23750a.png",
+          "bytes": 0,
+          "encoded": 4354,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/4d/4dcaca1c-b5ae-4d51-ae11-20ea086b1e89.png",
+          "bytes": 0,
+          "encoded": 1166,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/3c/3c8165ce-84e3-44c3-aea0-7beb5c80a4df.png",
+          "bytes": 0,
+          "encoded": 6702,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/8f/8f90a92b-8979-46ba-85ce-537005e85b1d.png",
+          "bytes": 0,
+          "encoded": 1258,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/7a/7ab29121-8e43-486f-b832-c24badd7cd30.png",
+          "bytes": 0,
+          "encoded": 3439,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/e9/e964935e-55cf-49e7-afa3-67c53ba0329e.png",
+          "bytes": 0,
+          "encoded": 1852,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/8e/8ed29826-037a-4036-8410-226eb7fe244e.png",
+          "bytes": 0,
+          "encoded": 6737,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/import/b4/b43063cb-fdf7-4463-b757-c8b5c95289a7.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/e2/e2aa6810-87e5-4ebd-8146-36c27debba05.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/main/import/ad/ad11083c-ee98-44da-a24e-1d7181fa4780.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/main/import/36/36756d59-0d41-4f9b-a7f5-c164f1137d95.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/assets/main/import/54/541cea1d-3424-4451-bd09-6991090fd82a.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.5
+        },
+        {
+          "name": "/assets/main/import/04/049f3026-26ca-493c-88c7-d202930300ba.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2
+        },
+        {
+          "name": "/assets/main/import/b4/b4aa7cf9-2bf5-4e54-a943-089754f0b7e2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.8999999985098839
+        },
+        {
+          "name": "/assets/main/import/dc/dc79726e-21a8-4555-bfd0-41c5d4f54c2a.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.100000001490116
+        },
+        {
+          "name": "/assets/main/import/33/33130142-70dd-4e93-82f2-dd5a05ee8aad.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.399999998509884
+        },
+        {
+          "name": "/assets/main/native/b4/b43063cb-fdf7-4463-b757-c8b5c95289a7.png",
+          "bytes": 0,
+          "encoded": 78,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/e2/e2aa6810-87e5-4ebd-8146-36c27debba05.png",
+          "bytes": 0,
+          "encoded": 2313,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/ad/ad11083c-ee98-44da-a24e-1d7181fa4780.png",
+          "bytes": 0,
+          "encoded": 1173,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/36/36756d59-0d41-4f9b-a7f5-c164f1137d95.png",
+          "bytes": 0,
+          "encoded": 963,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/54/541cea1d-3424-4451-bd09-6991090fd82a.png",
+          "bytes": 0,
+          "encoded": 344,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/04/049f3026-26ca-493c-88c7-d202930300ba.png",
+          "bytes": 0,
+          "encoded": 1038,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/b4/b4aa7cf9-2bf5-4e54-a943-089754f0b7e2.png",
+          "bytes": 0,
+          "encoded": 342,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/dc/dc79726e-21a8-4555-bfd0-41c5d4f54c2a.png",
+          "bytes": 0,
+          "encoded": 78,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/33/33130142-70dd-4e93-82f2-dd5a05ee8aad.png",
+          "bytes": 0,
+          "encoded": 9899,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/config.json",
+          "bytes": 0,
+          "encoded": 4101,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/index.js",
+          "bytes": 0,
+          "encoded": 605,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/import/39/399b7469-bd30-59b3-a65b-06a0c64b0b08@f9941.json",
+          "bytes": 0,
+          "encoded": 568,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/67/6765064e-7f10-528e-ade9-bb3ab7d3de47@f9941.json",
+          "bytes": 0,
+          "encoded": 571,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/import/f3/f3267011-5c4c-5aa5-b2ea-f79ff6dc0c50@f9941.json",
+          "bytes": 0,
+          "encoded": 549,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/assets/storybook/import/8e/8eff4675-7689-5d95-bb36-8ccc3f99f158@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 1.199999999254942
+        },
+        {
+          "name": "/assets/storybook/import/ca/caf84029-00bb-5fac-bdbe-cee5c14b9e07@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 1
+        },
+        {
+          "name": "/assets/storybook/import/2d/2d8559db-d9a5-56dc-a237-b9262fe8bdd2@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 1.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/69/690c522e-69f2-5207-9cca-dbba4bd9e331@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 1.4000000022351742
+        },
+        {
+          "name": "/assets/storybook/import/9e/9efdbc6f-72b7-5016-8a17-bb0d92cf5c1c@f9941.json",
+          "bytes": 0,
+          "encoded": 549,
+          "duration": 1.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/c7/c787c326-4f0d-5616-b8e9-7da4bcc5d08e@f9941.json",
+          "bytes": 0,
+          "encoded": 560,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/storybook/import/c2/c246ace4-b551-564c-87de-f19ab751be3c@f9941.json",
+          "bytes": 0,
+          "encoded": 560,
+          "duration": 2.199999999254942
+        },
+        {
+          "name": "/assets/storybook/import/d5/d528f290-cf5b-5469-9bf7-e5e33aacad5e@f9941.json",
+          "bytes": 0,
+          "encoded": 572,
+          "duration": 2.100000001490116
+        },
+        {
+          "name": "/assets/storybook/import/ba/ba466269-4786-5d7d-be32-4947a1f29b1b@f9941.json",
+          "bytes": 0,
+          "encoded": 554,
+          "duration": 2.399999998509884
+        },
+        {
+          "name": "/assets/storybook/import/69/69cb04bf-9700-58b4-b812-6327eec321c4@f9941.json",
+          "bytes": 0,
+          "encoded": 572,
+          "duration": 2.899999998509884
+        },
+        {
+          "name": "/assets/storybook/import/1f/1f5e175f-5f1b-5987-ba13-f68f959c5084@f9941.json",
+          "bytes": 0,
+          "encoded": 560,
+          "duration": 2.900000002235174
+        },
+        {
+          "name": "/assets/storybook/import/7d/7d7b49c8-61a3-5332-a7fc-0067b4d4985e@f9941.json",
+          "bytes": 0,
+          "encoded": 571,
+          "duration": 3.199999999254942
+        },
+        {
+          "name": "/assets/storybook/import/03/03cc7e68a.json",
+          "bytes": 0,
+          "encoded": 936,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/import/48/486060d1-66db-5d41-8776-c084b0f7dd3d@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 1.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/f6/f6c56ca4-aecf-5bbb-9892-c795e87188f5@f9941.json",
+          "bytes": 0,
+          "encoded": 573,
+          "duration": 1.4000000022351742
+        },
+        {
+          "name": "/assets/storybook/import/9a/9ab0eab2-6548-5e06-acfb-a520952e22c4@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/storybook/import/23/2309a212-c82d-5319-a026-13bb8ef0d0bc@f9941.json",
+          "bytes": 0,
+          "encoded": 573,
+          "duration": 1.7000000029802322
+        },
+        {
+          "name": "/assets/storybook/import/b8/b86fdfe4-dff5-5d0c-ad4f-d058b152e5f2@f9941.json",
+          "bytes": 0,
+          "encoded": 573,
+          "duration": 1.7000000029802322
+        },
+        {
+          "name": "/assets/storybook/import/e4/e4d03f70-6da2-53bb-b48e-6762062b9738@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 2
+        },
+        {
+          "name": "/assets/storybook/import/39/399b7469-bd30-59b3-a65b-06a0c64b0b08.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.30000000074505806
+        },
+        {
+          "name": "/assets/storybook/import/67/6765064e-7f10-528e-ade9-bb3ab7d3de47.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.30000000074505806
+        },
+        {
+          "name": "/assets/storybook/import/f3/f3267011-5c4c-5aa5-b2ea-f79ff6dc0c50.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/8e/8eff4675-7689-5d95-bb36-8ccc3f99f158.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/import/ca/caf84029-00bb-5fac-bdbe-cee5c14b9e07.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/import/2d/2d8559db-d9a5-56dc-a237-b9262fe8bdd2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.1000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/69/690c522e-69f2-5207-9cca-dbba4bd9e331.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.9000000022351742
+        },
+        {
+          "name": "/assets/storybook/import/9e/9efdbc6f-72b7-5016-8a17-bb0d92cf5c1c.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.1000000014901161
+        },
+        {
+          "name": "/assets/storybook/native/9e/9efdbc6f-72b7-5016-8a17-bb0d92cf5c1c.png",
+          "bytes": 0,
+          "encoded": 83321,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/69/690c522e-69f2-5207-9cca-dbba4bd9e331.png",
+          "bytes": 0,
+          "encoded": 78815,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/2d/2d8559db-d9a5-56dc-a237-b9262fe8bdd2.png",
+          "bytes": 0,
+          "encoded": 51597,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/ca/caf84029-00bb-5fac-bdbe-cee5c14b9e07.png",
+          "bytes": 0,
+          "encoded": 68948,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/8e/8eff4675-7689-5d95-bb36-8ccc3f99f158.png",
+          "bytes": 0,
+          "encoded": 75717,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/f3/f3267011-5c4c-5aa5-b2ea-f79ff6dc0c50.png",
+          "bytes": 0,
+          "encoded": 74469,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/67/6765064e-7f10-528e-ade9-bb3ab7d3de47.jpg",
+          "bytes": 0,
+          "encoded": 206252,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/39/399b7469-bd30-59b3-a65b-06a0c64b0b08.jpg",
+          "bytes": 0,
+          "encoded": 216852,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/import/e4/e4d03f70-6da2-53bb-b48e-6762062b9738.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/b8/b86fdfe4-dff5-5d0c-ad4f-d058b152e5f2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.1000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/23/2309a212-c82d-5319-a026-13bb8ef0d0bc.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/storybook/import/9a/9ab0eab2-6548-5e06-acfb-a520952e22c4.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/storybook/import/f6/f6c56ca4-aecf-5bbb-9892-c795e87188f5.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.800000000745058
+        },
+        {
+          "name": "/assets/storybook/import/48/486060d1-66db-5d41-8776-c084b0f7dd3d.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.300000000745058
+        },
+        {
+          "name": "/assets/storybook/import/7d/7d7b49c8-61a3-5332-a7fc-0067b4d4985e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 2.2000000029802322
+        },
+        {
+          "name": "/assets/storybook/native/e4/e4d03f70-6da2-53bb-b48e-6762062b9738.png",
+          "bytes": 0,
+          "encoded": 190974,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/b8/b86fdfe4-dff5-5d0c-ad4f-d058b152e5f2.png",
+          "bytes": 0,
+          "encoded": 187591,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/23/2309a212-c82d-5319-a026-13bb8ef0d0bc.png",
+          "bytes": 0,
+          "encoded": 263377,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/9a/9ab0eab2-6548-5e06-acfb-a520952e22c4.png",
+          "bytes": 0,
+          "encoded": 245169,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/f6/f6c56ca4-aecf-5bbb-9892-c795e87188f5.png",
+          "bytes": 0,
+          "encoded": 133397,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/48/486060d1-66db-5d41-8776-c084b0f7dd3d.png",
+          "bytes": 0,
+          "encoded": 253445,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/7d/7d7b49c8-61a3-5332-a7fc-0067b4d4985e.png",
+          "bytes": 0,
+          "encoded": 985004,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/import/1f/1f5e175f-5f1b-5987-ba13-f68f959c5084.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/69/69cb04bf-9700-58b4-b812-6327eec321c4.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/storybook/import/ba/ba466269-4786-5d7d-be32-4947a1f29b1b.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/storybook/import/d5/d528f290-cf5b-5469-9bf7-e5e33aacad5e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.300000000745058
+        },
+        {
+          "name": "/assets/storybook/import/c2/c246ace4-b551-564c-87de-f19ab751be3c.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/c7/c787c326-4f0d-5616-b8e9-7da4bcc5d08e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 1.8999999985098839
+        },
+        {
+          "name": "/assets/storybook/native/1f/1f5e175f-5f1b-5987-ba13-f68f959c5084.png",
+          "bytes": 0,
+          "encoded": 134439,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/69/69cb04bf-9700-58b4-b812-6327eec321c4.png",
+          "bytes": 0,
+          "encoded": 117859,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/ba/ba466269-4786-5d7d-be32-4947a1f29b1b.png",
+          "bytes": 0,
+          "encoded": 88704,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/d5/d528f290-cf5b-5469-9bf7-e5e33aacad5e.png",
+          "bytes": 0,
+          "encoded": 116716,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/c2/c246ace4-b551-564c-87de-f19ab751be3c.png",
+          "bytes": 0,
+          "encoded": 119664,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/native/c7/c787c326-4f0d-5616-b8e9-7da4bcc5d08e.png",
+          "bytes": 0,
+          "encoded": 140408,
+          "duration": 0
+        }
+      ],
+      "heap": {
+        "used": 35345843,
+        "total": 92301523
+      }
+    },
+    {
+      "scenario": "cpu4-network4mbps",
+      "mode": "endless",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "cpu_slowdown": 4,
+      "network": {
+        "download_mbps": 4,
+        "rtt_ms": 100
+      },
+      "cold_ready_ms": [
+        19067.2,
+        18822.9,
+        18602
+      ],
+      "warm_ready_ms": [
+        1994.6,
+        1753.4,
+        2258.8
+      ],
+      "cold_median_ms": 18822.9,
+      "warm_median_ms": 1994.6,
+      "frames": 895,
+      "avg_fps": 59.65,
+      "p50_frame_ms": 16.7,
+      "p95_frame_ms": 16.8,
+      "p99_frame_ms": 16.8,
+      "max_frame_ms": 50,
+      "frames_over_50ms": 0,
+      "frames_over_100ms": 0,
+      "elapsed": 15005.2,
+      "longTasks": [
+        {
+          "start": 5971.900000002235,
+          "duration": 50
+        }
+      ],
+      "restarts": 0,
+      "completed": 0,
+      "state": "playing",
+      "distance": 2532.4104166666343,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resources": [
+        {
+          "name": "/style.css",
+          "bytes": 0,
+          "encoded": 1283,
+          "duration": 0
+        },
+        {
+          "name": "/src/polyfills.bundle.js",
+          "bytes": 0,
+          "encoded": 14750,
+          "duration": 0
+        },
+        {
+          "name": "/src/system.bundle.js",
+          "bytes": 0,
+          "encoded": 12259,
+          "duration": 0
+        },
+        {
+          "name": "/src/import-map.json",
+          "bytes": 0,
+          "encoded": 40,
+          "duration": 1.2000000029802322
+        },
+        {
+          "name": "/index.js",
+          "bytes": 0,
+          "encoded": 818,
+          "duration": 0
+        },
+        {
+          "name": "/application.js",
+          "bytes": 0,
+          "encoded": 3302,
+          "duration": 0
+        },
+        {
+          "name": "/cocos-js/cc.js",
+          "bytes": 0,
+          "encoded": 1561517,
+          "duration": 0
+        },
+        {
+          "name": "/src/settings.json",
+          "bytes": 0,
+          "encoded": 1726,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/src/effect.bin",
+          "bytes": 0,
+          "encoded": 5755,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/src/chunks/bundle.js",
+          "bytes": 0,
+          "encoded": 10116,
+          "duration": 0
+        },
+        {
+          "name": "/assets/internal/config.json",
+          "bytes": 0,
+          "encoded": 1849,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/internal/index.js",
+          "bytes": 0,
+          "encoded": 45110,
+          "duration": 0
+        },
+        {
+          "name": "/assets/internal/import/0e/0e107f583.json",
+          "bytes": 0,
+          "encoded": 175539,
+          "duration": 1.4000000022351742
+        },
+        {
+          "name": "/assets/main/config.json",
+          "bytes": 0,
+          "encoded": 4999,
+          "duration": 0.9000000022351742
+        },
+        {
+          "name": "/assets/main/index.js",
+          "bytes": 0,
+          "encoded": 73650,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/import/08/082876959.json",
+          "bytes": 0,
+          "encoded": 44207,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/import/03/03f798cfb.json",
+          "bytes": 0,
+          "encoded": 1968,
+          "duration": 0.9000000022351742
+        },
+        {
+          "name": "/assets/main/native/3b/3b4690ca-53ac-49cf-8891-b4c180b22283/NotoSansSC-MoonUI.ttf",
+          "bytes": 0,
+          "encoded": 190896,
+          "duration": 0
+        },
+        {
+          "name": "/assets/main/native/f5/f53ff8e8-e458-4ac8-92b5-c65c30fec85d.mp3",
+          "bytes": 0,
+          "encoded": 1436,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/a8/a8d7b19e-6370-4102-bcef-b4678271a792.mp3",
+          "bytes": 0,
+          "encoded": 2516,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/58/58a37de1-a50f-45e6-95f9-528c74b77f82.mp3",
+          "bytes": 0,
+          "encoded": 2276,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/native/35/35a64afd-668f-4d63-a2db-8badb03c235f.mp3",
+          "bytes": 0,
+          "encoded": 122924,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/c3/c399da9f-04b4-5696-b575-a89d47e847e2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/import/a5/a585510c-56b7-4feb-8db3-ca0c65ccf147.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/main/import/73/7329ca20-b752-4a63-80d1-2c0382be6808.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/a0/a01043fa-3fc0-4065-9153-8508f82ae876.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/main/import/f4/f475fa1f-33b7-48a5-8f93-b2fbeb95dfb5.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/5d/5db3f4e7-f309-4994-8182-19591d8023e2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/14/14edef1e-5eb2-45a6-9b12-e04ce29a8def.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/d9/d96e0d42-70d7-4f14-bf44-e2dfa8da9c8e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/b7/b7250e6f-773d-48ad-90df-b383cb5632c9.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/8b/8b047316-bb28-4afd-803d-091bbedc649c.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/d3/d3fce2e9-444b-4d25-9240-f4ca3faf2149.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/f9/f9c7161f-d370-47be-9914-c6ef77617667.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/b8/b8f56580-bf1d-4e07-88ea-bb64ad7aa4d5.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/3a/3a0a0e15-b745-4c6a-94a2-51bccc8c961f.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/9b/9b13fede-9a7d-47a0-b95c-af442c48e668.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/7a/7ab4cd6e-b2ee-4cce-8f29-62c54d1d8d59.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/native/c3/c399da9f-04b4-5696-b575-a89d47e847e2.jpg",
+          "bytes": 0,
+          "encoded": 176990,
+          "duration": 1.3999999985098839
+        },
+        {
+          "name": "/assets/main/native/a5/a585510c-56b7-4feb-8db3-ca0c65ccf147.png",
+          "bytes": 0,
+          "encoded": 34716,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/73/7329ca20-b752-4a63-80d1-2c0382be6808.png",
+          "bytes": 0,
+          "encoded": 18365,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/a0/a01043fa-3fc0-4065-9153-8508f82ae876.png",
+          "bytes": 0,
+          "encoded": 24137,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/f4/f475fa1f-33b7-48a5-8f93-b2fbeb95dfb5.png",
+          "bytes": 0,
+          "encoded": 181,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/5d/5db3f4e7-f309-4994-8182-19591d8023e2.png",
+          "bytes": 0,
+          "encoded": 14931,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/14/14edef1e-5eb2-45a6-9b12-e04ce29a8def.png",
+          "bytes": 0,
+          "encoded": 2371,
+          "duration": 0.8999999985098839
+        },
+        {
+          "name": "/assets/main/native/d9/d96e0d42-70d7-4f14-bf44-e2dfa8da9c8e.png",
+          "bytes": 0,
+          "encoded": 94316,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/main/native/b7/b7250e6f-773d-48ad-90df-b383cb5632c9.png",
+          "bytes": 0,
+          "encoded": 2503,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/main/native/8b/8b047316-bb28-4afd-803d-091bbedc649c.png",
+          "bytes": 0,
+          "encoded": 1838,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/main/native/d3/d3fce2e9-444b-4d25-9240-f4ca3faf2149.png",
+          "bytes": 0,
+          "encoded": 595,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/native/f9/f9c7161f-d370-47be-9914-c6ef77617667.png",
+          "bytes": 0,
+          "encoded": 624,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/b8/b8f56580-bf1d-4e07-88ea-bb64ad7aa4d5.png",
+          "bytes": 0,
+          "encoded": 476,
+          "duration": 0.7999999970197678
+        },
+        {
+          "name": "/assets/main/native/3a/3a0a0e15-b745-4c6a-94a2-51bccc8c961f.png",
+          "bytes": 0,
+          "encoded": 1741,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/9b/9b13fede-9a7d-47a0-b95c-af442c48e668.png",
+          "bytes": 0,
+          "encoded": 583,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/7a/7ab4cd6e-b2ee-4cce-8f29-62c54d1d8d59.png",
+          "bytes": 0,
+          "encoded": 39334,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/main/import/7f/7f3d4e15-bdeb-495f-949c-f6752cf97814.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/42/42606b4c-f251-4ec0-a84f-bebc5f451e80.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/c8/c89c2ef4-bd7f-4510-89fc-1bfa6d383231.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.30000000074505806
+        },
+        {
+          "name": "/assets/main/import/64/643a00ce-0766-4f10-917d-5971467a3c52.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.8999999985098839
+        },
+        {
+          "name": "/assets/main/import/28/28cda84a-aaf1-48a2-a548-d2a1e43af21b.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/8c/8c15e33c-a831-4ddf-8771-b00bf9266c48.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/import/ef/ef1fb48b-ac08-40ee-85b5-568a12d07065.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/03/03623f5f-5dfc-47f9-8a00-8c7c28933fd7.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/import/98/98ea5dea-c358-4d96-9890-2fcaad1ec892.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/import/86/86a07ee3-8f77-4441-8861-5c49aa550ad3.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/b9/b9a1d86e-dce6-404c-88b7-7a7f8284fe60.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/97/972f991a-5e15-4723-b36d-18841299efb0.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/7f/7f3d4e15-bdeb-495f-949c-f6752cf97814.png",
+          "bytes": 0,
+          "encoded": 1614,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/42/42606b4c-f251-4ec0-a84f-bebc5f451e80.png",
+          "bytes": 0,
+          "encoded": 95796,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/c8/c89c2ef4-bd7f-4510-89fc-1bfa6d383231.png",
+          "bytes": 0,
+          "encoded": 98207,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/64/643a00ce-0766-4f10-917d-5971467a3c52.png",
+          "bytes": 0,
+          "encoded": 38599,
+          "duration": 0.9000000022351742
+        },
+        {
+          "name": "/assets/main/native/28/28cda84a-aaf1-48a2-a548-d2a1e43af21b.png",
+          "bytes": 0,
+          "encoded": 41919,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/8c/8c15e33c-a831-4ddf-8771-b00bf9266c48.png",
+          "bytes": 0,
+          "encoded": 68511,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/ef/ef1fb48b-ac08-40ee-85b5-568a12d07065.png",
+          "bytes": 0,
+          "encoded": 37710,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/03/03623f5f-5dfc-47f9-8a00-8c7c28933fd7.png",
+          "bytes": 0,
+          "encoded": 42067,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/98/98ea5dea-c358-4d96-9890-2fcaad1ec892.png",
+          "bytes": 0,
+          "encoded": 94652,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/86/86a07ee3-8f77-4441-8861-5c49aa550ad3.png",
+          "bytes": 0,
+          "encoded": 91777,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/native/b9/b9a1d86e-dce6-404c-88b7-7a7f8284fe60.png",
+          "bytes": 0,
+          "encoded": 84843,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/97/972f991a-5e15-4723-b36d-18841299efb0.png",
+          "bytes": 0,
+          "encoded": 95390,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/44/44d5bb88-c968-477d-adfe-638197ee0630.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/5c/5c18fa51-6551-4b1c-aa27-249b0e23750a.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/4d/4dcaca1c-b5ae-4d51-ae11-20ea086b1e89.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/3c/3c8165ce-84e3-44c3-aea0-7beb5c80a4df.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/8f/8f90a92b-8979-46ba-85ce-537005e85b1d.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/7a/7ab29121-8e43-486f-b832-c24badd7cd30.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/main/import/e9/e964935e-55cf-49e7-afa3-67c53ba0329e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.30000000074505806
+        },
+        {
+          "name": "/assets/main/import/8e/8ed29826-037a-4036-8410-226eb7fe244e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.29999999701976776
+        },
+        {
+          "name": "/assets/main/import/b4/b43063cb-fdf7-4463-b757-c8b5c95289a7.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/import/e2/e2aa6810-87e5-4ebd-8146-36c27debba05.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/import/ad/ad11083c-ee98-44da-a24e-1d7181fa4780.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/import/36/36756d59-0d41-4f9b-a7f5-c164f1137d95.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/54/541cea1d-3424-4451-bd09-6991090fd82a.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.30000000074505806
+        },
+        {
+          "name": "/assets/main/import/04/049f3026-26ca-493c-88c7-d202930300ba.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/main/import/b4/b4aa7cf9-2bf5-4e54-a943-089754f0b7e2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/import/dc/dc79726e-21a8-4555-bfd0-41c5d4f54c2a.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/native/44/44d5bb88-c968-477d-adfe-638197ee0630.png",
+          "bytes": 0,
+          "encoded": 2091,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/main/native/5c/5c18fa51-6551-4b1c-aa27-249b0e23750a.png",
+          "bytes": 0,
+          "encoded": 4354,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/4d/4dcaca1c-b5ae-4d51-ae11-20ea086b1e89.png",
+          "bytes": 0,
+          "encoded": 1166,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/native/3c/3c8165ce-84e3-44c3-aea0-7beb5c80a4df.png",
+          "bytes": 0,
+          "encoded": 6702,
+          "duration": 0.7000000029802322
+        },
+        {
+          "name": "/assets/main/native/8f/8f90a92b-8979-46ba-85ce-537005e85b1d.png",
+          "bytes": 0,
+          "encoded": 1258,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/7a/7ab29121-8e43-486f-b832-c24badd7cd30.png",
+          "bytes": 0,
+          "encoded": 3439,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/native/e9/e964935e-55cf-49e7-afa3-67c53ba0329e.png",
+          "bytes": 0,
+          "encoded": 1852,
+          "duration": 0.29999999701976776
+        },
+        {
+          "name": "/assets/main/native/8e/8ed29826-037a-4036-8410-226eb7fe244e.png",
+          "bytes": 0,
+          "encoded": 6737,
+          "duration": 0.9000000022351742
+        },
+        {
+          "name": "/assets/main/native/b4/b43063cb-fdf7-4463-b757-c8b5c95289a7.png",
+          "bytes": 0,
+          "encoded": 78,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/e2/e2aa6810-87e5-4ebd-8146-36c27debba05.png",
+          "bytes": 0,
+          "encoded": 2313,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/native/ad/ad11083c-ee98-44da-a24e-1d7181fa4780.png",
+          "bytes": 0,
+          "encoded": 1173,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/main/native/36/36756d59-0d41-4f9b-a7f5-c164f1137d95.png",
+          "bytes": 0,
+          "encoded": 963,
+          "duration": 0.7000000029802322
+        },
+        {
+          "name": "/assets/main/native/54/541cea1d-3424-4451-bd09-6991090fd82a.png",
+          "bytes": 0,
+          "encoded": 344,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/main/native/04/049f3026-26ca-493c-88c7-d202930300ba.png",
+          "bytes": 0,
+          "encoded": 1038,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/main/native/b4/b4aa7cf9-2bf5-4e54-a943-089754f0b7e2.png",
+          "bytes": 0,
+          "encoded": 342,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/main/native/dc/dc79726e-21a8-4555-bfd0-41c5d4f54c2a.png",
+          "bytes": 0,
+          "encoded": 78,
+          "duration": 0.8999999985098839
+        },
+        {
+          "name": "/assets/main/import/33/33130142-70dd-4e93-82f2-dd5a05ee8aad.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/main/native/33/33130142-70dd-4e93-82f2-dd5a05ee8aad.png",
+          "bytes": 0,
+          "encoded": 9899,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/config.json",
+          "bytes": 0,
+          "encoded": 4101,
+          "duration": 0.9000000022351742
+        },
+        {
+          "name": "/assets/storybook/index.js",
+          "bytes": 0,
+          "encoded": 605,
+          "duration": 0
+        },
+        {
+          "name": "/assets/storybook/import/39/399b7469-bd30-59b3-a65b-06a0c64b0b08@f9941.json",
+          "bytes": 0,
+          "encoded": 568,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/import/67/6765064e-7f10-528e-ade9-bb3ab7d3de47@f9941.json",
+          "bytes": 0,
+          "encoded": 571,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/storybook/import/f3/f3267011-5c4c-5aa5-b2ea-f79ff6dc0c50@f9941.json",
+          "bytes": 0,
+          "encoded": 549,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/8e/8eff4675-7689-5d95-bb36-8ccc3f99f158@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/ca/caf84029-00bb-5fac-bdbe-cee5c14b9e07@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/2d/2d8559db-d9a5-56dc-a237-b9262fe8bdd2@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/69/690c522e-69f2-5207-9cca-dbba4bd9e331@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/9e/9efdbc6f-72b7-5016-8a17-bb0d92cf5c1c@f9941.json",
+          "bytes": 0,
+          "encoded": 549,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/c7/c787c326-4f0d-5616-b8e9-7da4bcc5d08e@f9941.json",
+          "bytes": 0,
+          "encoded": 560,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/c2/c246ace4-b551-564c-87de-f19ab751be3c@f9941.json",
+          "bytes": 0,
+          "encoded": 560,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/d5/d528f290-cf5b-5469-9bf7-e5e33aacad5e@f9941.json",
+          "bytes": 0,
+          "encoded": 572,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/ba/ba466269-4786-5d7d-be32-4947a1f29b1b@f9941.json",
+          "bytes": 0,
+          "encoded": 554,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/69/69cb04bf-9700-58b4-b812-6327eec321c4@f9941.json",
+          "bytes": 0,
+          "encoded": 572,
+          "duration": 0.30000000074505806
+        },
+        {
+          "name": "/assets/storybook/import/1f/1f5e175f-5f1b-5987-ba13-f68f959c5084@f9941.json",
+          "bytes": 0,
+          "encoded": 560,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/7d/7d7b49c8-61a3-5332-a7fc-0067b4d4985e@f9941.json",
+          "bytes": 0,
+          "encoded": 571,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/03/03cc7e68a.json",
+          "bytes": 0,
+          "encoded": 936,
+          "duration": 0.7999999970197678
+        },
+        {
+          "name": "/assets/storybook/import/48/486060d1-66db-5d41-8776-c084b0f7dd3d@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/storybook/import/f6/f6c56ca4-aecf-5bbb-9892-c795e87188f5@f9941.json",
+          "bytes": 0,
+          "encoded": 573,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/import/9a/9ab0eab2-6548-5e06-acfb-a520952e22c4@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/import/23/2309a212-c82d-5319-a026-13bb8ef0d0bc@f9941.json",
+          "bytes": 0,
+          "encoded": 573,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/b8/b86fdfe4-dff5-5d0c-ad4f-d058b152e5f2@f9941.json",
+          "bytes": 0,
+          "encoded": 573,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/e4/e4d03f70-6da2-53bb-b48e-6762062b9738@f9941.json",
+          "bytes": 0,
+          "encoded": 561,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/39/399b7469-bd30-59b3-a65b-06a0c64b0b08.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/import/67/6765064e-7f10-528e-ade9-bb3ab7d3de47.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/f3/f3267011-5c4c-5aa5-b2ea-f79ff6dc0c50.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/storybook/import/8e/8eff4675-7689-5d95-bb36-8ccc3f99f158.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/storybook/import/ca/caf84029-00bb-5fac-bdbe-cee5c14b9e07.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/2d/2d8559db-d9a5-56dc-a237-b9262fe8bdd2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/69/690c522e-69f2-5207-9cca-dbba4bd9e331.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/9e/9efdbc6f-72b7-5016-8a17-bb0d92cf5c1c.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/23/2309a212-c82d-5319-a026-13bb8ef0d0bc.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/import/b8/b86fdfe4-dff5-5d0c-ad4f-d058b152e5f2.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/import/e4/e4d03f70-6da2-53bb-b48e-6762062b9738.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.29999999701976776
+        },
+        {
+          "name": "/assets/storybook/import/9a/9ab0eab2-6548-5e06-acfb-a520952e22c4.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/storybook/import/f6/f6c56ca4-aecf-5bbb-9892-c795e87188f5.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/48/486060d1-66db-5d41-8776-c084b0f7dd3d.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/7d/7d7b49c8-61a3-5332-a7fc-0067b4d4985e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.30000000074505806
+        },
+        {
+          "name": "/assets/storybook/native/39/399b7469-bd30-59b3-a65b-06a0c64b0b08.jpg",
+          "bytes": 0,
+          "encoded": 216852,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/native/67/6765064e-7f10-528e-ade9-bb3ab7d3de47.jpg",
+          "bytes": 0,
+          "encoded": 206252,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/native/f3/f3267011-5c4c-5aa5-b2ea-f79ff6dc0c50.png",
+          "bytes": 0,
+          "encoded": 74469,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/native/8e/8eff4675-7689-5d95-bb36-8ccc3f99f158.png",
+          "bytes": 0,
+          "encoded": 75717,
+          "duration": 0.6000000014901161
+        },
+        {
+          "name": "/assets/storybook/native/ca/caf84029-00bb-5fac-bdbe-cee5c14b9e07.png",
+          "bytes": 0,
+          "encoded": 68948,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/native/2d/2d8559db-d9a5-56dc-a237-b9262fe8bdd2.png",
+          "bytes": 0,
+          "encoded": 51597,
+          "duration": 0.3999999985098839
+        },
+        {
+          "name": "/assets/storybook/native/69/690c522e-69f2-5207-9cca-dbba4bd9e331.png",
+          "bytes": 0,
+          "encoded": 78815,
+          "duration": 0.7000000029802322
+        },
+        {
+          "name": "/assets/storybook/native/9e/9efdbc6f-72b7-5016-8a17-bb0d92cf5c1c.png",
+          "bytes": 0,
+          "encoded": 83321,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/native/23/2309a212-c82d-5319-a026-13bb8ef0d0bc.png",
+          "bytes": 0,
+          "encoded": 263377,
+          "duration": 0.7000000029802322
+        },
+        {
+          "name": "/assets/storybook/native/b8/b86fdfe4-dff5-5d0c-ad4f-d058b152e5f2.png",
+          "bytes": 0,
+          "encoded": 187591,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/storybook/native/e4/e4d03f70-6da2-53bb-b48e-6762062b9738.png",
+          "bytes": 0,
+          "encoded": 190974,
+          "duration": 0.5999999977648258
+        },
+        {
+          "name": "/assets/storybook/native/9a/9ab0eab2-6548-5e06-acfb-a520952e22c4.png",
+          "bytes": 0,
+          "encoded": 245169,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/native/f6/f6c56ca4-aecf-5bbb-9892-c795e87188f5.png",
+          "bytes": 0,
+          "encoded": 133397,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/native/48/486060d1-66db-5d41-8776-c084b0f7dd3d.png",
+          "bytes": 0,
+          "encoded": 253445,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/native/7d/7d7b49c8-61a3-5332-a7fc-0067b4d4985e.png",
+          "bytes": 0,
+          "encoded": 985004,
+          "duration": 1
+        },
+        {
+          "name": "/assets/storybook/import/1f/1f5e175f-5f1b-5987-ba13-f68f959c5084.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.8999999985098839
+        },
+        {
+          "name": "/assets/storybook/import/69/69cb04bf-9700-58b4-b812-6327eec321c4.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.7000000029802322
+        },
+        {
+          "name": "/assets/storybook/import/ba/ba466269-4786-5d7d-be32-4947a1f29b1b.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/d5/d528f290-cf5b-5469-9bf7-e5e33aacad5e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/import/c2/c246ace4-b551-564c-87de-f19ab751be3c.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.4000000022351742
+        },
+        {
+          "name": "/assets/storybook/import/c7/c787c326-4f0d-5616-b8e9-7da4bcc5d08e.json",
+          "bytes": 0,
+          "encoded": 72,
+          "duration": 0.29999999701976776
+        },
+        {
+          "name": "/assets/storybook/native/1f/1f5e175f-5f1b-5987-ba13-f68f959c5084.png",
+          "bytes": 0,
+          "encoded": 134439,
+          "duration": 0.8999999985098839
+        },
+        {
+          "name": "/assets/storybook/native/69/69cb04bf-9700-58b4-b812-6327eec321c4.png",
+          "bytes": 0,
+          "encoded": 117859,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/native/ba/ba466269-4786-5d7d-be32-4947a1f29b1b.png",
+          "bytes": 0,
+          "encoded": 88704,
+          "duration": 0.5
+        },
+        {
+          "name": "/assets/storybook/native/d5/d528f290-cf5b-5469-9bf7-e5e33aacad5e.png",
+          "bytes": 0,
+          "encoded": 116716,
+          "duration": 0.8000000007450581
+        },
+        {
+          "name": "/assets/storybook/native/c2/c246ace4-b551-564c-87de-f19ab751be3c.png",
+          "bytes": 0,
+          "encoded": 119664,
+          "duration": 0.6999999992549419
+        },
+        {
+          "name": "/assets/storybook/native/c7/c787c326-4f0d-5616-b8e9-7da4bcc5d08e.png",
+          "bytes": 0,
+          "encoded": 140408,
+          "duration": 0.6000000014901161
+        }
+      ],
+      "heap": {
+        "used": 41662373,
+        "total": 86010209
+      }
+    }
+  ],
+  "errors": [],
+  "external_requests": [],
+  "browser_version": "158.0.8127.91",
+  "stability": {
+    "completed_cycles": 200,
+    "before": {
+      "usedSize": 13558436,
+      "totalSize": 14213120,
+      "embedderHeapUsedSize": 4934208,
+      "backingStorageSize": 5503132,
+      "nodes": 317,
+      "stageNodes": 222,
+      "pairViews": 1,
+      "pooledPhysics": 4,
+      "assetCount": 220
+    },
+    "after": {
+      "usedSize": 13252568,
+      "totalSize": 14213120,
+      "embedderHeapUsedSize": 4910712,
+      "backingStorageSize": 5503132,
+      "nodes": 317,
+      "stageNodes": 222,
+      "pairViews": 1,
+      "pooledPhysics": 4,
+      "assetCount": 220
+    },
+    "js_heap_delta_bytes": -305868
+  },
+  "functional_ready_ms": 868.6999999992549,
+  "performance_budgets": {
+    "desktop_avg_fps_min": 50,
+    "desktop_p95_frame_ms_max": 33.4,
+    "cpu4_avg_fps_min": 30,
+    "cold_ready_ms_max": 22000,
+    "post_gc_heap_growth_mib_max": 5
+  },
+  "elapsed_seconds": 140.28,
+  "passed": 37,
+  "failed": 0
+}

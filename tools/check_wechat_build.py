@@ -4,11 +4,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import json
+import os
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build/wechatgame'
-OUT = ROOT / 'output/verification'
+OUT = Path(os.environ.get('GAME_CHECK_OUTPUT', str(ROOT / 'output/verification')))
 
 
 def main():
@@ -21,6 +22,9 @@ def main():
     assert not (BUILD / 'assets/storybook').exists(), 'storybook duplicated in main package'
     bundle = json.loads((BUILD / 'subpackages/storybook/config.json').read_text(encoding='utf-8'))
     assert len(bundle['paths']) >= 42, 'storybook bundle is empty or incomplete'
+    assert any(path[0] == 'level-previews' for path in bundle['paths'].values()), 'level preview atlas missing from subpackage'
+    for i in range(1,7):
+        assert any(path[0] == f'endless-{i}' for path in bundle['paths'].values()), f'endless-{i} missing'
     for name in ['first-screen.js', 'moon-startup.jpg']:
         assert (BUILD / name).read_bytes() == (ROOT / 'build-templates/wechatgame' / name).read_bytes(), name
     assert (ROOT / 'assets/art/startup-moon.jpg').read_bytes() == (BUILD / 'moon-startup.jpg').read_bytes()

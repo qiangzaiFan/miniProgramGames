@@ -1,5 +1,5 @@
-import { Button, Color, Font, Graphics, Label, Node, Sprite, SpriteFrame, UITransform } from 'cc';
-import { Flight, HEIGHT, PLAYER_X, STORYBOOK_SHAPES, WIDTH } from './Flight';
+import { Button, Color, Font, Graphics, Label, Node, Rect, Size, Sprite, SpriteFrame, UITransform, Vec2 } from 'cc';
+import { ENDLESS_SHAPES, Flight, HEIGHT, PLAYER_X, STORYBOOK_SHAPES, WIDTH } from './Flight';
 import type { Obstacle } from './Flight';
 import { getChapter, getLevel, LEVEL_CATALOG } from './LevelCatalog';
 import type { ProgressData } from './ProgressStore';
@@ -20,6 +20,7 @@ export interface Presentation {
   reviveHint: string;
   adPending: boolean;
   startupProgress: number;
+  progressSaved: boolean;
 }
 
 export interface StorybookArt {
@@ -27,6 +28,8 @@ export interface StorybookArt {
   scene: SpriteFrame;
   emblems: SpriteFrame[];
   hazards: SpriteFrame[];
+  levelPreviews: SpriteFrame;
+  endlessHazards: SpriteFrame[];
 }
 interface PairView { sky: Sprite; ground: Sprite; warning: Graphics; bolt: Sprite }
 type ButtonSkin = 'primary' | 'secondary';
@@ -34,7 +37,7 @@ const SKINS = {
   primary: ['#E8BE77', '#27354A', '#FFF0D1'],
   secondary: ['#40516C', '#FFF3D5', '#A1B6BC'],
 };
-const ROUTE = [[-102, 164], [0, 118], [102, 72], [0, 26], [-102, -20], [0, -66], [102, -112], [0, -158]];
+const ROUTE = [[-102, 148], [0, 118], [102, 72], [0, 26], [-102, -20], [0, -66], [102, -112], [0, -158]];
 const BEHAVIOR_COPY: Record<string, string> = {
   static: '轻点上升，松手下落',
   'cloud-current': '气流将至 · 留意流光方向',
@@ -67,6 +70,7 @@ export class MoonStage {
   private readonly groups = new Map<string, Node>();
   private art?: StorybookArt;
   private readonly oldFrames = new Map<string, SpriteFrame>();
+  private readonly levelPreviews: SpriteFrame[] = [];
   private lastBackdrop = '';
   private mapSignature = '';
   private levelSignature = '';
@@ -117,7 +121,23 @@ export class MoonStage {
     this.art = art;
     this.assetReady = true;
     for (let index = 1; index <= 6; index += 1) this.sprites.get('Chapter Emblem ' + index)!.spriteFrame = art.emblems[index - 1];
+    for (let chapter = 0; chapter < 6; chapter += 1) {
+      for (let level = 0; level < 8; level += 1) {
+        const frame = new SpriteFrame();
+        frame.name = `chapter-${chapter + 1}-level-${level + 1}-preview`;
+        frame.reset({ texture: art.levelPreviews.texture, rect: new Rect(level * 128, chapter * 128, 128, 128),
+          originalSize: new Size(128, 128), offset: new Vec2() });
+        frame.packable = false;
+        this.levelPreviews.push(frame);
+      }
+    }
     this.lastBackdrop = '';
+    this.levelSignature = '';
+  }
+
+  dispose() {
+    for (const frame of this.levelPreviews) frame.destroy();
+    this.levelPreviews.length = 0;
   }
 
   showAssetError() { this.setText('Startup Error', '画卷载入失败，请重新打开小游戏'); }
@@ -245,13 +265,13 @@ export class MoonStage {
     this.button('Endless', '无尽飞行', map, 164, 44).setPosition(90, -293);
   }
 
-  private drawLock(node: Node) {
+  private drawLock(node: Node, tint = '#494E62') {
     const graphics = node.addComponent(Graphics);
-    graphics.strokeColor = color('#494E62');
+    graphics.strokeColor = color(tint);
     graphics.lineWidth = 2;
     graphics.roundRect(-5, 0, 10, 10, 5);
     graphics.stroke();
-    graphics.fillColor = color('#494E62');
+    graphics.fillColor = color(tint);
     graphics.roundRect(-8, -9, 16, 13, 3);
     graphics.fill();
   }
@@ -268,12 +288,26 @@ export class MoonStage {
     }
     trail.fill();
     for (let index = 1; index <= 8; index += 1) {
-      const node = this.button('Level Card ' + index, String(index), levels, 58, 58);
+      const node = this.button('Level Card ' + index, String(index), levels, 66, 66);
       node.setPosition(ROUTE[index - 1][0], ROUTE[index - 1][1]);
-      this.panel('Level Caption Plaque ' + index, node, 104, 22, '#173543', 242, 10).setPosition(0, -40);
-      this.text('Level Caption ' + index, '', node, 11, '#FFF3D5', 112, 22).node.setPosition(0, -40);
-      this.text('Level Star ' + index, '', node, 12, '#FFE09F', 90, 18).node.setPosition(0, 40);
-      this.drawLock(this.make('Level Lock ' + index, node, 20, 24));
+      this.picture('Level Preview ' + index, this.oldFrames.get('Startup Backdrop') ?? this.poses[0], node, 64, 64);
+      this.make('Level Preview Shade ' + index, node, 64, 64).addComponent(Graphics);
+      const badge = this.panel('Level Number ' + index, node, 22, 18, '#FAE8C2', 255, 8);
+      badge.setPosition(-22, -23);
+      const number = this.node('Level Card ' + index + ' Text');
+      number.setSiblingIndex(node.children.length - 1);
+      number.setPosition(-22, -23);
+      number.getComponent(UITransform)!.setContentSize(22, 18);
+      this.labels.get('Level Card ' + index + ' Text')!.fontSize = 12;
+      const lock = this.panel('Level Lock ' + index, node, 24, 24, '#234753', 250, 12);
+      lock.setPosition(24, 22);
+      const icon = this.make('Level Lock Icon ' + index, lock, 20, 24);
+      icon.setScale(.66, .66, 1);
+      this.drawLock(icon, '#FFF3D5');
+      this.panel('Level Caption Plaque ' + index, node, 104, 22, '#173543', 242, 10).setPosition(0, -46);
+      this.text('Level Caption ' + index, '', node, 11, '#FFF3D5', 112, 22).node.setPosition(0, -46);
+      this.panel('Level Star Plaque ' + index, node, 40, 16, '#173543', 245, 7).setPosition(13, -23);
+      this.text('Level Star ' + index, '', node, 10, '#FFE09F', 40, 16).node.setPosition(13, -23);
     }
     this.text('Level Tip', '点击关卡查看目标与玩法', levels, 12).node.setPosition(0, -237);
     this.button('Levels Back', '返回地图', levels, 192, 44, 'secondary').setPosition(0, -293);
@@ -332,11 +366,12 @@ export class MoonStage {
     this.picture('Revive Emblem', this.oldFrames.get('Jade Rabbit')!, revive, 70, 70).node.setPosition(0, 105);
     this.text('Revive Heading', '借月光，再飞一程', revive, 25).node.setPosition(0, 44);
     this.text('Revive Hint', '', revive, 14, '#DCE9DD', 292, 50).node.setPosition(0, -5);
-    this.button('Revive Button', '看视频继续', revive, 264, 50).setPosition(0, -73);
+    this.button('Revive Button', '观看广告继续', revive, 264, 50).setPosition(0, -73);
     this.button('Give Up Button', '结束本关', revive, 185, 42, 'secondary').setPosition(0, -132);
-    const countdown = this.panel('Countdown Panel', modal, 160, 172);
-    this.text('Countdown Value', '', countdown, 65, '#FFF3D5', 140, 90).node.setPosition(0, 20);
-    this.text('Countdown Hint', '准备起飞', countdown, 14).node.setPosition(0, -49);
+    const countdown = this.panel('Countdown Panel', modal, 278, 222);
+    this.text('Countdown Heading', '', countdown, 20, '#F5D48E', 252, 34).node.setPosition(0, 77);
+    this.text('Countdown Value', '', countdown, 65, '#FFF3D5', 140, 90).node.setPosition(0, 10);
+    this.text('Countdown Hint', '准备起飞', countdown, 13, '#FFF3D5', 250, 38).node.setPosition(0, -72);
   }
 
   layout(width: number, height: number, top: number, bottom: number, menuBottom: number, _menuLeft: number) {
@@ -442,11 +477,14 @@ export class MoonStage {
     if (flight.state === 'countdown') {
       this.node('Countdown Panel').active = true;
       this.setText('Countdown Value', String(Math.ceil(flight.countdown)));
-      this.setText('Countdown Hint', flight.revived ? '返回月光驿站' : '准备起飞');
+      this.setText('Countdown Heading', flight.preparing && level ? level.title : '准备继续飞行');
+      this.setText('Countdown Hint', flight.preparing ? '看清前方路线 · 倒计时后起飞' : flight.revived ? flight.mode === 'endless' ? '保留分数，继续飞行' : '返回月光驿站' : '准备起飞');
     }
     if (flight.state === 'reviveOffer') {
       this.node('Revive Panel').active = true;
+      this.setText('Revive Heading', flight.mode === 'endless' ? '月光接力，继续飞行' : '借月光，再飞一程');
       this.setText('Revive Hint', info.reviveHint);
+      this.setText('Give Up Button Text', flight.mode === 'endless' ? '结束本局' : '结束本关');
       this.enable('Revive Button', !info.adPending);
       this.enable('Give Up Button', !info.adPending);
     }
@@ -455,7 +493,7 @@ export class MoonStage {
       const won = flight.completed;
       this.setText('Result Heading', won ? '月门已抵达' : '再借一缕月光');
       this.setText('Result Stars', won ? '★'.repeat(info.resultStars) + '☆'.repeat(3 - info.resultStars) : '还差一点点');
-      this.setText('Result Status', won ? '月华 ' + flight.collected + '/' + flight.targetCollectibles + '  ·  云门 ' + flight.score + '\n星图已更新，继续下一段旅程' : '飞行结束 · 已穿越 ' + flight.score + ' 处云门\n看清通道节奏，再试一次');
+      this.setText('Result Status', won ? '月华 ' + flight.collected + '/' + flight.targetCollectibles + '  ·  云门 ' + flight.score + '\n' + (info.progressSaved ? '进度已保存到本机，继续下一段旅程' : '本地保存失败，进度暂存于本次游戏') : '飞行结束 · 已穿越 ' + flight.score + ' 处云门\n看清通道节奏，再试一次');
       this.node('Next Level').active = won;
       this.node('Retry').setPosition(0, won ? -129 : -89);
       this.node('Return from Result').setPosition(0, won ? -183 : -151);
@@ -486,23 +524,36 @@ export class MoonStage {
 
   private drawLevels(info: Presentation) {
     this.groups.get('Levels')!.active = true;
-    const signature = JSON.stringify([info.selectedChapter, info.progress.unlockedLevel, info.progress.levelStars]);
+    const signature = JSON.stringify([info.selectedChapter, info.progress.unlockedLevel, info.progress.levelStars, info.progressSaved]);
     if (signature === this.levelSignature) return;
     this.levelSignature = signature;
     const chapter = getChapter(info.selectedChapter);
     this.setText('Level Heading', chapter.title);
     this.setText('Level Subtitle', chapter.subtitle);
     this.setText('Level Stars', '本章 ' + chapter.levels.reduce((sum, level) => sum + (info.progress.levelStars[level.id] ?? 0), 0) + ' / 24 星');
+    this.setText('Level Tip', info.progressSaved ? '进度保存在本机 · 点击关卡查看详情' : '本地保存失败，请释放存储后重试');
     for (const level of chapter.levels) {
       const unlocked = info.progress.unlockedLevel >= (chapter.id - 1) * 8 + level.index;
       const stars = info.progress.levelStars[level.id] ?? 0;
       const node = this.node('Level Card ' + level.index);
       node.getComponent(Button)!.interactable = unlocked;
-      this.paintPanel(node, unlocked ? chapter.themeColor : '#D9DCE5', 255, stars > 0 ? '#FFF3D5' : '#C6AD79', 28);
+      const current = info.progress.unlockedLevel === (chapter.id - 1) * 8 + level.index;
+      this.paintPanel(node, unlocked ? '#F9E6BE' : '#526A71', 255, current ? '#FFF0C5' : stars > 0 ? '#F5D48E' : '#B8C5BC', 33);
+      const preview = this.sprites.get('Level Preview ' + level.index)!;
+      preview.spriteFrame = this.levelPreviews[(chapter.id - 1) * 8 + level.index - 1];
+      preview.color = Color.WHITE;
+      const shade = this.node('Level Preview Shade ' + level.index).getComponent(Graphics)!;
+      shade.clear();
+      if (!unlocked) {
+        shade.fillColor = color('#173543', 66);
+        shade.circle(0, 0, 30);
+        shade.fill();
+      }
       this.node('Level Lock ' + level.index).active = !unlocked;
-      this.node('Level Card ' + level.index + ' Text').active = unlocked;
+      this.labels.get('Level Card ' + level.index + ' Text')!.color = color('#27354A');
       this.setText('Level Caption ' + level.index, level.title);
       this.setText('Level Star ' + level.index, stars > 0 ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '');
+      this.node('Level Star Plaque ' + level.index).active = stars > 0;
     }
   }
 
@@ -541,11 +592,12 @@ export class MoonStage {
       if (!visible) continue;
       const skyIndex = { cloud: 0, lightning: 1, wheel: 2 }[pair.sky];
       const groundIndex = { mountain: 3, pillar: 4, fireball: 5 }[pair.ground];
-      const frames = pair.illustrated ? this.art!.hazards : this.hazards;
+      const frames = pair.endlessArt ? this.art!.endlessHazards : pair.illustrated ? this.art!.hazards : this.hazards;
+      const shapes = pair.endlessArt ? ENDLESS_SHAPES : STORYBOOK_SHAPES;
       view.sky.spriteFrame = frames[skyIndex];
       view.ground.spriteFrame = frames[groundIndex];
-      const sh = pair.skyWidth * (pair.illustrated ? STORYBOOK_SHAPES[skyIndex].aspect : view.sky.spriteFrame!.originalSize.height / view.sky.spriteFrame!.originalSize.width);
-      const gh = pair.groundWidth * (pair.illustrated ? STORYBOOK_SHAPES[groundIndex].aspect : view.ground.spriteFrame!.originalSize.height / view.ground.spriteFrame!.originalSize.width);
+      const sh = pair.skyWidth * (pair.illustrated ? shapes[skyIndex].aspect : view.sky.spriteFrame!.originalSize.height / view.sky.spriteFrame!.originalSize.width);
+      const gh = pair.groundWidth * (pair.illustrated ? shapes[groundIndex].aspect : view.ground.spriteFrame!.originalSize.height / view.ground.spriteFrame!.originalSize.width);
       view.sky.node.getComponent(UITransform)!.setContentSize(pair.skyWidth, sh);
       view.ground.node.getComponent(UITransform)!.setContentSize(pair.groundWidth, gh);
       view.sky.node.setPosition(pair.x - WIDTH / 2, HEIGHT / 2 - pair.skyY);
@@ -619,9 +671,9 @@ export class MoonStage {
 
   private drawWarning(graphics: Graphics, pair: Obstacle) {
     graphics.clear();
-    const warning = pair.illustrated
-      ? pair.behavior !== 'static' && pair.x > PLAYER_X + 50 && pair.x < WIDTH + 20
-      : pair.telegraph || pair.sky === 'lightning' && pair.phase === 'warning';
+    // The old pale corridor bracket was read as an in-world vertical barrier.
+    // Illustrated hazards already communicate their mechanic through motion and HUD hints.
+    const warning = !pair.illustrated && (pair.telegraph || pair.sky === 'lightning' && pair.phase === 'warning');
     graphics.node.active = warning;
     if (!warning) return;
     graphics.lineWidth = 2;

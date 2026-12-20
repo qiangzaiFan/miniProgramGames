@@ -4,11 +4,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import json
+import os
 from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "output/verification"
+OUT = Path(os.environ.get("GAME_CHECK_OUTPUT", str(ROOT / "output/verification")))
 OUT.mkdir(parents=True, exist_ok=True)
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -83,7 +84,7 @@ try:
         assert page.evaluate("moon.info.screen") == "briefing", "level click failed"
         capture(page, "briefing")
         click(page, "Begin Level")
-        assert page.evaluate("moon.flight.state") == "playing", "begin click failed"
+        assert page.evaluate("moon.flight.state") == "countdown", "begin click failed"
         # Stop automatic updates so natural flight ticks can run deterministically.
         page.evaluate("moon.enabled = false")
         for index in range(1, 9):
@@ -95,6 +96,7 @@ try:
             outcome = page.evaluate("""(index) => {
               const f = moon.flight;
               let ticks = 0;
+              while(f.state==='countdown'&&ticks++<360)f.tick();ticks=0;
               while (f.state === 'playing' && ticks++ < 12000) {
                 const next = f.pairs.find(pair => pair.x + Math.max(pair.skyWidth, pair.groundWidth) / 2 > 111);
                 const goal = next ? next.center : 356;
@@ -132,6 +134,7 @@ try:
         page.evaluate("""() => {
           moon.startLevel(moon.currentLevel);
           const f = moon.flight;
+          for(let i=0;i<360;i++)f.tick();
           f.y = f.floor;
           for (let i = 0; i < 60; i++) f.tick();
           moon.refresh();

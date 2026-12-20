@@ -1,0 +1,123 @@
+{
+  "model": "gpt-image-2",
+  "source": "endless-obstacles-gpt2.png",
+  "prompt": "endless-obstacles-prompt.txt",
+  "method": "imagegen bundled CLI; magenta key removal; proportional downscale",
+  "sprites": [
+    {
+      "name": "endless-1",
+      "source_bounds": [
+        45,
+        88,
+        488,
+        425
+      ],
+      "source_size": [
+        443,
+        337
+      ],
+      "runtime_size": [
+        384,
+        292
+      ],
+      "aspect": 0.7604166666666666,
+      "bytes": 139037
+    },
+    {
+      "name": "endless-2",
+      "source_bounds": [
+        59,
+        68,
+        446,
+        471
+      ],
+      "source_size": [
+        387,
+        403
+      ],
+      "runtime_size": [
+        369,
+        384
+      ],
+      "aspect": 1.0406504065040652,
+      "bytes": 133265
+    },
+    {
+      "name": "endless-3",
+      "source_bounds": [
+        59,
+        42,
+        471,
+        449
+      ],
+      "source_size": [
+        412,
+        407
+      ],
+      "runtime_size": [
+        384,
+        379
+      ],
+      "aspect": 0.9869791666666666,
+      "bytes": 199136
+    },
+    {
+      "name": "endless-4",
+      "source_bounds": [
+        34,
+        41,
+        470,
+        457
+      ],
+      "source_size": [
+        436,
+        416
+      ],
+      "runtime_size": [
+        384,
+        366
+      ],
+      "aspect": 0.953125,
+      "bytes": 168359
+    },
+    {
+      "name": "endless-5",
+      "source_bounds": [
+        141,
+        30,
+        385,
+        491
+      ],
+      "source_size": [
+        244,
+        461
+      ],
+      "runtime_size": [
+        203,
+        384
+      ],
+      "aspect": 1.8916256157635467,
+      "bytes": 90811
+    },
+    {
+      "name": "endless-6",
+      "source_bounds": [
+        64,
+        66,
+        447,
+        466
+      ],
+      "source_size": [
+        383,
+        400
+      ],
+      "runtime_size": [
+        368,
+        384
+      ],
+      "aspect": 1.0434782608695652,
+      "bytes": 180109
+    }
+  ],
+  "total_runtime_bytes": 910717
+}

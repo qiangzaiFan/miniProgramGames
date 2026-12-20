@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { Flight, HEIGHT, PLAYER_X, RADIUS, STEP, STORYBOOK_SHAPES, silhouetteHits, boltPhase, difficulty, obstacleHits } = require('../assets/scripts/Flight.ts');
+const { Flight, HEIGHT, PLAYER_X, RADIUS, STEP, STORYBOOK_SHAPES, ENDLESS_SHAPES, silhouetteHits, boltPhase, difficulty, obstacleHits } = require('../assets/scripts/Flight.ts');
 
 test('one click lifts the character, while gravity and the visible boundaries end the round', () => {
   const events = [];
@@ -16,8 +16,10 @@ test('one click lifts the character, while gravity and the visible boundaries en
   assert.equal(game.y, HEIGHT + 65 - RADIUS);
   assert.equal(game.state, 'dying');
   for (let tick = 0; tick < 52; tick += 1) game.tick();
+  assert.equal(game.state, 'reviveOffer');
+  game.continueAfterDeath();
   assert.equal(game.state, 'result');
-  assert.deepEqual(events, ['flap', 'hit', 'result']);
+  assert.deepEqual(events, ['flap', 'hit', 'reviveOffer', 'result']);
 
   game.start(72);
   while (game.state === 'playing') {
@@ -137,4 +139,19 @@ test('frost hazards warn before closing and star bridges become solid only after
   pair.age = 2.2;
   flight.updateObstacle(pair, 0);
   assert.equal(pair.solid, true);
+});
+
+test('new endless silhouettes collide with solid art and leave transparent corners free at every sprite size', () => {
+  for (let index = 0; index < ENDLESS_SHAPES.length; index++) {
+    const shape = ENDLESS_SHAPES[index];
+    for (const width of [80, 120, 180]) {
+      const height = width * shape.aspect;
+      const row = shape.rows.find(row => row[0] >= 12);
+      const x = ((row[1] + row[2]) / 2 / 32 - .5) * width;
+      const y = ((row[0] + .5) / 32 - .5) * height;
+      assert.equal(silhouetteHits(index, x, y, 0, 0, width, height, 0, ENDLESS_SHAPES), true);
+      assert.equal(silhouetteHits(index, -width / 2, -height / 2, 0, 0, width, height, 0, ENDLESS_SHAPES), false);
+      assert.equal(silhouetteHits(index, 0, height / 2 + RADIUS + 1, 0, 0, width, height, RADIUS, ENDLESS_SHAPES), false);
+    }
+  }
 });

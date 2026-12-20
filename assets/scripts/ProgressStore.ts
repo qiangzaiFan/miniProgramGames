@@ -12,6 +12,7 @@ export interface ProgressData {
 export interface StorageLike {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
+  removeItem?(key: string): void;
 }
 
 export const PROGRESS_KEY = 'change-wont-fly-progress-v2';
@@ -37,6 +38,8 @@ export function emptyProgress(): ProgressData {
 export class ProgressStore {
   private readonly storage: StorageLike;
   private readonly key: string;
+  private session?: ProgressData;
+  lastSaveSucceeded = true;
 
   constructor(storage: StorageLike, key = PROGRESS_KEY) {
     this.storage = storage;
@@ -46,9 +49,9 @@ export class ProgressStore {
   load(): ProgressData {
     try {
       const raw = this.storage.getItem(this.key);
-      if (!raw || raw.length > MAX_SAVE_LENGTH) return emptyProgress();
+      if (!raw || raw.length > MAX_SAVE_LENGTH) return this.sessionCopy();
       const parsed = JSON.parse(raw) as Partial<ProgressData>;
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return emptyProgress();
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return this.sessionCopy();
       const levelStars = parsed.levelStars && typeof parsed.levelStars === 'object' && !Array.isArray(parsed.levelStars) ? parsed.levelStars : {};
       let totalStars = 0;
       const normalizedStars: Record<string, number> = {};
@@ -60,7 +63,7 @@ export class ProgressStore {
       const skins = Array.isArray(parsed.unlockedSkins) ? parsed.unlockedSkins.slice(0, 32).filter(
         (skin): skin is string => typeof skin === 'string' && /^[a-z][a-z0-9_-]{0,31}$/.test(skin),
       ) : [];
-      return {
+      const normalized: ProgressData = {
         version: 2,
         totalStars,
         moonlight: integer(parsed.moonlight, Number.MAX_SAFE_INTEGER),
@@ -69,16 +72,33 @@ export class ProgressStore {
         // Creator's loose ES5 array-spread transform does not expand Set iterators.
         unlockedSkins: ['default', ...skins].filter((skin, index, values) => values.indexOf(skin) === index),
       };
+      // A failed write or temporary stale read must not erase levels already cleared this session.
+      if (this.session) {
+        for (const id of Object.keys(this.session.levelStars)) {
+          normalized.levelStars[id] = Math.max(normalized.levelStars[id] ?? 0, this.session.levelStars[id]);
+        }
+        normalized.totalStars = Object.keys(normalized.levelStars).reduce((sum, id) => sum + normalized.levelStars[id], 0);
+        normalized.unlockedLevel = Math.max(normalized.unlockedLevel, this.session.unlockedLevel);
+        normalized.moonlight = Math.max(normalized.moonlight, this.session.moonlight);
+      }
+      this.session = JSON.parse(JSON.stringify(normalized)) as ProgressData;
+      return normalized;
     } catch {
-      return emptyProgress();
+      return this.sessionCopy();
     }
   }
 
+  private sessionCopy(): ProgressData {
+    return this.session ? JSON.parse(JSON.stringify(this.session)) as ProgressData : emptyProgress();
+  }
+
   save(progress: ProgressData): void {
+    this.session = JSON.parse(JSON.stringify(progress)) as ProgressData;
     try {
       this.storage.setItem(this.key, JSON.stringify(progress));
+      this.lastSaveSucceeded = true;
     } catch {
-      // Storage failure should not interrupt a run.
+      this.lastSaveSucceeded = false;
     }
   }
 

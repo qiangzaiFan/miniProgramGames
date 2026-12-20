@@ -1,0 +1,116 @@
+{
+  "total": 22,
+  "passed": 22,
+  "results": [
+    {
+      "id": "SEC-01",
+      "title": "malformed JSON falls back without crashing",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-02",
+      "title": "infinite values and out-of-range progress are bounded integers",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-03",
+      "title": "unknown level IDs cannot increase total stars",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-04",
+      "title": "prototype keys cannot pollute application objects",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-05",
+      "title": "invalid skins always retain the default skin",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-06",
+      "title": "500 malformed save payloads preserve finite bounded values",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-07",
+      "title": "invalid result numbers do not poison a recorded save",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-08",
+      "title": "storage access and write failures do not crash completion",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-09",
+      "title": "missing ad unit never grants a reward",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-10",
+      "title": "cancelled, missing and incorrectly typed close results never grant rewards",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-11",
+      "title": "only a completed video grants one reward and cleans up handlers",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-12",
+      "title": "ad construction failure degrades safely",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-13",
+      "title": "ad load rejection degrades safely",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-14",
+      "title": "concurrent show calls during loading cannot open multiple videos",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-15",
+      "title": "synchronous show exceptions release the lock and listeners",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-16",
+      "title": "asynchronous show failures release the lock and listeners",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-17",
+      "title": "disposing the service resolves a pending request and unregisters handlers",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-18",
+      "title": "oversized storage is rejected before parsing",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-19",
+      "title": "unknown or mismatched level results cannot unlock progress",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-20",
+      "title": "disposing during a hung preload resolves show without granting",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-21",
+      "title": "synchronous preload failure degrades safely",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-22",
+      "title": "a stalled ad preload times out without granting a reward",
+      "status": "PASS"
+    }
+  ]
+}
