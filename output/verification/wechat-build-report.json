@@ -1,6 +1,6 @@
 {
   "appid": "wx8a688a48f607672d",
-  "main_bytes": 3593694,
+  "main_bytes": 3775971,
   "subpackages": {
     "storybook": 1586701
   },
@@ -13,6 +13,16 @@
     [
       768,
       1024
+    ]
+  ],
+  "progress_labels": [
+    [
+      "0%",
+      "65%"
+    ],
+    [
+      "0%",
+      "65%"
     ]
   ],
   "errors": []

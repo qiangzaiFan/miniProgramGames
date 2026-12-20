@@ -84,6 +84,11 @@ let sloganVertexBuffer = null;
 let bgVertexBuffer = null;
 let vertexBufferProgress = null;
 let progress = 0.0;
+let progressTextCanvas = null;
+let progressTextTexture = null;
+let progressTextBuffer = null;
+let progressTextProgram = null;
+let progressTextValue = -1;
 let progressBarColor = [232 / 255, 190 / 255, 119 / 255, 1];
 let progressBackground = [38 / 255, 65 / 255, 78 / 255, 1];
 let afterTick = null;
@@ -179,7 +184,8 @@ function initBgVertexBuffer() {
 function initProgressVertexBuffer() {
     // the ratio value may be adjusted according to the image pixels
     const widthRatio = 0.5;
-    const heightRatio = (window.devicePixelRatio >= 2 ? 6 : 3) / canvas.height * 1.35;
+    const pixelRatio = canvas.width / (window.innerWidth || canvas.width);
+    const heightRatio = 4.05 * pixelRatio / canvas.height;
     const heightOffset = -0.8;
     const vertices = new Float32Array([
         widthRatio, heightOffset - heightRatio, 1,
@@ -190,6 +196,51 @@ function initProgressVertexBuffer() {
     vertexBufferProgress = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, vertexBufferProgress);
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+}
+
+function initProgressText() {
+    // The first canvas is the game screen; this additional canvas only rasterizes text.
+    progressTextCanvas = typeof wx !== 'undefined' && wx.createCanvas
+        ? wx.createCanvas() : document.createElement('canvas');
+    const pixelRatio = canvas.width / (window.innerWidth || canvas.width);
+    progressTextCanvas.width = Math.round(128 * pixelRatio);
+    progressTextCanvas.height = Math.round(48 * pixelRatio);
+    const widthRatio = progressTextCanvas.width / canvas.width;
+    const heightRatio = progressTextCanvas.height / canvas.height;
+    const centerY = -0.8 - 48 * pixelRatio / canvas.height;
+    progressTextBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, progressTextBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+        widthRatio, centerY - heightRatio, 1, 1,
+        widthRatio, centerY + heightRatio, 1, 0,
+        -widthRatio, centerY - heightRatio, 0, 1,
+        -widthRatio, centerY + heightRatio, 0, 0,
+    ]), gl.STATIC_DRAW);
+    progressTextTexture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, progressTextTexture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    progressTextProgram = initShaders(VS_LOGO, FS_LOGO);
+    updateProgressText();
+}
+
+function updateProgressText() {
+    const value = Math.floor(progress * 100);
+    if (progressTextValue === value) return;
+    progressTextValue = value;
+    const context = progressTextCanvas.getContext('2d');
+    const scale = progressTextCanvas.width / 128;
+    context.clearRect(0, 0, progressTextCanvas.width, progressTextCanvas.height);
+    context.font = '600 ' + (20 * scale) + 'px sans-serif';
+    context.fillStyle = '#FFF3D5';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText(value + '%', progressTextCanvas.width / 2, progressTextCanvas.height / 2);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, progressTextTexture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, progressTextCanvas);
 }
 
 function updateVertexBuffer() {
@@ -420,6 +471,8 @@ function draw() {
     useLogo && useDefaultLogo && drawTexture(gl, program, sloganTexture, sloganVertexBuffer, 4);
     // draw progress bar
     drawProgressBar(gl, programProgress, vertexBufferProgress, 3, progress, progressBarColor, progressBackground);
+    updateProgressText();
+    drawTexture(gl, progressTextProgram, progressTextTexture, progressTextBuffer, 4);
 }
 
 function tick() {
@@ -434,7 +487,8 @@ function tick() {
 }
 
 function end() {
-    return setProgress(1).then(() => {
+    // The scene continues this same artwork and progress while its bundle loads.
+    return setProgress(progress).then(() => {
         cancelAnimationFrame(rafHandle);
         gl.useProgram(null);
         gl.bindTexture(gl.TEXTURE_2D, null);
@@ -449,11 +503,16 @@ function end() {
         gl.deleteProgram(program);
         gl.deleteProgram(programBg);
         gl.deleteProgram(programProgress);
+        gl.deleteTexture(progressTextTexture);
+        gl.deleteBuffer(progressTextBuffer);
+        gl.deleteProgram(progressTextProgram);
+        progressTextCanvas = null;
     });
 }
 
 function setProgress(val) {
-    progress = val;
+    progress = Math.max(progress, Math.min(1, Math.max(0, Number(val) || 0)));
+    globalThis.__moonStartupProgress = progress;
     return new Promise((resolve, reject) => {
         afterTick = () => {
             resolve();
@@ -490,6 +549,7 @@ function start(alpha, antialias, useWebgl2) {
         programBg = initShaders(VS_BG, FS_BG);
     }
     programProgress = initShaders(VS_PROGRESSBAR, FS_PROGRESSBAR);
+    initProgressText();
     tick();
 
     return Promise.all([

@@ -139,6 +139,9 @@ def prepare():
     draw.text((384, 466), "嫦娥冲上月", font=title_font, fill="#FFF1D1", anchor="mm")
     draw.text((384, 558), "月宫画卷展开中", font=small_font, fill="#E8CE9B", anchor="mm")
     startup.convert("RGB").save(template / "moon-startup.jpg", quality=87, optimize=True)
+    startup_path = ROOT / "assets/art/startup-moon.jpg"
+    startup_path.write_bytes((template / "moon-startup.jpg").read_bytes())
+    write_meta(startup_path, startup.convert("RGB"))
     print(f"Prepared {len(emblems)} emblems, {len(obstacles)} obstacles and 2 backgrounds.")
     print(f"Bundle source bytes: {sum(p.stat().st_size for p in TARGET.iterdir() if p.suffix != '.meta')}")
 

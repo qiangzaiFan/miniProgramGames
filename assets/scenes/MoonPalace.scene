@@ -8781,6 +8781,10 @@
       "__uuid__": "58a37de1-a50f-45e6-95f9-528c74b77f82",
       "__expectedType__": "cc.AudioClip"
     },
-    "_id": "lai71KzGV1aUdCHj1DbUiw"
+    "_id": "lai71KzGV1aUdCHj1DbUiw",
+    "startupFrame": {
+      "__uuid__": "c399da9f-04b4-5696-b575-a89d47e847e2@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    }
   }
 ]

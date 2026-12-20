@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "success": true,
+  "status": null,
+  "taskId": null,
+  "info": {
+    "size": {
+      "total": 5353318,
+      "packages": [
+        {
+          "name": "TOTAL",
+          "size": 5353318
+        },
+        {
+          "name": "main",
+          "size": 3766862
+        },
+        {
+          "name": "/subpackages/storybook/",
+          "size": 1586456
+        }
+      ]
+    }
+  },
+  "message": null
+}

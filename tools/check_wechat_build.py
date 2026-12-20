@@ -23,6 +23,7 @@ def main():
     assert len(bundle['paths']) >= 42, 'storybook bundle is empty or incomplete'
     for name in ['first-screen.js', 'moon-startup.jpg']:
         assert (BUILD / name).read_bytes() == (ROOT / 'build-templates/wechatgame' / name).read_bytes(), name
+    assert (ROOT / 'assets/art/startup-moon.jpg').read_bytes() == (BUILD / 'moon-startup.jpg').read_bytes()
     files = [p for p in BUILD.rglob('*') if p.is_file()]
     subroots = [p['root'] for p in bundles]
     package_sizes = {p['name']: sum(f.stat().st_size for f in files
@@ -33,7 +34,7 @@ def main():
     assert all(size < 4 * 1024 * 1024 for size in package_sizes.values())
     assert project['appid'] == 'wx8a688a48f607672d' and project['compileType'] == 'game'
     report = {'appid': project['appid'], 'main_bytes': main_size, 'subpackages': package_sizes,
-              'startup_template_persisted': True, 'startup_sizes': [], 'errors': []}
+              'startup_template_persisted': True, 'startup_sizes': [], 'progress_labels': [], 'errors': []}
 
     class Quiet(SimpleHTTPRequestHandler):
         def log_message(self, *_args):
@@ -53,14 +54,27 @@ def main():
                 page.set_content(f'<style>body{{margin:0}}canvas{{display:block}}</style>'
                                  f'<canvas id="startup" width="{width}" height="{height}"></canvas>')
                 page.evaluate('window.canvas=document.querySelector("canvas");window.module={exports:{}}')
+                page.evaluate('''() => {
+                    window.progressLabels = [];
+                    const fillText = CanvasRenderingContext2D.prototype.fillText;
+                    CanvasRenderingContext2D.prototype.fillText = function(text, ...args) {
+                        progressLabels.push(text);
+                        return fillText.call(this, text, ...args);
+                    };
+                }''')
                 page.add_script_tag(path=str(BUILD / 'first-screen.js'))
                 page.evaluate('''async () => {
                     await Promise.race([module.exports.start('default','default','false'),
                       new Promise((_, reject) => setTimeout(() => reject(new Error('startup timeout')), 5000))]);
                     await module.exports.setProgress(.65);
+                    await module.exports.setProgress(.4);
                 }''')
+                assert page.evaluate('window.__moonStartupProgress') == .65, 'progress must never reset'
+                assert page.evaluate('progressLabels[progressLabels.length - 1]') == '65%'
                 page.locator('canvas').screenshot(path=str(OUT / f'startup-{width}x{height}.png'))
                 page.evaluate('module.exports.end()')
+                assert page.evaluate('window.__moonStartupProgress') == .65, 'scene must finish the remaining load'
+                report['progress_labels'].append(page.evaluate('progressLabels'))
                 report['startup_sizes'].append([width, height])
                 page.close()
             browser.close()

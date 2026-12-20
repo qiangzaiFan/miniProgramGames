@@ -21,9 +21,11 @@ CocosCreator.exe --project <工程绝对路径> --build "configPath=./build-conf
 
 在微信开发者工具导入 `build/wechatgame`，类型为「小游戏」。已配置 AppID `wx8a688a48f607672d`。网页构建位于 `build/web-mobile`，可在该目录运行 `python -m http.server 8000` 预览。
 
-`assets/storybook.meta` 通过 `bundleConfigID` 关联 `settings/v2/packages/builder.json` 的 Creator 3.8.8 配置。微信构建会将插画放入 `subpackages/storybook`；网页构建保留本地资源包。主包约3.43 MiB，插画分包约1.51 MiB。不要只修改生成后的构建目录。
+`assets/storybook.meta` 通过 `bundleConfigID` 关联 `settings/v2/packages/builder.json` 的 Creator 3.8.8 配置。微信构建会将插画放入 `subpackages/storybook`；网页构建保留本地资源包。主包约3.60 MiB，插画分包约1.51 MiB。不要只修改生成后的构建目录。
 
 微信启动页模板在 `build-templates/wechatgame/`，重新构建后仍会保留。公共界面主要由 `MoonStage.ts` 在运行时创建；场景中的 `MoonFlight` 组件配置角色、音频和广告位。
+
+启动过程统一使用月宫画卷，移除了星空加载界面。进度条显示数字百分比；引擎加载后延续当前进度，按分包下载与14项插画资源的完成情况推进，全部就绪后显示100%并进入首页。`assets/art/startup-moon.jpg` 与微信启动图保持一致，避免加载中切换画面。
 
 **广告接入仍需填写真实激励视频广告位 ID**：选中场景 Canvas，在 `MoonFlight.rewardedVideoAdUnitId` 填写 `adunit-…`。当前为空时会提示广告暂不可用，不会模拟广告奖励。
 

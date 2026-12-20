@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import json
+from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,10 +38,14 @@ try:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                                     headless=True, args=["--no-sandbox"])
-        page = browser.new_page(viewport={"width": 400, "height": 820}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
         page.on("pageerror", lambda error: report["errors"].append(str(error)))
         page.on("requestfailed", lambda request: report["requests_failed"].append(request.url))
-        page.goto("http://127.0.0.1:8175")
+        # Hold the artwork bundle to inspect the transition from the engine startup.
+        held_routes = []
+        page.route('**/assets/storybook/config.json', lambda route: held_routes.append(route))
+        page.add_init_script('window.__moonStartupProgress = .6')
+        page.goto("http://127.0.0.1:8175", wait_until='domcontentloaded')
         page.wait_for_function("!!(window.System && System.import)")
         page.evaluate("async () => { window.cc = await System.import('cc'); }")
         page.wait_for_function("!!cc.director.getScene()")
@@ -49,7 +54,23 @@ try:
             if (node.getComponent('MoonFlight')) window.moon = node.getComponent('MoonFlight');
           });
         }""")
+        page.wait_for_function('window.moon && moon.stage')
+        assert page.evaluate("moon.stage.node('Startup Percent').getComponent(cc.Label).string") == '60%'
+        assert page.evaluate("moon.stage.node('Startup').active && !moon.stage.nodes.has('Loading')")
+        assert page.evaluate("!moon.stage.node('Backdrop Shade').active")
+        capture(page, 'startup-artwork-loading')
+        first = Image.open(OUT / 'startup-390x844.png').convert('RGB').crop((0, 0, 390, 650))
+        continued = Image.open(OUT / 'startup-artwork-loading.png').convert('RGB').crop((0, 0, 390, 650))
+        difference = ImageStat.Stat(ImageChops.difference(first, continued)).mean
+        assert max(difference) < 5, f'startup artwork changed during handoff: {difference}'
+        report['startup_artwork_mean_difference'] = difference
+        assert held_routes, 'artwork bundle must be held for the startup check'
+        for route in held_routes:
+            route.continue_()
+        page.unroute('**/assets/storybook/config.json')
         page.wait_for_function("window.moon && moon.artworkReady", timeout=20000)
+        assert page.evaluate("moon.info.startupProgress === 1 && !moon.stage.node('Startup').active")
+        page.set_viewport_size({"width": 400, "height": 820})
         capture(page, "home")
         click(page, "Start")
         assert page.evaluate("moon.info.screen") == "map", "start click failed"

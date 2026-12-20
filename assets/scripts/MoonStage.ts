@@ -19,6 +19,7 @@ export interface Presentation {
   reviveVisible: boolean;
   reviveHint: string;
   adPending: boolean;
+  startupProgress: number;
 }
 
 export interface StorybookArt {
@@ -76,6 +77,7 @@ export class MoonStage {
     private readonly poses: readonly SpriteFrame[],
     private readonly hazards: readonly SpriteFrame[],
     private readonly mutedIcon: SpriteFrame,
+    startupFrame: SpriteFrame,
   ) {
     root.walk((node) => {
       const sprite = node.getComponent(Sprite);
@@ -84,9 +86,9 @@ export class MoonStage {
       if (label?.font) this.font = label.font;
     });
     for (const child of root.children) child.active = false;
-    this.picture('Backdrop', this.oldFrames.get('Moon Sky')!, root, WIDTH, HEIGHT);
+    this.picture('Backdrop', startupFrame, root, WIDTH, HEIGHT);
     this.panel('Backdrop Shade', root, WIDTH, HEIGHT, '#102B3E', 40, 0);
-    for (const name of ['Home', 'Map', 'Levels', 'Briefing', 'World', 'Hud', 'Modal', 'Loading']) {
+    for (const name of ['Home', 'Map', 'Levels', 'Briefing', 'World', 'Hud', 'Modal', 'Startup']) {
       this.groups.set(name, this.make(name, root, WIDTH, HEIGHT));
     }
     this.createHome();
@@ -96,9 +98,13 @@ export class MoonStage {
     this.createWorld();
     this.createHud();
     this.createModals();
-    const loading = this.groups.get('Loading')!;
-    this.text('Loading Heading', '嫦娥冲上月', loading, 30, '#FFF3D5', 340, 60).node.setPosition(0, 36);
-    this.text('Loading Hint', '月宫画卷展开中…', loading, 15).node.setPosition(0, -24);
+    const startup = this.groups.get('Startup')!;
+    this.make('Startup Progress', startup, WIDTH / 2, 4).addComponent(Graphics);
+    const percentage = this.text('Startup Percent', '0%', startup, 20, '#FFF3D5', 128, 48);
+    percentage.useSystemFont = true;
+    percentage.fontFamily = 'sans-serif';
+    percentage.isBold = true;
+    this.text('Startup Error', '', startup, 13, '#FFF3D5', 350, 35);
   }
 
   node(name: string): Node {
@@ -114,7 +120,7 @@ export class MoonStage {
     this.lastBackdrop = '';
   }
 
-  showAssetError() { this.setText('Loading Hint', '画卷载入失败，请重新打开小游戏'); }
+  showAssetError() { this.setText('Startup Error', '画卷载入失败，请重新打开小游戏'); }
 
   private make(name: string, parent: Node, width: number, height: number) {
     const node = new Node(name);
@@ -347,7 +353,7 @@ export class MoonStage {
     this.paintPanel(this.node('Backdrop Shade'), '#102B3E', 40, '#102B3E', 0);
     for (const [name, group] of this.groups) {
       group.setPosition(WIDTH / 2, -this.height / 2);
-      if (['World', 'Hud', 'Modal', 'Loading'].indexOf(name) < 0) {
+      if (['World', 'Hud', 'Modal', 'Startup'].indexOf(name) < 0) {
         const available = this.height - this.safeTop - this.safeBottom;
         const scale = Math.min(1.08, available / 642);
         group.setScale(scale, scale, 1);
@@ -363,6 +369,9 @@ export class MoonStage {
     this.node('Level Progress').setPosition(-26, topY - 12);
     this.node('Pause').setPosition(168, topY);
     this.node('Mechanic Plaque').setPosition(0, -this.height / 2 + this.safeBottom + 24);
+    this.node('Startup Progress').setPosition(0, -this.height * 0.4);
+    this.node('Startup Percent').setPosition(0, -this.height * 0.4 - 24);
+    this.node('Startup Error').setPosition(0, -this.height * 0.4 + 40);
     this.lastBackdrop = '';
   }
 
@@ -371,9 +380,27 @@ export class MoonStage {
     const modalVisible = inRun && ['paused', 'countdown', 'result', 'reviveOffer'].indexOf(flight.state) >= 0;
     const visibleGroups = this.assetReady
       ? (inRun ? ['World', 'Hud', ...(modalVisible ? ['Modal'] : [])] : [({ home: 'Home', map: 'Map', levels: 'Levels', briefing: 'Briefing' } as Record<string, string>)[info.screen]])
-      : ['Loading'];
+      : ['Startup'];
     for (const [name, group] of this.groups) group.active = visibleGroups.indexOf(name) >= 0;
-    if (!this.assetReady) return;
+    this.node('Backdrop Shade').active = this.assetReady;
+    if (!this.assetReady) {
+      const sprite = this.sprites.get('Backdrop')!;
+      const size = sprite.spriteFrame!.originalSize;
+      const scale = Math.max(this.width / size.width, this.height / size.height);
+      sprite.node.getComponent(UITransform)!.setContentSize(size.width * scale, size.height * scale);
+      const progress = Math.max(0, Math.min(1, info.startupProgress));
+      this.setText('Startup Percent', Math.floor(progress * 100) + '%');
+      const graphics = this.node('Startup Progress').getComponent(Graphics)!;
+      const width = this.width * 0.5;
+      graphics.clear();
+      graphics.fillColor = color('#26414E');
+      graphics.rect(-width / 2, -2.025, width, 4.05);
+      graphics.fill();
+      graphics.fillColor = color('#E8BE77');
+      graphics.rect(-width / 2, -2.025, width * progress, 4.05);
+      graphics.fill();
+      return;
+    }
     const backdropKey = info.screen === 'run' ? 'scene' : 'map';
     if (backdropKey !== this.lastBackdrop) {
       const sprite = this.sprites.get('Backdrop')!;

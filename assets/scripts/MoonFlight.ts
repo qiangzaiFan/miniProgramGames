@@ -1,5 +1,5 @@
 import {
-  _decorator, assetManager, AudioClip, AudioSource, Button, Component, EventKeyboard, EventTouch,
+  _decorator, assetManager, AudioClip, AudioSource, Button, Component, Director, director, EventKeyboard, EventTouch,
   Game, game, Input, input, KeyCode, Node, ResolutionPolicy, screen, SpriteFrame, sys, view,
 } from 'cc';
 import { Flight, HEIGHT, WIDTH } from './Flight';
@@ -46,6 +46,9 @@ export class MoonFlight extends Component {
   @property(SpriteFrame)
   mutedIcon: SpriteFrame | null = null;
 
+  @property(SpriteFrame)
+  startupFrame: SpriteFrame | null = null;
+
   @property(AudioSource)
   music: AudioSource | null = null;
 
@@ -84,6 +87,7 @@ export class MoonFlight extends Component {
     reviveVisible: false,
     reviveHint: '看完视频，可从最近的月光驿站继续',
     adPending: false,
+    startupProgress: (globalThis as { __moonStartupProgress?: number }).__moonStartupProgress ?? 0,
   };
   private readonly buttons = new Map<Node, () => void>();
   private stage?: MoonStage;
@@ -96,13 +100,13 @@ export class MoonFlight extends Component {
   private artworkReady = false;
 
   start() {
-    if (!this.stageRoot || !this.mutedIcon || this.poses.length !== 5 || this.hazards.length !== 7) {
+    if (!this.stageRoot || !this.mutedIcon || !this.startupFrame || this.poses.length !== 5 || this.hazards.length !== 7) {
       throw new Error('MoonFlight needs its scene root and all sprite frames.');
     }
     Object.assign(this.info, readSave());
     this.info.progress = this.progressStore.load();
     this.adService = new RewardedAdService(this.rewardedVideoAdUnitId);
-    this.stage = new MoonStage(this.stageRoot, this.poses, this.hazards, this.mutedIcon);
+    this.stage = new MoonStage(this.stageRoot, this.poses, this.hazards, this.mutedIcon, this.startupFrame);
     this.bindButton('Start', this.openMap);
     this.bindButton('Endless', this.startEndless);
     this.bindButton('Pause', this.pauseFlight);
@@ -139,17 +143,34 @@ export class MoonFlight extends Component {
 
   private async loadArtwork() {
     try {
+      const setProgress = (progress: number) => {
+        if (!this.isValid) return;
+        this.info.startupProgress = Math.max(this.info.startupProgress, progress);
+        this.refresh();
+      };
+      setProgress(0.6);
       const bundle = await new Promise<import('cc').AssetManager.Bundle>((resolve, reject) => {
-        assetManager.loadBundle('storybook', (error, value) => error ? reject(error) : resolve(value));
+        assetManager.loadBundle('storybook', {
+          onFileProgress: (event: { progress?: number }) => setProgress(0.6 + 0.12 * Math.min(1, (event.progress ?? 0) / 100)),
+        }, (error, value) => error ? reject(error) : resolve(value));
       });
+      setProgress(0.74);
+      let finished = 0;
       const load = (path: string) => new Promise<SpriteFrame>((resolve, reject) => {
-        bundle.load(path + '/spriteFrame', SpriteFrame, (error, value) => error ? reject(error) : resolve(value));
+        bundle.load(path + '/spriteFrame', SpriteFrame, (error, value) => {
+          if (error) { reject(error); return; }
+          setProgress(0.74 + 0.25 * (++finished / 14));
+          resolve(value);
+        });
       });
       const frames = await Promise.all([
         load('map-overview'), load('chapter-1-scene'),
         ...Array.from({ length: 6 }, (_, index) => load('chapter-' + (index + 1))),
         ...Array.from({ length: 6 }, (_, index) => load('hazard-' + (index + 1))),
       ]);
+      if (!this.isValid) return;
+      setProgress(1);
+      await new Promise<void>((resolve) => director.once(Director.EVENT_AFTER_DRAW, () => resolve()));
       if (!this.isValid) return;
       this.stage!.setArtwork({ map: frames[0], scene: frames[1], emblems: frames.slice(2, 8), hazards: frames.slice(8, 14) });
       this.artworkReady = true;

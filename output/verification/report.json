@@ -1,5 +1,6 @@
 {
   "screens": [
+    "startup-artwork-loading",
     "home",
     "chapter-map",
     "level-route",
@@ -73,6 +74,11 @@
   ],
   "errors": [],
   "requests_failed": [],
+  "startup_artwork_mean_difference": [
+    0.0002485207100591716,
+    0.00022485207100591715,
+    0.0001972386587771203
+  ],
   "progress": {
     "version": 2,
     "totalStars": 18,
