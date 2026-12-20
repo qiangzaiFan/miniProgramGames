@@ -1,0 +1,17 @@
+/library/
+/temp/
+/local/
+/profiles/
+/build/
+/node_modules/
+/tmp/
+/.vscode/
+/.idea/
+/.DS_Store
+*.log
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+project.private.config.json
+/output/verification/wechat-preview.png

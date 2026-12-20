@@ -1,0 +1,9 @@
+{
+  "name": "change-wont-fly-cocos",
+  "displayName": "嫦娥冲上月",
+  "version": "1.0.0",
+  "private": true,
+  "uuid": "50c64c97-2e47-4414-94e8-b640965772d7",
+  "creator": { "version": "3.8.8" },
+  "scripts": { "test": "node --test tests/flight.test.cjs tests/progression.test.cjs" }
+}

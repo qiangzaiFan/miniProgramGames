@@ -1,0 +1,16 @@
+* text=auto
+*.ts text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.meta text eol=lf
+*.scene text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.ttf binary
+licenses/* whitespace=-blank-at-eol

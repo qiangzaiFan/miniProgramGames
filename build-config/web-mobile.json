@@ -1,0 +1,14 @@
+{
+  "name": "change-wont-fly-cocos",
+  "platform": "web-mobile",
+  "buildPath": "project://build",
+  "outputName": "web-mobile",
+  "startScene": "675eed67-c03b-4a22-9171-1bb6ed32a053",
+  "scenes": [{ "url": "db://assets/scenes/MoonPalace.scene", "uuid": "675eed67-c03b-4a22-9171-1bb6ed32a053" }],
+  "debug": false,
+  "mainBundleCompressionType": "merge_dep",
+  "sourceMaps": false,
+  "md5Cache": false,
+  "useSplashScreen": false,
+  "packages": { "web-mobile": { "orientation": "portrait", "useWebGPU": false } }
+}

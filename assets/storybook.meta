@@ -1,0 +1,14 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "1d5c79ca-8856-5155-a078-ec40609b6ac1",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "storybook",
+    "priority": 1,
+    "bundleConfigID": "storybook-local"
+  }
+}
