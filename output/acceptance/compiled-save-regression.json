@@ -1,0 +1,11 @@
+{
+  "phase": "before ES5 compatibility fix",
+  "observed_unlockedSkins": [
+    {}
+  ],
+  "compiled_expression": "unlockedSkins:[].concat(new Set([default].concat(c)))",
+  "expected": [
+    "default"
+  ],
+  "resolution": "array indexOf filtering, with built-browser assertions FUN-26 and ERR-03"
+}

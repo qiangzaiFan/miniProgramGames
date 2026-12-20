@@ -15,6 +15,13 @@ export interface StorageLike {
 }
 
 export const PROGRESS_KEY = 'change-wont-fly-progress-v2';
+const LEVEL_ID = /^chapter-[1-6]-level-[1-8]$/;
+const MAX_SAVE_LENGTH = 64 * 1024;
+
+function integer(value: unknown, maximum: number, fallback = 0): number {
+  const number = typeof value === 'number' || typeof value === 'string' ? Number(value) : NaN;
+  return Number.isFinite(number) ? Math.max(fallback, Math.min(maximum, Math.floor(number))) : fallback;
+}
 
 export function emptyProgress(): ProgressData {
   return {
@@ -39,22 +46,28 @@ export class ProgressStore {
   load(): ProgressData {
     try {
       const raw = this.storage.getItem(this.key);
-      if (!raw) return emptyProgress();
+      if (!raw || raw.length > MAX_SAVE_LENGTH) return emptyProgress();
       const parsed = JSON.parse(raw) as Partial<ProgressData>;
-      const levelStars = parsed.levelStars && typeof parsed.levelStars === 'object' ? parsed.levelStars : {};
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return emptyProgress();
+      const levelStars = parsed.levelStars && typeof parsed.levelStars === 'object' && !Array.isArray(parsed.levelStars) ? parsed.levelStars : {};
       let totalStars = 0;
-      for (const value of Object.keys(levelStars).map((id) => levelStars[id])) {
-        totalStars += Math.max(0, Math.min(3, Number(value) || 0));
-      }
       const normalizedStars: Record<string, number> = {};
-      for (const id of Object.keys(levelStars)) normalizedStars[id] = Math.max(0, Math.min(3, Number(levelStars[id]) || 0));
+      for (const id of Object.keys(levelStars)) {
+        if (!LEVEL_ID.test(id)) continue;
+        normalizedStars[id] = integer(levelStars[id], 3);
+        totalStars += normalizedStars[id];
+      }
+      const skins = Array.isArray(parsed.unlockedSkins) ? parsed.unlockedSkins.slice(0, 32).filter(
+        (skin): skin is string => typeof skin === 'string' && /^[a-z][a-z0-9_-]{0,31}$/.test(skin),
+      ) : [];
       return {
         version: 2,
         totalStars,
-        moonlight: Math.max(0, Number(parsed.moonlight) || 0),
-        unlockedLevel: Math.max(1, Number(parsed.unlockedLevel) || 1),
+        moonlight: integer(parsed.moonlight, Number.MAX_SAFE_INTEGER),
+        unlockedLevel: integer(parsed.unlockedLevel, 49, 1),
         levelStars: normalizedStars,
-        unlockedSkins: Array.isArray(parsed.unlockedSkins) && parsed.unlockedSkins.length > 0 ? parsed.unlockedSkins.filter((skin): skin is string => typeof skin === 'string') : ['default'],
+        // Creator's loose ES5 array-spread transform does not expand Set iterators.
+        unlockedSkins: ['default', ...skins].filter((skin, index, values) => values.indexOf(skin) === index),
       };
     } catch {
       return emptyProgress();
@@ -71,12 +84,13 @@ export class ProgressStore {
 
   recordLevel(level: LevelDefinition, stars: number, moonlight: number): ProgressData {
     const progress = this.load();
+    if (!LEVEL_ID.test(level.id) || level.id !== `chapter-${level.chapter}-level-${level.index}`) return progress;
     const previous = progress.levelStars[level.id] ?? 0;
-    const nextStars = Math.max(previous, Math.min(3, Math.max(0, Math.floor(stars))));
+    const nextStars = Math.max(previous, integer(stars, 3));
     progress.levelStars[level.id] = nextStars;
     progress.totalStars = 0;
     for (const id of Object.keys(progress.levelStars)) progress.totalStars += progress.levelStars[id];
-    progress.moonlight += Math.max(0, Math.floor(moonlight));
+    progress.moonlight = Math.min(Number.MAX_SAFE_INTEGER, progress.moonlight + integer(moonlight, Number.MAX_SAFE_INTEGER));
     progress.unlockedLevel = Math.max(progress.unlockedLevel, (level.chapter - 1) * 8 + level.index + 1);
     this.save(progress);
     return progress;

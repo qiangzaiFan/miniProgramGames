@@ -5,5 +5,12 @@
   "private": true,
   "uuid": "50c64c97-2e47-4414-94e8-b640965772d7",
   "creator": { "version": "3.8.8" },
-  "scripts": { "test": "node --test tests/flight.test.cjs tests/progression.test.cjs" }
+  "scripts": {
+    "test": "node --test tests/flight.test.cjs tests/progression.test.cjs",
+    "test:security": "node tools/audit_security_cases.cjs output/acceptance/security-retest.json",
+    "test:logic-stress": "node tools/audit_logic.cjs",
+    "test:browser": "python tools/acceptance_browser.py",
+    "test:soak": "python tools/acceptance_soak.py",
+    "test:static-security": "python tools/audit_static.py"
+  }
 }

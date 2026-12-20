@@ -1,0 +1,24 @@
+
+> change-wont-fly-cocos@1.0.2 test
+> node --test tests/flight.test.cjs tests/progression.test.cjs
+
+✔ one click lifts the character, while gravity and the visible boundaries end the round (3.559ms)
+✔ pause and the complete three-second countdown freeze the round (0.3281ms)
+✔ all nine obstacle combinations preserve the safe corridor throughout their animations (11.2762ms)
+✔ a flight can pass the difficulty cap, scores once per pair, and reuses obstacles (44.1527ms)
+✔ illustrated hazards preserve empty space inside the arch and use the same unscaled silhouette as rendering (0.3724ms)
+✔ frost hazards warn before closing and star bridges become solid only after the warning phase (0.1829ms)
+✔ all 48 chapter levels have distinct, reproducible courses and reachable collectible lanes (1.0807ms)
+✔ every designed course can finish naturally and collect all targets (115.7765ms)
+✔ a rewarded revive restores the last safe checkpoint and grants one protected countdown (1.1171ms)
+✔ progress keeps the highest star result and migrates malformed storage (0.4152ms)
+✔ rewarded ads fail closed when no ad unit is configured (0.2047ms)
+✔ rewarded ads grant only a completed video and remove per-show listeners after cancellation (0.2998ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.7422

@@ -1,0 +1,5628 @@
+{
+  "courses": [
+    {
+      "id": "chapter-1-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 845,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 889,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 932,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 976,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1019,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1063,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1107,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1150,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 882,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 925,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 968,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1012,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1055,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1098,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1141,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1184,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 919,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 961,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1004,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1046,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1089,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1132,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1174,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1217,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 954,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 996,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1038,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1081,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1123,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1165,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1207,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1249,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 989,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1030,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1072,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1114,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1156,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1197,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1239,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1281,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1023,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1064,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1105,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1147,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1188,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1229,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1270,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1312,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 423,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 445,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 466,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 488,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 510,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 554,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 575,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 441,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 463,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 484,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 506,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 528,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 549,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 571,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 592,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 460,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 481,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 502,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 523,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 545,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 566,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 587,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 609,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 477,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 498,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 519,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 541,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 562,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 583,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 604,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 625,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 495,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 515,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 536,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 557,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 578,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 599,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 620,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 641,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 512,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 553,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 574,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 594,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 615,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 635,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 656,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 424,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 445,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 468,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 488,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 511,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 554,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 576,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 442,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 464,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 484,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 507,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 528,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 550,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 572,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 592,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 460,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 482,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 503,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 524,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 546,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 567,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 588,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 609,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 478,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 500,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 520,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 541,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 562,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 584,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 604,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 626,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 496,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 516,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 536,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 558,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 579,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 600,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 620,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 641,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-1",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 512,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-2",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-3",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 554,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-4",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 574,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-5",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 595,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-6",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 616,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-7",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 636,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-8",
+      "bounds": [
+        0,
+        712
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 656,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 845,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 889,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 932,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 976,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1019,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1063,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1107,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1150,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 882,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 925,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 968,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1012,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1055,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1098,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1141,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1184,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 919,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 961,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1004,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1046,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1089,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1132,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1174,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1217,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 954,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 996,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1038,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1081,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1123,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1165,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1207,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1249,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 989,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1030,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1072,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1114,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1156,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1197,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1239,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1281,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1023,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1064,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1105,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1147,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1188,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1229,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1270,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1312,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 423,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 445,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 466,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 488,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 510,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 554,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 575,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 441,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 463,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 484,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 506,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 528,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 549,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 571,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 592,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 460,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 481,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 502,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 523,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 545,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 566,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 587,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 609,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 477,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 498,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 519,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 541,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 562,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 583,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 604,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 625,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 495,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 515,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 536,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 557,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 578,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 599,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 620,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 641,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 512,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 553,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 574,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 594,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 615,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 635,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 656,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 424,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 445,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 468,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 488,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 511,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 554,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 576,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 442,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 464,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 484,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 507,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 528,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 550,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 572,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 592,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 460,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 482,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 503,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 524,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 546,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 567,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 588,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 609,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 478,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 500,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 520,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 541,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 562,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 584,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 604,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 626,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 496,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 516,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 536,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 558,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 579,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 600,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 620,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 641,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-1",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 512,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-2",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-3",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 554,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-4",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 574,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-5",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 595,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-6",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 616,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-7",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 636,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-8",
+      "bounds": [
+        -76,
+        788
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 656,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 845,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 889,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 932,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 976,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1019,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1063,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1107,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1150,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 882,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 925,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 968,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1012,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1055,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1098,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1141,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1184,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 919,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 961,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1004,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1046,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1089,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1132,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1174,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1217,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 954,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 996,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1038,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1081,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1123,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1165,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1207,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1249,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 989,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1030,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1072,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1114,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1156,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1197,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1239,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1281,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1023,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1064,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1105,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1147,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1188,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1229,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1270,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.016666666666666666
+      ],
+      "frames": 1312,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 423,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 445,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 466,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 488,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 510,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 554,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 575,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 441,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 463,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 484,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 506,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 528,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 549,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 571,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 592,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 460,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 481,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 502,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 523,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 545,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 566,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 587,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 609,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 477,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 498,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 519,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 541,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 562,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 583,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 604,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 625,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 495,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 515,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 536,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 557,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 578,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 599,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 620,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 641,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 512,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 553,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 574,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 594,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 615,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 635,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.03333333333333333
+      ],
+      "frames": 656,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 424,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 445,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 468,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 488,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 511,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 554,
+      "completed": true
+    },
+    {
+      "id": "chapter-1-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 576,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 442,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 464,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 484,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 507,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 528,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 550,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 572,
+      "completed": true
+    },
+    {
+      "id": "chapter-2-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 592,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 460,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 482,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 503,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 524,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 546,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 567,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 588,
+      "completed": true
+    },
+    {
+      "id": "chapter-3-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 609,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 478,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 500,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 520,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 541,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 562,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 584,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 604,
+      "completed": true
+    },
+    {
+      "id": "chapter-4-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 626,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 496,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 516,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 536,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 558,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 579,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 600,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 620,
+      "completed": true
+    },
+    {
+      "id": "chapter-5-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 641,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-1",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 512,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-2",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 532,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-3",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 554,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-4",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 574,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-5",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 595,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-6",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 616,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-7",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 636,
+      "completed": true
+    },
+    {
+      "id": "chapter-6-level-8",
+      "bounds": [
+        -225,
+        937
+      ],
+      "schedule": [
+        0.008333333333333333,
+        0.03333333333333333,
+        0.016666666666666666,
+        0.5
+      ],
+      "frames": 656,
+      "completed": true
+    }
+  ],
+  "actionFuzz": {
+    "seed": 991,
+    "sessions": 200,
+    "actions": 200000
+  },
+  "errors": [],
+  "elapsed_ms": 722.13,
+  "passed": true
+}

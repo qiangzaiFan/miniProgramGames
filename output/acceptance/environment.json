@@ -1,0 +1,28 @@
+{
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10",
+  "node": "v24.18.0",
+  "creator": "3.8.8",
+  "cpu": "Intel Core i5-13400F, 10 cores / 16 logical processors",
+  "physical_memory_gib": 31.84,
+  "gpu": "NVIDIA GeForce RTX 3060 Ti; ANGLE Direct3D11",
+  "browser": "158.0.8127.91",
+  "branch": "changefly",
+  "base_commit": "3a0c7b737c6550c5dab0b0ff56dd002428478085",
+  "package_version": "1.0.2 acceptance revision",
+  "tested_source_sha256": {
+    "assets/scripts/ProgressStore.ts": "4a4d0f52155216708654fddb15b22b4becbb6cf26108fec6ef9ca44723d65d72",
+    "assets/scripts/RewardedAdService.ts": "ca2c7fd57773a31cebb487a1a0b020d48c7a833fa0ad06ca2a8c71c539f2b93e",
+    "assets/scripts/MoonFlight.ts": "999f62fdd759f868e5920584e8fc46c6461054f80e356f9d2987194a6fdc541a"
+  },
+  "builds": {
+    "wechatgame": {
+      "finished": true,
+      "config": "build-config/wechatgame.json"
+    },
+    "web-mobile": {
+      "finished": true,
+      "config": "build-config/web-mobile.json"
+    }
+  }
+}

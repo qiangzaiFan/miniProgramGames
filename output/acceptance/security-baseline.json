@@ -1,0 +1,101 @@
+{
+  "total": 17,
+  "passed": 7,
+  "results": [
+    {
+      "id": "SEC-01",
+      "title": "malformed JSON falls back without crashing",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-02",
+      "title": "infinite values and out-of-range progress are bounded integers",
+      "status": "FAIL",
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(Number.isSafeInteger(p.moonlight))\n"
+    },
+    {
+      "id": "SEC-03",
+      "title": "unknown level IDs cannot increase total stars",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\n8 !== 2\n"
+    },
+    {
+      "id": "SEC-04",
+      "title": "prototype keys cannot pollute application objects",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    },
+    {
+      "id": "SEC-05",
+      "title": "invalid skins always retain the default skin",
+      "status": "FAIL",
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   '<img src=x onerror=alert(1)>'\n-   'default'\n  ]\n"
+    },
+    {
+      "id": "SEC-06",
+      "title": "500 malformed save payloads preserve finite bounded values",
+      "status": "FAIL",
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(Number.isSafeInteger(p.moonlight) && p.moonlight >= 0)\n"
+    },
+    {
+      "id": "SEC-07",
+      "title": "invalid result numbers do not poison a recorded save",
+      "status": "FAIL",
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(Number.isSafeInteger(p.totalStars))\n"
+    },
+    {
+      "id": "SEC-08",
+      "title": "storage access and write failures do not crash completion",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-09",
+      "title": "missing ad unit never grants a reward",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-10",
+      "title": "cancelled, missing and incorrectly typed close results never grant rewards",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-11",
+      "title": "only a completed video grants one reward and cleans up handlers",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-12",
+      "title": "ad construction failure degrades safely",
+      "status": "FAIL",
+      "error": "invalid unit"
+    },
+    {
+      "id": "SEC-13",
+      "title": "ad load rejection degrades safely",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-14",
+      "title": "concurrent show calls during loading cannot open multiple videos",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\n2 !== 1\n"
+    },
+    {
+      "id": "SEC-15",
+      "title": "synchronous show exceptions release the lock and listeners",
+      "status": "FAIL",
+      "error": "sync SDK failure"
+    },
+    {
+      "id": "SEC-16",
+      "title": "asynchronous show failures release the lock and listeners",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-17",
+      "title": "disposing the service resolves a pending request and unregisters handlers",
+      "status": "FAIL",
+      "error": "s.dispose is not a function"
+    }
+  ]
+}

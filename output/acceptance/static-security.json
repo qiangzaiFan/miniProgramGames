@@ -1,0 +1,37 @@
+{
+  "base_commit": "3a0c7b737c6550c5dab0b0ff56dd002428478085",
+  "source_credentials": {
+    "text_files": 114,
+    "findings": []
+  },
+  "package_credentials": {
+    "text_files": 98,
+    "findings": []
+  },
+  "firstparty_dynamic_execution": [],
+  "firstparty_sensitive_apis": [],
+  "firstparty_external_urls": [],
+  "unwanted_package_files": [],
+  "declared_runtime_dependencies": {},
+  "dependency_audit": "No declared npm runtime dependencies or lockfile; no npm audit result is claimed. Cocos/WeChat SDK CVEs require upstream review.",
+  "url_validation_enabled": true,
+  "appid": "wx8a688a48f607672d",
+  "permissions": {},
+  "request_timeouts": {
+    "request": 5000,
+    "connectSocket": 5000,
+    "uploadFile": 5000,
+    "downloadFile": 500000
+  },
+  "package": {
+    "file_count": 166,
+    "bytes": 5301547
+  },
+  "limitations": [
+    "Pattern scan is not proof of absence of every secret.",
+    "No backend, payments, login or ranking service is implemented; server penetration tests are not applicable.",
+    "Progress is a local single-player save, not a server-authoritative anti-cheat system.",
+    "Engine and platform runtime code is outside the first-party code review; no full vendor vulnerability assessment."
+  ],
+  "passed": true
+}

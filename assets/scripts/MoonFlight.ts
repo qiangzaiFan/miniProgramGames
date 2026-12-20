@@ -184,6 +184,7 @@ export class MoonFlight extends Component {
   }
 
   onDestroy() {
+    this.adService?.dispose();
     this.stage?.node('Touch Surface').off(Node.EventType.TOUCH_START, this.tapFlight, this);
     for (const [node, action] of this.buttons) node.off(Button.EventType.CLICK, action, this);
     input.off(Input.EventType.KEY_DOWN, this.keyDown, this);

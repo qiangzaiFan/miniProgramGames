@@ -1,0 +1,30 @@
+{
+  "appid": "wx8a688a48f607672d",
+  "main_bytes": 3714846,
+  "subpackages": {
+    "storybook": 1586701
+  },
+  "startup_template_persisted": true,
+  "retired_startup_removed": true,
+  "startup_sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ]
+  ],
+  "progress_labels": [
+    [
+      "0%",
+      "65%"
+    ],
+    [
+      "0%",
+      "65%"
+    ]
+  ],
+  "errors": []
+}

@@ -1,0 +1,653 @@
+{
+  "toolchain": {
+    "skillVersion": "0.3.11",
+    "loginExpired": false,
+    "versionRelation": "equal",
+    "cliTokenRequired": false
+  },
+  "initial_console_errors": [
+    "[error]",
+    "[String] TypeError: Cannot read properties of undefined (reading 'originalSize')\n    at i.picture (http://127.0.0.1:16543/game/assets/main/index.js:1024:21)\n    at new t (http://127.0.0.1:16543/game/assets/main/index.js:995:16)\n    at h.start (http://127.0.0.1:16543/game/assets/main/index.js:607:130)\n    at http://127.0.0.1:16543/game/cocos-js/cc.js:2:648312\n    at e._invoke (http://127.0.0.1:16543/game/cocos-js/cc.js:2:648026)\n    at i.invoke (http://127.0.0.1:16543/game/cocos-js/cc.js:2:647253)\n    at ... (length=790)"
+  ],
+  "cache_recovery": {
+    "action": "cleanCompileCache",
+    "refresh": true,
+    "old_script_lacked_startupFrame_guard": true,
+    "new_script_includes_startupFrame_guard": true
+  },
+  "runtime_ready": {
+    "ready": true,
+    "enabled": true,
+    "visible": true,
+    "valid": true,
+    "progress": 1,
+    "stageReady": true,
+    "gamePaused": "function",
+    "paused": false,
+    "directorPaused": false,
+    "frame": 6,
+    "gamekeys": [
+      "_rendererInitialized",
+      "_paused",
+      "_pausedByEngine",
+      "_frameRate",
+      "_pacer",
+      "_initTime",
+      "_startTime",
+      "_deltaTime",
+      "_useFixedDeltaTime",
+      "_shouldLoadLaunchScene",
+      "onPreBaseInitDelegate",
+      "onPostBaseInitDelegate",
+      "onPreInfrastructureInitDelegate",
+      "onPostInfrastructureInitDelegate",
+      "onPreSubsystemInitDelegate",
+      "onPostSubsystemInitDelegate",
+      "onPreProjectInitDelegate",
+      "onPostProjectInitDelegate"
+    ],
+    "errorText": []
+  },
+  "final_build_readiness": {
+    "ready": true,
+    "progress": 1,
+    "skins": [
+      "default"
+    ],
+    "skinStrings": true
+  },
+  "runtime_flow": {
+    "ready": true,
+    "levels": [
+      {
+        "chapter": 1,
+        "index": 1,
+        "id": "chapter-1-level-1",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 1690
+      },
+      {
+        "chapter": 1,
+        "index": 2,
+        "id": "chapter-1-level-2",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 1777
+      },
+      {
+        "chapter": 1,
+        "index": 3,
+        "id": "chapter-1-level-3",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 1864
+      },
+      {
+        "chapter": 1,
+        "index": 4,
+        "id": "chapter-1-level-4",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 1951
+      },
+      {
+        "chapter": 1,
+        "index": 5,
+        "id": "chapter-1-level-5",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2038
+      },
+      {
+        "chapter": 1,
+        "index": 6,
+        "id": "chapter-1-level-6",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2126
+      },
+      {
+        "chapter": 1,
+        "index": 7,
+        "id": "chapter-1-level-7",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2213
+      },
+      {
+        "chapter": 1,
+        "index": 8,
+        "id": "chapter-1-level-8",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2300
+      },
+      {
+        "chapter": 2,
+        "index": 1,
+        "id": "chapter-2-level-1",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 1764
+      },
+      {
+        "chapter": 2,
+        "index": 2,
+        "id": "chapter-2-level-2",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 1850
+      },
+      {
+        "chapter": 2,
+        "index": 3,
+        "id": "chapter-2-level-3",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 1936
+      },
+      {
+        "chapter": 2,
+        "index": 4,
+        "id": "chapter-2-level-4",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2023
+      },
+      {
+        "chapter": 2,
+        "index": 5,
+        "id": "chapter-2-level-5",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2109
+      },
+      {
+        "chapter": 2,
+        "index": 6,
+        "id": "chapter-2-level-6",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2195
+      },
+      {
+        "chapter": 2,
+        "index": 7,
+        "id": "chapter-2-level-7",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2281
+      },
+      {
+        "chapter": 2,
+        "index": 8,
+        "id": "chapter-2-level-8",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2367
+      },
+      {
+        "chapter": 3,
+        "index": 1,
+        "id": "chapter-3-level-1",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 1837
+      },
+      {
+        "chapter": 3,
+        "index": 2,
+        "id": "chapter-3-level-2",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 1922
+      },
+      {
+        "chapter": 3,
+        "index": 3,
+        "id": "chapter-3-level-3",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2007
+      },
+      {
+        "chapter": 3,
+        "index": 4,
+        "id": "chapter-3-level-4",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2092
+      },
+      {
+        "chapter": 3,
+        "index": 5,
+        "id": "chapter-3-level-5",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2178
+      },
+      {
+        "chapter": 3,
+        "index": 6,
+        "id": "chapter-3-level-6",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2263
+      },
+      {
+        "chapter": 3,
+        "index": 7,
+        "id": "chapter-3-level-7",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2348
+      },
+      {
+        "chapter": 3,
+        "index": 8,
+        "id": "chapter-3-level-8",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2433
+      },
+      {
+        "chapter": 4,
+        "index": 1,
+        "id": "chapter-4-level-1",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 1908
+      },
+      {
+        "chapter": 4,
+        "index": 2,
+        "id": "chapter-4-level-2",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 1992
+      },
+      {
+        "chapter": 4,
+        "index": 3,
+        "id": "chapter-4-level-3",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2076
+      },
+      {
+        "chapter": 4,
+        "index": 4,
+        "id": "chapter-4-level-4",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2161
+      },
+      {
+        "chapter": 4,
+        "index": 5,
+        "id": "chapter-4-level-5",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2245
+      },
+      {
+        "chapter": 4,
+        "index": 6,
+        "id": "chapter-4-level-6",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2329
+      },
+      {
+        "chapter": 4,
+        "index": 7,
+        "id": "chapter-4-level-7",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2413
+      },
+      {
+        "chapter": 4,
+        "index": 8,
+        "id": "chapter-4-level-8",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2498
+      },
+      {
+        "chapter": 5,
+        "index": 1,
+        "id": "chapter-5-level-1",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 1977
+      },
+      {
+        "chapter": 5,
+        "index": 2,
+        "id": "chapter-5-level-2",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2060
+      },
+      {
+        "chapter": 5,
+        "index": 3,
+        "id": "chapter-5-level-3",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2144
+      },
+      {
+        "chapter": 5,
+        "index": 4,
+        "id": "chapter-5-level-4",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2227
+      },
+      {
+        "chapter": 5,
+        "index": 5,
+        "id": "chapter-5-level-5",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2311
+      },
+      {
+        "chapter": 5,
+        "index": 6,
+        "id": "chapter-5-level-6",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2394
+      },
+      {
+        "chapter": 5,
+        "index": 7,
+        "id": "chapter-5-level-7",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2478
+      },
+      {
+        "chapter": 5,
+        "index": 8,
+        "id": "chapter-5-level-8",
+        "completed": true,
+        "stars": 3,
+        "collected": 2,
+        "target": 2,
+        "ticks": 2561
+      },
+      {
+        "chapter": 6,
+        "index": 1,
+        "id": "chapter-6-level-1",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2045
+      },
+      {
+        "chapter": 6,
+        "index": 2,
+        "id": "chapter-6-level-2",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2127
+      },
+      {
+        "chapter": 6,
+        "index": 3,
+        "id": "chapter-6-level-3",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2210
+      },
+      {
+        "chapter": 6,
+        "index": 4,
+        "id": "chapter-6-level-4",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2293
+      },
+      {
+        "chapter": 6,
+        "index": 5,
+        "id": "chapter-6-level-5",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2375
+      },
+      {
+        "chapter": 6,
+        "index": 6,
+        "id": "chapter-6-level-6",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2458
+      },
+      {
+        "chapter": 6,
+        "index": 7,
+        "id": "chapter-6-level-7",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2540
+      },
+      {
+        "chapter": 6,
+        "index": 8,
+        "id": "chapter-6-level-8",
+        "completed": true,
+        "stars": 3,
+        "collected": 0,
+        "target": 0,
+        "ticks": 2623
+      }
+    ],
+    "checks": [
+      {
+        "id": 1,
+        "passed": true
+      },
+      {
+        "id": 2,
+        "passed": true
+      },
+      {
+        "id": 3,
+        "passed": true
+      },
+      {
+        "id": 4,
+        "passed": true
+      },
+      {
+        "id": 5,
+        "passed": true
+      },
+      {
+        "id": 6,
+        "passed": true
+      },
+      {
+        "id": 7,
+        "passed": true
+      },
+      {
+        "id": 8,
+        "passed": true
+      },
+      {
+        "id": 9,
+        "passed": true
+      },
+      {
+        "id": 10,
+        "passed": true
+      },
+      {
+        "id": 11,
+        "passed": true
+      },
+      {
+        "id": 12,
+        "passed": true
+      },
+      {
+        "id": 13,
+        "passed": true
+      },
+      {
+        "id": 14,
+        "passed": true
+      }
+    ],
+    "bounds": [
+      -76.82051282051287,
+      788.8205128205129
+    ],
+    "progress": {
+      "stars": 144,
+      "unlocked": 49
+    },
+    "restored": true,
+    "passed": true
+  },
+  "unconfigured_ad": {
+    "result": {
+      "granted": false,
+      "reason": "unavailable"
+    },
+    "ready": true,
+    "screen": "home"
+  },
+  "final_error_level_entries": 0,
+  "network_metadata_only": [
+    {
+      "type": "HTTP_REQUEST",
+      "method": "POST",
+      "url": "https://report-online.sh.wxgateway.com/SdkReport"
+    },
+    {
+      "type": "HTTP_RESPONSE",
+      "method": "POST",
+      "url": "https://report-online.sh.wxgateway.com/SdkReport",
+      "status": 200
+    },
+    {
+      "type": "HTTP_REQUEST",
+      "method": "POST",
+      "url": "https://report-online.sh.wxgateway.com/SdkReport"
+    },
+    {
+      "type": "HTTP_RESPONSE",
+      "method": "POST",
+      "url": "https://report-online.sh.wxgateway.com/SdkReport",
+      "status": 200
+    }
+  ],
+  "screenshot": {
+    "status": "BLOCKED",
+    "error": "waitForAutomatorReady timeout: timeout waiting for automator response"
+  },
+  "limits": [
+    "Runtime flow calls the actual controller and physics in the WeChat simulator; it does not verify canvas-coordinate gestures.",
+    "No iOS or Android physical device, real video unit, native FPS, temperature or battery measurements."
+  ]
+}

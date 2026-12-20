@@ -1,0 +1,23 @@
+{
+  "unit_tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "typecheck": {
+    "exit_code": 0
+  },
+  "browser": {
+    "passed": 37,
+    "failed": 0
+  },
+  "security": {
+    "passed": 22,
+    "failed": 0
+  },
+  "logic_courses": 432,
+  "random_actions": 200000,
+  "wechat_runtime_levels": 48,
+  "wechat_runtime_state_checks": 14,
+  "release_verdict": "CONDITIONAL: real devices, real ads, native canvas interaction and long-duration native performance pending",
+  "deployment": "Local acceptance build only; previously uploaded 1.0.2 does not include acceptance fixes"
+}
