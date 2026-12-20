@@ -101,11 +101,17 @@ def main():
             click(page,'Level Card 1')
             check('UI-04',page.evaluate("moon.info.screen==='briefing'&&moon.currentLevel.id==='chapter-1-level-1'"))
             click(page,'Begin Level')
-            check('PREP-01',page.evaluate("moon.flight.state==='countdown'&&moon.flight.preparing&&moon.flight.distance===0"))
+            check('PREP-01',page.evaluate("moon.flight.state==='countdown'&&moon.flight.preparing&&moon.flight.countdown===1.8&&moon.flight.distance===0&&moon.stage.labels.get('Countdown Value').string==='3'"))
             capture(page,'level-1-preparation')
-            check('PREP-02',page.evaluate("""()=>{const f=moon.flight;
+            preparation=page.evaluate("""()=>{const f=moon.flight;
               const snapshot=()=>JSON.stringify([f.y,f.distance,f.pairs,f.collectibles]);const before=snapshot();
-              for(let i=0;i<359;i++){f.flap();f.tick()}return f.state==='countdown'&&snapshot()===before;}"""))
+              f.pendingFlap=false;const labels=[moon.stage.labels.get('Countdown Value').string];
+              for(const ticks of [60,60,60,35]){
+                for(let i=0;i<ticks;i++){f.flap();f.tick()}moon.refresh();
+                labels.push(moon.stage.labels.get('Countdown Value').string);}
+              return {labels,frozen:f.state==='countdown'&&snapshot()===before,ignoredTaps:!f.pendingFlap};}""")
+            check('PREP-02',preparation['labels']==['3','2','1','起飞','起飞'] and preparation['frozen'] and preparation['ignoredTaps'],preparation)
+            capture(page,'level-1-takeoff')
             result=page.evaluate("""()=>{const f=moon.flight;f.tick();let ticks=0;
               while(f.state==='playing'&&ticks++<20000){
                 const next=f.pairs.find(p=>p.x+Math.max(p.skyWidth,p.groundWidth)/2>111);
@@ -114,7 +120,7 @@ def main():
               moon.refresh();return{completed:f.completed,progress:moon.info.progress,saved:moon.info.progressSaved}}""")
             check('SAVE-01',result['completed'] and result['saved'] and result['progress']['totalStars']==3 and result['progress']['unlockedLevel']==2,result)
             click(page,'Next Level')
-            check('PREP-03',page.evaluate("moon.currentLevel.id==='chapter-1-level-2'&&moon.flight.state==='countdown'&&moon.flight.distance===0"))
+            check('PREP-03',page.evaluate("moon.currentLevel.id==='chapter-1-level-2'&&moon.flight.state==='countdown'&&moon.flight.countdown===1.8&&moon.flight.distance===0"))
             capture(page,'level-2-preparation')
             page.evaluate('moon.returnHome()')
             page.reload()
@@ -127,7 +133,7 @@ def main():
             check('SAVE-02',page.evaluate("moon.info.progress.totalStars===3&&moon.info.progress.unlockedLevel===2&&moon.stage.labels.get('Level Star 1').string==='★★★'&&moon.stage.node('Level Card 2').getComponent(cc.Button).interactable"))
             capture(page,'progress-after-reload')
             page.evaluate("""()=>{moon.startSelectedLevel(2);moon.startLevel(moon.currentLevel);const f=moon.flight;
-              for(let i=0;i<360;i++)f.tick();
+              for(let i=0;i<216;i++)f.tick();
               f.spawn(220,f.level.course[1]);
               const index=f.pairs.findIndex(p=>p.behavior==='cloud-current');const p=f.pairs[index];
               p.x=220;f.updateObstacle(p,0);moon.refresh();window.mechanicPairIndex=index;}""")

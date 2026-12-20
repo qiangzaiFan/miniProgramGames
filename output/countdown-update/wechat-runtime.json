@@ -1,0 +1,26 @@
+{
+  "project": "build/wechatgame",
+  "simulatorRefreshed": true,
+  "module": "chunks:///_virtual/Flight.ts",
+  "preparationSeconds": 1.8,
+  "numberSeconds": 0.5,
+  "takeoffSeconds": 0.3,
+  "observedPhaseLabels": ["3", "2", "1", "起飞"],
+  "observedPhaseSamples": [
+    { "remaining": 1.8, "label": "3" },
+    { "remaining": 1.31, "label": "3" },
+    { "remaining": 1.3, "label": "2" },
+    { "remaining": 0.81, "label": "2" },
+    { "remaining": 0.8, "label": "1" },
+    { "remaining": 0.31, "label": "1" },
+    { "remaining": 0.3, "label": "起飞" }
+  ],
+  "consoleCommand": "grep -i error",
+  "consoleMatchOutput": "",
+  "nativeScreenshot": {
+    "attemptedThisRevision": false,
+    "success": false,
+    "error": "waitForAutomatorReady timeout: timeout waiting for automator response"
+  },
+  "uploadedExperienceVersion": false
+}

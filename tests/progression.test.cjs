@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { Flight, HEIGHT, PLAYER_X, RADIUS } = require('../assets/scripts/Flight.ts');
+const { Flight, HEIGHT, PLAYER_X, RADIUS, PREPARATION_COUNTDOWN_SECONDS, formatPreparationCountdown } = require('../assets/scripts/Flight.ts');
 const { LEVEL_CATALOG, getLevel, isChapterUnlocked } = require('../assets/scripts/LevelCatalog.ts');
 const { ProgressStore, emptyProgress } = require('../assets/scripts/ProgressStore.ts');
 const { RewardedAdService } = require('../assets/scripts/RewardedAdService.ts');
@@ -184,27 +184,37 @@ test('rewarded ads fail closed when no ad unit is configured', async () => {
   assert.deepEqual(await service.show(), { granted: false, reason: 'unavailable' });
 });
 
-test('level preparation freezes the whole course for three seconds, ignores taps and lifts at takeoff', () => {
+test('level preparation shows each number for 0.5 seconds and takeoff for 0.3 seconds, ignores taps and lifts at takeoff', () => {
   const f = new Flight();
-  f.startLevel(getLevel('chapter-1-level-1'), 3);
+  f.startLevel(getLevel('chapter-1-level-1'), PREPARATION_COUNTDOWN_SECONDS);
+  assert.equal(f.countdown, PREPARATION_COUNTDOWN_SECONDS);
+  assert.equal(formatPreparationCountdown(f.countdown), '3');
   const snapshot = () => JSON.stringify([f.y, f.distance, f.elapsed, f.score, f.pairs, f.collectibles]);
   const before = snapshot();
   f.pendingFlap = false;
-  for (let i = 0; i < 359; i++) { f.flap(); f.tick(); }
+  for (const [number, next] of [['3', '2'], ['2', '1'], ['1', '起飞']]) {
+    for (let i = 0; i < 59; i++) { f.flap(); f.tick(); }
+    assert.equal(formatPreparationCountdown(f.countdown), number);
+    f.flap(); f.tick();
+    assert.equal(formatPreparationCountdown(f.countdown), next);
+  }
+  for (let i = 0; i < 35; i++) { f.flap(); f.tick(); }
   assert.equal(f.state, 'countdown');
-  assert.equal(Math.ceil(f.countdown), 1);
+  assert.equal(formatPreparationCountdown(f.countdown), '起飞');
   assert.equal(f.pendingFlap, false);
   assert.equal(snapshot(), before);
   f.tick();
   assert.equal(f.state, 'playing');
   assert.equal(f.preparing, false);
+  assert.equal(f.pendingFlap, true);
   assert.equal(snapshot(), before);
   f.tick();
   assert.ok(f.y < HEIGHT / 2);
   assert.ok(f.distance > 0);
-  f.startLevel(getLevel('chapter-1-level-2'), 3);
+  f.startLevel(getLevel('chapter-1-level-2'), PREPARATION_COUNTDOWN_SECONDS);
   f.pause(); f.resume();
-  for (let i = 0; i < 360; i++) f.tick();
+  assert.equal(f.countdown, PREPARATION_COUNTDOWN_SECONDS);
+  for (let i = 0; i < PREPARATION_COUNTDOWN_SECONDS * 120; i++) f.tick();
   f.tick();
   assert.ok(f.velocity < 0, 'backgrounding during preparation keeps the takeoff impulse');
 });

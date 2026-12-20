@@ -2,7 +2,7 @@ import {
   _decorator, assetManager, AudioClip, AudioSource, Button, Component, Director, director, EventKeyboard, EventTouch,
   Game, game, Input, input, KeyCode, Node, ResolutionPolicy, screen, SpriteFrame, sys, view,
 } from 'cc';
-import { Flight, HEIGHT, WIDTH } from './Flight';
+import { Flight, HEIGHT, PREPARATION_COUNTDOWN_SECONDS, WIDTH } from './Flight';
 import type { FlightEvent, FlightState } from './Flight';
 import { MoonStage } from './MoonStage';
 import type { Presentation } from './MoonStage';
@@ -292,7 +292,7 @@ export class MoonFlight extends Component {
     this.info.reviveVisible = false;
     this.info.record = false;
     this.info.scoreFlash = 0;
-    this.flight.startLevel(level, 3);
+    this.flight.startLevel(level, PREPARATION_COUNTDOWN_SECONDS);
     this.music?.stop();
     this.refresh();
   }

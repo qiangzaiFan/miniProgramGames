@@ -107,8 +107,8 @@ def functional(browser):
     case('FUN-06', 'level card opens the correct briefing', lambda: require(page.evaluate("moon.info.screen==='briefing'&&moon.currentLevel.id==='chapter-1-level-1'")))
     capture(page, 'briefing')
     click(page, 'Begin Level')
-    case('FUN-07', 'begin button enters a three-second preparation countdown', lambda: require(page.evaluate("moon.flight.state==='countdown'&&moon.flight.preparing&&moon.flight.mode==='level'")))
-    page.evaluate('for(let i=0;i<360;i++)moon.flight.tick();moon.refresh()')
+    case('FUN-07', 'begin button enters a 1.8-second preparation countdown', lambda: require(page.evaluate("moon.flight.state==='countdown'&&moon.flight.preparing&&moon.flight.mode==='level'")))
+    page.evaluate('for(let i=0;i<216;i++)moon.flight.tick();moon.refresh()')
     # Real touchscreen and keyboard events through the Cocos input system.
     page.evaluate('moon.flight.pendingFlap=false')
     page.touchscreen.tap(150, 400)

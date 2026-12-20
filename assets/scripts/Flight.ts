@@ -11,6 +11,16 @@ export const HEIGHT = 712;
 export const PLAYER_X = 111;
 export const RADIUS = 17;
 export const STEP = 1 / 120;
+export const PREPARATION_COUNTDOWN_SECONDS = 1.8;
+const PREPARATION_COUNTDOWN_GO_SECONDS = 0.3;
+const PREPARATION_COUNTDOWN_NUMBER_SECONDS = 0.5;
+
+export function formatPreparationCountdown(remaining: number): string {
+  if (remaining <= PREPARATION_COUNTDOWN_GO_SECONDS + 1e-6) return '起飞';
+  const displayedNumber = Math.ceil((remaining - PREPARATION_COUNTDOWN_GO_SECONDS) / PREPARATION_COUNTDOWN_NUMBER_SECONDS - 1e-9);
+  return String(Math.max(1, Math.min(3, displayedNumber)));
+}
+
 const GRAVITY = 925;
 const IMPULSE = 285;
 const GROUND = ['mountain', 'pillar', 'fireball'] as const;
@@ -314,7 +324,7 @@ export class Flight {
 
   resume() {
     if (this.state !== 'paused') return;
-    this.countdown = 3;
+    this.countdown = this.preparing ? PREPARATION_COUNTDOWN_SECONDS : 3;
     this.state = 'countdown';
   }
 

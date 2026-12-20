@@ -1,5 +1,5 @@
 import { Button, Color, Font, Graphics, Label, Node, Rect, Size, Sprite, SpriteFrame, UITransform, Vec2 } from 'cc';
-import { ENDLESS_SHAPES, Flight, HEIGHT, PLAYER_X, STORYBOOK_SHAPES, WIDTH } from './Flight';
+import { ENDLESS_SHAPES, Flight, formatPreparationCountdown, HEIGHT, PLAYER_X, STORYBOOK_SHAPES, WIDTH } from './Flight';
 import type { Obstacle } from './Flight';
 import { getChapter, getLevel, LEVEL_CATALOG } from './LevelCatalog';
 import type { ProgressData } from './ProgressStore';
@@ -476,7 +476,7 @@ export class MoonStage {
     }
     if (flight.state === 'countdown') {
       this.node('Countdown Panel').active = true;
-      this.setText('Countdown Value', String(Math.ceil(flight.countdown)));
+      this.setText('Countdown Value', flight.preparing ? formatPreparationCountdown(flight.countdown) : String(Math.ceil(flight.countdown)));
       this.setText('Countdown Heading', flight.preparing && level ? level.title : '准备继续飞行');
       this.setText('Countdown Hint', flight.preparing ? '看清前方路线 · 倒计时后起飞' : flight.revived ? flight.mode === 'endless' ? '保留分数，继续飞行' : '返回月光驿站' : '准备起飞');
     }
