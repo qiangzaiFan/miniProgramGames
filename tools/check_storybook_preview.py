@@ -58,6 +58,7 @@ try:
         assert page.evaluate("moon.stage.node('Startup Percent').getComponent(cc.Label).string") == '60%'
         assert page.evaluate("moon.stage.node('Startup').active && !moon.stage.nodes.has('Loading')")
         assert page.evaluate("!moon.stage.node('Backdrop Shade').active")
+        assert page.evaluate("!moon.stage.oldFrames.has('Moon Sky') && moon.stage.oldFrames.has('Startup Backdrop')")
         capture(page, 'startup-artwork-loading')
         first = Image.open(OUT / 'startup-390x844.png').convert('RGB').crop((0, 0, 390, 650))
         continued = Image.open(OUT / 'startup-artwork-loading.png').convert('RGB').crop((0, 0, 390, 650))

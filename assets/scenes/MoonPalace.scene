@@ -511,7 +511,7 @@
   },
   {
     "__type__": "cc.Node",
-    "_name": "Moon Sky",
+    "_name": "Startup Backdrop",
     "_objFlags": 0,
     "_parent": {
       "__id__": 16
@@ -566,8 +566,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 400,
-      "height": 787.5
+      "width": 474.6666666667,
+      "height": 712
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -593,7 +593,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "90b38067-3117-4c85-9f35-ced334cd4ec2@f9941",
+      "__uuid__": "c399da9f-04b4-5696-b575-a89d47e847e2@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -613,7 +613,7 @@
         "__id__": 21
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [],
     "_prefab": null,
     "_lpos": {
@@ -748,7 +748,7 @@
         "__id__": 25
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [],
     "_prefab": null,
     "_lpos": {
@@ -883,7 +883,7 @@
         "__id__": 29
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [],
     "_prefab": null,
     "_lpos": {
@@ -1014,7 +1014,7 @@
       "__id__": 16
     },
     "_children": [],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 33
@@ -2456,7 +2456,7 @@
         "__id__": 153
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [],
     "_prefab": null,
     "_lpos": {
@@ -8374,7 +8374,7 @@
         "__id__": 264
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 261

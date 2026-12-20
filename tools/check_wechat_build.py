@@ -25,6 +25,12 @@ def main():
         assert (BUILD / name).read_bytes() == (ROOT / 'build-templates/wechatgame' / name).read_bytes(), name
     assert (ROOT / 'assets/art/startup-moon.jpg').read_bytes() == (BUILD / 'moon-startup.jpg').read_bytes()
     files = [p for p in BUILD.rglob('*') if p.is_file()]
+    retired_assets = ['90b38067-3117-4c85-9f35-ced334cd4ec2', 'dcf85e3d-4a75-4f75-af59-7e9259784d19']
+    for name in ['moon-sky.jpg', 'splash-moon.png']:
+        assert not (ROOT / 'assets/art' / name).exists(), 'retired startup asset still exists: ' + name
+    assert not any(p.name.startswith(tuple(retired_assets)) for p in files), 'retired startup art shipped in build'
+    script = (BUILD / 'assets/main/index.js').read_text(encoding='utf-8')
+    assert 'Startup Percent' in script and 'Loading Heading' not in script and 'Loading Hint' not in script
     subroots = [p['root'] for p in bundles]
     package_sizes = {p['name']: sum(f.stat().st_size for f in files
                                   if f.relative_to(BUILD).as_posix().startswith(p['root'])) for p in bundles}
@@ -34,7 +40,8 @@ def main():
     assert all(size < 4 * 1024 * 1024 for size in package_sizes.values())
     assert project['appid'] == 'wx8a688a48f607672d' and project['compileType'] == 'game'
     report = {'appid': project['appid'], 'main_bytes': main_size, 'subpackages': package_sizes,
-              'startup_template_persisted': True, 'startup_sizes': [], 'progress_labels': [], 'errors': []}
+              'startup_template_persisted': True, 'retired_startup_removed': True,
+              'startup_sizes': [], 'progress_labels': [], 'errors': []}
 
     class Quiet(SimpleHTTPRequestHandler):
         def log_message(self, *_args):

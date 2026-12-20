@@ -1,10 +1,11 @@
 {
   "appid": "wx8a688a48f607672d",
-  "main_bytes": 3775971,
+  "main_bytes": 3713461,
   "subpackages": {
     "storybook": 1586701
   },
   "startup_template_persisted": true,
+  "retired_startup_removed": true,
   "startup_sizes": [
     [
       390,
