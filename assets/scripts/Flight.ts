@@ -30,7 +30,25 @@ const PAIRS = SKY.reduce<{ sky: Sky; ground: Ground }[]>((pairs, sky) => {
   return pairs;
 }, []);
 
-import type { CourseBeat, CourseBehavior, LevelDefinition, MapMechanic } from './LevelCatalog';
+import type { BeatTuning, CourseBeat, CourseBehavior, LevelDefinition, MapMechanic } from './LevelCatalog';
+
+export function sampleMechanic(behavior: CourseBehavior, tuning: BeatTuning, elapsed: number) {
+  const period = Math.max(3.8, tuning.periodSeconds ?? 4.8);
+  const time = elapsed + (tuning.phaseSeconds ?? 0);
+  const cycle = ((time % period) + period) % period;
+  const wave = Math.sin(time * Math.PI * 2 / period);
+  const moving = ['petal-drift', 'silk-rhythm', 'jade-shift', 'moon-tide'].indexOf(behavior) >= 0;
+  const closing = behavior === 'moon-tide' || behavior === 'moon-gate';
+  // The arrival phase is open for 2.2 s. Closing has a full 0.8 s warning.
+  const close = cycle < 1.1 || cycle >= period - 1.1 ? 0
+    : Math.min(1, (cycle - 1.1) / 0.45, (period - 1.1 - cycle) / 0.45);
+  return {
+    shift: moving ? wave * (tuning.amplitude ?? 0) : 0,
+    reduction: closing ? close * (tuning.gapReduction ?? 0) : 0,
+    telegraph: closing && cycle >= 0.3 && cycle < 1.1,
+    wind: behavior === 'cloud-current' ? tuning.windAcceleration ?? 0 : 0,
+  };
+}
 
 export type FlightState = 'ready' | 'playing' | 'paused' | 'countdown' | 'dying' | 'reviveOffer' | 'result';
 export type FlightMode = 'endless' | 'level';
@@ -63,6 +81,8 @@ export interface Obstacle {
   solid: boolean;
   telegraph: boolean;
   baseGap?: number;
+  tuning?: BeatTuning;
+  wind?: number;
 }
 
 export interface Collectible {
@@ -226,6 +246,7 @@ export class Flight {
   completed = false;
   portalX = WIDTH + 100;
   finishY = HEIGHT / 2;
+  lastHit?: { cause: 'ceiling' | 'floor' | 'obstacle'; x: number; y: number; distance: number };
   private bag: { sky: Sky; ground: Ground }[] = [];
   private accumulator = 0;
   private random = seededRandom(0);
@@ -280,6 +301,7 @@ export class Flight {
     this.nextCourseBeat = 0;
     this.checkpoint = undefined;
     this.reviveCountdown = false;
+    this.lastHit = undefined;
   }
 
   start(seed: number) {
@@ -371,8 +393,8 @@ export class Flight {
     const pair = Object.assign(this.pool.pop() || {}, {
       x, sky: picked.sky, ground: picked.ground, gap, center: this.center, baseCenter: this.center,
       upper: this.center - gap / 2, lower: this.center + gap / 2,
-      skyWidth: 101 + this.random() * 19,
-      groundWidth: 110 + this.random() * 20,
+      skyWidth: beat?.tuning?.skyWidth ?? 101 + this.random() * 19,
+      groundWidth: beat?.tuning?.groundWidth ?? 110 + this.random() * 20,
       skyY: 0, groundY: 0, rotation: 0, age: 0, scored: false, phase: 'quiet' as const,
       offset: this.random() * 2.45,
       behavior: beat?.behavior ?? 'static',
@@ -381,6 +403,8 @@ export class Flight {
       solid: true,
       telegraph: false,
       baseGap: gap,
+      tuning: beat?.tuning,
+      wind: undefined,
     }) as Obstacle;
     this.updateObstacle(pair, 0);
     this.pairs.push(pair);
@@ -396,28 +420,36 @@ export class Flight {
     const cycle = (pair.age + pair.offset) % 3.8;
     pair.solid = true;
     pair.telegraph = false;
-    if (pair.behavior === 'petal-drift') pair.center += Math.sin(pair.age * 2.2 + pair.offset) * 18;
-    if (pair.behavior === 'silk-rhythm') pair.center += Math.sin(pair.age * 3.1 + pair.offset) * 27;
-    if (pair.behavior === 'jade-shift') pair.center += Math.sin(pair.age * 1.3 + pair.offset) * 32;
-    if (pair.behavior === 'frost-pulse') {
-      pair.telegraph = cycle < 0.85;
-      const close = cycle < 0.85 ? 0 : cycle < 1.3 ? (cycle - 0.85) / 0.45 : cycle < 2.5 ? 1 : Math.max(0, 1 - (cycle - 2.5) / 0.5);
-      pair.gap -= close * 32;
+    if (pair.tuning) {
+      const motion = sampleMechanic(pair.behavior, pair.tuning, this.elapsed);
+      pair.center += motion.shift;
+      pair.gap -= motion.reduction;
+      pair.telegraph = motion.telegraph;
+      pair.wind = motion.wind;
+    } else {
+      if (pair.behavior === 'petal-drift') pair.center += Math.sin(pair.age * 2.2 + pair.offset) * 18;
+      if (pair.behavior === 'silk-rhythm') pair.center += Math.sin(pair.age * 3.1 + pair.offset) * 27;
+      if (pair.behavior === 'jade-shift') pair.center += Math.sin(pair.age * 1.3 + pair.offset) * 32;
+      if (pair.behavior === 'frost-pulse') {
+        pair.telegraph = cycle < 0.85;
+        const close = cycle < 0.85 ? 0 : cycle < 1.3 ? (cycle - 0.85) / 0.45 : cycle < 2.5 ? 1 : Math.max(0, 1 - (cycle - 2.5) / 0.5);
+        pair.gap -= close * 32;
+      }
+      if (pair.behavior === 'star-bridge') {
+        pair.center += Math.sin(pair.age * 2.4 + pair.offset) * 12;
+        pair.telegraph = cycle >= 0.85 && cycle < 1.7;
+        pair.solid = cycle >= 1.7;
+      }
+      if (pair.behavior === 'moon-tide') {
+        pair.center += Math.sin(pair.age * 1.7 + pair.offset) * 19;
+        pair.gap -= Math.max(0, Math.sin(pair.age * 2.2 + pair.offset)) * 30;
+      }
+      if (pair.behavior === 'moon-gate') {
+        pair.gap -= Math.max(0, Math.sin(pair.age * 2 + pair.offset)) * 25;
+      }
     }
-    if (pair.behavior === 'star-bridge') {
-      pair.center += Math.sin(pair.age * 2.4 + pair.offset) * 12;
-      pair.telegraph = cycle >= 0.85 && cycle < 1.7;
-      pair.solid = cycle >= 1.7;
-    }
-    if (pair.behavior === 'moon-tide') {
-      pair.center += Math.sin(pair.age * 1.7 + pair.offset) * 19;
-      pair.gap -= Math.max(0, Math.sin(pair.age * 2.2 + pair.offset)) * 30;
-    }
-    if (pair.behavior === 'moon-gate') {
-      pair.gap -= Math.max(0, Math.sin(pair.age * 2 + pair.offset)) * 25;
-    }
-    pair.center = clamp(pair.center, 260, this.floor - 245);
-    pair.gap = Math.max(188, pair.gap);
+    pair.center = pair.tuning ? clamp(pair.center, 220, HEIGHT - 220) : clamp(pair.center, 260, this.floor - 245);
+    pair.gap = Math.max(pair.tuning?.minGap ?? 188, pair.gap);
     pair.upper = pair.center - pair.gap / 2;
     pair.lower = pair.center + pair.gap / 2;
     pair.groundY = pair.lower + pair.groundWidth * 0.46 + 11 * (1 + sway);
@@ -486,7 +518,7 @@ export class Flight {
     this.angle += (targetAngle - this.angle) * 0.12;
 
     const course = this.mode === 'level'
-      ? { speed: 177 + (this.level?.chapter ?? 1) * 2, spacing: 280, gap: 232, drift: 34 }
+      ? { speed: this.level?.speed ?? 177 + (this.level?.chapter ?? 1) * 2, spacing: 280, gap: 232, drift: 34 }
       : difficulty(this.score);
     this.distance += course.speed * STEP;
     this.portalX = PLAYER_X + this.finishDistance - this.distance;
@@ -495,7 +527,7 @@ export class Flight {
     }
     const activeBeat = this.pairs.find((pair) => pair.x > PLAYER_X - 120 && pair.x < PLAYER_X + 180);
     if (this.mode === 'level' && activeBeat?.behavior === 'cloud-current') {
-      this.velocity += Math.sin(activeBeat.age * 1.5 + activeBeat.offset) * 95 * STEP;
+      this.velocity += (activeBeat.wind ?? Math.sin(activeBeat.age * 1.5 + activeBeat.offset) * 95) * STEP;
     }
     if (this.mode === 'level' && (this.mechanic === 'rabbit-guide' || activeBeat?.behavior === 'rabbit-guide')) {
       const next = this.collectibles.find((item) => !item.collected && Math.abs(item.x - PLAYER_X) < 230);
@@ -518,6 +550,7 @@ export class Flight {
     const floor = this.floor - RADIUS;
     if (this.invincibleTime > 0) this.y = clamp(this.y, ceiling + 1, floor - 1);
     if (this.y <= ceiling || this.y >= floor || (this.invincibleTime <= 0 && this.pairs.some((pair) => obstacleHits(pair, this.y, this.floor)))) {
+      this.lastHit = { cause: this.y <= ceiling ? 'ceiling' : this.y >= floor ? 'floor' : 'obstacle', x: PLAYER_X, y: clamp(this.y, ceiling, floor), distance: this.distance };
       this.y = clamp(this.y, ceiling, floor);
       this.state = 'dying';
       this.onEvent('hit');
@@ -539,7 +572,7 @@ export class Flight {
       }
     }
     const first = this.pairs[0];
-    if (first && first.x < -120 - this.horizontalPadding) {
+    if (first && first.x < -Math.max(120, first.skyWidth / 2, first.groundWidth / 2) - this.horizontalPadding) {
       this.pairs.shift();
       this.pool.push(first);
     }
@@ -573,7 +606,7 @@ export class Flight {
       if (!beat.pickup) continue;
       this.collectibles.push({
         x: PLAYER_X + beat.atDistance,
-        y: clamp(beat.center + (index % 2 === 0 ? -42 : 42), beat.center - beat.gap / 2 + 30, beat.center + beat.gap / 2 - 30),
+        y: clamp(beat.center + (beat.pickupOffset ?? (index % 2 === 0 ? -42 : 42)), beat.center - beat.gap / 2 + 24, beat.center + beat.gap / 2 - 24),
         collected: false,
         index: this.collectibles.length,
       });

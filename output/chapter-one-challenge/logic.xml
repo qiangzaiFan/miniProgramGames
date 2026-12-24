@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="eight challenge routes have the agreed speeds, duration and increasing obstacle counts" time="0.001538" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\challenge.test.cjs"/>
+	<testcase name="human-rate recorded inputs finish every challenge with all collectibles across frame rates and viewports" time="0.370098" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\challenge.test.cjs"/>
+	<testcase name="levels 3-8 cannot be completed by blind fixed-height control, including top and bottom routes" time="0.339817" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\challenge.test.cjs"/>
+	<testcase name="first-chapter stars require collecting every moonlight, and perfect collection without revive" time="0.000673" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\challenge.test.cjs"/>
+	<testcase name="mechanics are independent of spawn viewport and freeze across preparation and pause" time="0.000493" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\challenge.test.cjs"/>
+	<testcase name="best progress migrates old saves, persists monotonically and survives stale reads and write failure" time="0.000928" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\challenge.test.cjs"/>
+	<testcase name="collision exposes its cause and new runs clear the previous failure point" time="0.000319" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\challenge.test.cjs"/>
+	<testcase name="one click lifts the character, while gravity and the visible boundaries end the round" time="0.004338" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\flight.test.cjs"/>
+	<testcase name="pause and the complete three-second countdown freeze the round" time="0.000463" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\flight.test.cjs"/>
+	<testcase name="all nine obstacle combinations preserve the safe corridor throughout their animations" time="0.019199" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\flight.test.cjs"/>
+	<testcase name="a flight can pass the difficulty cap, scores once per pair, and reuses obstacles" time="0.053284" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\flight.test.cjs"/>
+	<testcase name="illustrated hazards preserve empty space inside the arch and use the same unscaled silhouette as rendering" time="0.000274" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\flight.test.cjs"/>
+	<testcase name="frost hazards warn before closing and star bridges become solid only after the warning phase" time="0.000179" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\flight.test.cjs"/>
+	<testcase name="new endless silhouettes collide with solid art and leave transparent corners free at every sprite size" time="0.000321" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\flight.test.cjs"/>
+	<testcase name="all 48 chapter levels have distinct, reproducible courses and reachable collectible lanes" time="0.001267" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<testcase name="every designed course can finish naturally and collect all targets" time="0.179226" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<testcase name="a rewarded revive restores the last safe checkpoint and grants one protected countdown" time="0.001153" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<testcase name="endless ad revive keeps all earned points, restores the course and is limited to once per run" time="0.010784" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<testcase name="progress keeps the highest star result and migrates malformed storage" time="0.000700" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<testcase name="rewarded ads fail closed when no ad unit is configured" time="0.000230" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<testcase name="level preparation shows each number for 0.5 seconds and takeoff for 0.3 seconds, ignores taps and lifts at takeoff" time="0.000380" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<testcase name="device storage uses browser persistence and native WeChat storage including object saves" time="0.000341" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<testcase name="failed and stale storage reads retain cleared levels for this session and report write failures" time="0.000326" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<testcase name="rewarded ads grant only a completed video and remove per-show listeners after cancellation" time="0.001742" classname="test" file="D:\workSpace\frontEnd\小程序\flyGame\change-wont-fly-cocos\tests\progression.test.cjs"/>
+	<!-- tests 24 -->
+	<!-- suites 0 -->
+	<!-- pass 24 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 838.3436 -->
+</testsuites>

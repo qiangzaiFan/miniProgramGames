@@ -15,5 +15,6 @@
 !.env.example
 project.private.config.json
 /output/verification/wechat-preview*.png
+/output/filing-materials/
 __pycache__/
 *.pyc

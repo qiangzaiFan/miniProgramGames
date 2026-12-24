@@ -1,0 +1,1092 @@
+{
+  "cases": [
+    {
+      "id": "ART-01",
+      "passed": true,
+      "detail": {
+        "entries": 48,
+        "unique": 48
+      }
+    },
+    {
+      "id": "ART-SPRITE-1",
+      "passed": true,
+      "detail": {
+        "size": [
+          384,
+          292
+        ],
+        "magenta_pixels": 0,
+        "proportional": true
+      }
+    },
+    {
+      "id": "ART-SPRITE-2",
+      "passed": true,
+      "detail": {
+        "size": [
+          369,
+          384
+        ],
+        "magenta_pixels": 0,
+        "proportional": true
+      }
+    },
+    {
+      "id": "ART-SPRITE-3",
+      "passed": true,
+      "detail": {
+        "size": [
+          384,
+          379
+        ],
+        "magenta_pixels": 0,
+        "proportional": true
+      }
+    },
+    {
+      "id": "ART-SPRITE-4",
+      "passed": true,
+      "detail": {
+        "size": [
+          384,
+          366
+        ],
+        "magenta_pixels": 0,
+        "proportional": true
+      }
+    },
+    {
+      "id": "ART-SPRITE-5",
+      "passed": true,
+      "detail": {
+        "size": [
+          203,
+          384
+        ],
+        "magenta_pixels": 0,
+        "proportional": true
+      }
+    },
+    {
+      "id": "ART-SPRITE-6",
+      "passed": true,
+      "detail": {
+        "size": [
+          368,
+          384
+        ],
+        "magenta_pixels": 0,
+        "proportional": true
+      }
+    },
+    {
+      "id": "UI-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "UI-02",
+      "passed": true,
+      "detail": [
+        {
+          "index": 1,
+          "frame": "chapter-1-level-1-preview",
+          "rect": {
+            "x": 0,
+            "y": 0
+          },
+          "visible": true,
+          "lock": false,
+          "enabled": true
+        },
+        {
+          "index": 2,
+          "frame": "chapter-1-level-2-preview",
+          "rect": {
+            "x": 128,
+            "y": 0
+          },
+          "visible": true,
+          "lock": true,
+          "enabled": false
+        },
+        {
+          "index": 3,
+          "frame": "chapter-1-level-3-preview",
+          "rect": {
+            "x": 256,
+            "y": 0
+          },
+          "visible": true,
+          "lock": true,
+          "enabled": false
+        },
+        {
+          "index": 4,
+          "frame": "chapter-1-level-4-preview",
+          "rect": {
+            "x": 384,
+            "y": 0
+          },
+          "visible": true,
+          "lock": true,
+          "enabled": false
+        },
+        {
+          "index": 5,
+          "frame": "chapter-1-level-5-preview",
+          "rect": {
+            "x": 512,
+            "y": 0
+          },
+          "visible": true,
+          "lock": true,
+          "enabled": false
+        },
+        {
+          "index": 6,
+          "frame": "chapter-1-level-6-preview",
+          "rect": {
+            "x": 640,
+            "y": 0
+          },
+          "visible": true,
+          "lock": true,
+          "enabled": false
+        },
+        {
+          "index": 7,
+          "frame": "chapter-1-level-7-preview",
+          "rect": {
+            "x": 768,
+            "y": 0
+          },
+          "visible": true,
+          "lock": true,
+          "enabled": false
+        },
+        {
+          "index": 8,
+          "frame": "chapter-1-level-8-preview",
+          "rect": {
+            "x": 896,
+            "y": 0
+          },
+          "visible": true,
+          "lock": true,
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "UI-HEADER",
+      "passed": true,
+      "detail": "first level preview does not cover the chapter header"
+    },
+    {
+      "id": "UI-03",
+      "passed": true,
+      "detail": "locked thumbnail remains unclickable"
+    },
+    {
+      "id": "UI-04",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "PREP-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "PREP-02",
+      "passed": true,
+      "detail": {
+        "labels": [
+          "3",
+          "2",
+          "1",
+          "起飞",
+          "起飞"
+        ],
+        "frozen": true,
+        "ignoredTaps": true
+      }
+    },
+    {
+      "id": "SAVE-01",
+      "passed": true,
+      "detail": {
+        "completed": true,
+        "progress": {
+          "version": 2,
+          "totalStars": 3,
+          "moonlight": 3,
+          "unlockedLevel": 2,
+          "levelStars": {
+            "chapter-1-level-1": 3
+          },
+          "levelBestProgress": {
+            "chapter-1-level-1": 100
+          },
+          "unlockedSkins": [
+            "default"
+          ]
+        },
+        "saved": true
+      }
+    },
+    {
+      "id": "PREP-03",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SAVE-02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "UI-MECHANIC-01",
+      "passed": true,
+      "detail": "illustrated route cues no longer draw the misleading vertical corridor bracket"
+    },
+    {
+      "id": "UI-CHAPTER-1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "UI-STARS-1",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "UI-CHAPTER-2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "UI-STARS-2",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "UI-CHAPTER-3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "UI-STARS-3",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "UI-CHAPTER-4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "UI-STARS-4",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "UI-CHAPTER-5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "UI-STARS-5",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "UI-CHAPTER-6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "UI-STARS-6",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "UI-SIZE-320",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "UI-SIZE-430",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "UI-SIZE-768",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "ART-RATIO-320",
+      "passed": true,
+      "detail": [
+        {
+          "sky": "cloud",
+          "ground": "mountain",
+          "side": "sky",
+          "frame": "endless-1",
+          "rendered": 0.760417,
+          "original": 0.7604166666666666
+        },
+        {
+          "sky": "cloud",
+          "ground": "mountain",
+          "side": "ground",
+          "frame": "endless-4",
+          "rendered": 0.953125,
+          "original": 0.953125
+        },
+        {
+          "sky": "cloud",
+          "ground": "pillar",
+          "side": "sky",
+          "frame": "endless-1",
+          "rendered": 0.760417,
+          "original": 0.7604166666666666
+        },
+        {
+          "sky": "cloud",
+          "ground": "pillar",
+          "side": "ground",
+          "frame": "endless-5",
+          "rendered": 1.891626,
+          "original": 1.8916256157635467
+        },
+        {
+          "sky": "cloud",
+          "ground": "fireball",
+          "side": "sky",
+          "frame": "endless-1",
+          "rendered": 0.760417,
+          "original": 0.7604166666666666
+        },
+        {
+          "sky": "cloud",
+          "ground": "fireball",
+          "side": "ground",
+          "frame": "endless-6",
+          "rendered": 1.043478,
+          "original": 1.0434782608695652
+        },
+        {
+          "sky": "lightning",
+          "ground": "mountain",
+          "side": "sky",
+          "frame": "endless-2",
+          "rendered": 1.04065,
+          "original": 1.0406504065040652
+        },
+        {
+          "sky": "lightning",
+          "ground": "mountain",
+          "side": "ground",
+          "frame": "endless-4",
+          "rendered": 0.953125,
+          "original": 0.953125
+        },
+        {
+          "sky": "lightning",
+          "ground": "pillar",
+          "side": "sky",
+          "frame": "endless-2",
+          "rendered": 1.04065,
+          "original": 1.0406504065040652
+        },
+        {
+          "sky": "lightning",
+          "ground": "pillar",
+          "side": "ground",
+          "frame": "endless-5",
+          "rendered": 1.891626,
+          "original": 1.8916256157635467
+        },
+        {
+          "sky": "lightning",
+          "ground": "fireball",
+          "side": "sky",
+          "frame": "endless-2",
+          "rendered": 1.04065,
+          "original": 1.0406504065040652
+        },
+        {
+          "sky": "lightning",
+          "ground": "fireball",
+          "side": "ground",
+          "frame": "endless-6",
+          "rendered": 1.043478,
+          "original": 1.0434782608695652
+        },
+        {
+          "sky": "wheel",
+          "ground": "mountain",
+          "side": "sky",
+          "frame": "endless-3",
+          "rendered": 0.986979,
+          "original": 0.9869791666666666
+        },
+        {
+          "sky": "wheel",
+          "ground": "mountain",
+          "side": "ground",
+          "frame": "endless-4",
+          "rendered": 0.953125,
+          "original": 0.953125
+        },
+        {
+          "sky": "wheel",
+          "ground": "pillar",
+          "side": "sky",
+          "frame": "endless-3",
+          "rendered": 0.986979,
+          "original": 0.9869791666666666
+        },
+        {
+          "sky": "wheel",
+          "ground": "pillar",
+          "side": "ground",
+          "frame": "endless-5",
+          "rendered": 1.891626,
+          "original": 1.8916256157635467
+        },
+        {
+          "sky": "wheel",
+          "ground": "fireball",
+          "side": "sky",
+          "frame": "endless-3",
+          "rendered": 0.986979,
+          "original": 0.9869791666666666
+        },
+        {
+          "sky": "wheel",
+          "ground": "fireball",
+          "side": "ground",
+          "frame": "endless-6",
+          "rendered": 1.043478,
+          "original": 1.0434782608695652
+        }
+      ]
+    },
+    {
+      "id": "ART-RATIO-390",
+      "passed": true,
+      "detail": [
+        {
+          "sky": "cloud",
+          "ground": "mountain",
+          "side": "sky",
+          "frame": "endless-1",
+          "rendered": 0.760417,
+          "original": 0.7604166666666666
+        },
+        {
+          "sky": "cloud",
+          "ground": "mountain",
+          "side": "ground",
+          "frame": "endless-4",
+          "rendered": 0.953125,
+          "original": 0.953125
+        },
+        {
+          "sky": "cloud",
+          "ground": "pillar",
+          "side": "sky",
+          "frame": "endless-1",
+          "rendered": 0.760417,
+          "original": 0.7604166666666666
+        },
+        {
+          "sky": "cloud",
+          "ground": "pillar",
+          "side": "ground",
+          "frame": "endless-5",
+          "rendered": 1.891626,
+          "original": 1.8916256157635467
+        },
+        {
+          "sky": "cloud",
+          "ground": "fireball",
+          "side": "sky",
+          "frame": "endless-1",
+          "rendered": 0.760417,
+          "original": 0.7604166666666666
+        },
+        {
+          "sky": "cloud",
+          "ground": "fireball",
+          "side": "ground",
+          "frame": "endless-6",
+          "rendered": 1.043478,
+          "original": 1.0434782608695652
+        },
+        {
+          "sky": "lightning",
+          "ground": "mountain",
+          "side": "sky",
+          "frame": "endless-2",
+          "rendered": 1.04065,
+          "original": 1.0406504065040652
+        },
+        {
+          "sky": "lightning",
+          "ground": "mountain",
+          "side": "ground",
+          "frame": "endless-4",
+          "rendered": 0.953125,
+          "original": 0.953125
+        },
+        {
+          "sky": "lightning",
+          "ground": "pillar",
+          "side": "sky",
+          "frame": "endless-2",
+          "rendered": 1.04065,
+          "original": 1.0406504065040652
+        },
+        {
+          "sky": "lightning",
+          "ground": "pillar",
+          "side": "ground",
+          "frame": "endless-5",
+          "rendered": 1.891626,
+          "original": 1.8916256157635467
+        },
+        {
+          "sky": "lightning",
+          "ground": "fireball",
+          "side": "sky",
+          "frame": "endless-2",
+          "rendered": 1.04065,
+          "original": 1.0406504065040652
+        },
+        {
+          "sky": "lightning",
+          "ground": "fireball",
+          "side": "ground",
+          "frame": "endless-6",
+          "rendered": 1.043478,
+          "original": 1.0434782608695652
+        },
+        {
+          "sky": "wheel",
+          "ground": "mountain",
+          "side": "sky",
+          "frame": "endless-3",
+          "rendered": 0.986979,
+          "original": 0.9869791666666666
+        },
+        {
+          "sky": "wheel",
+          "ground": "mountain",
+          "side": "ground",
+          "frame": "endless-4",
+          "rendered": 0.953125,
+          "original": 0.953125
+        },
+        {
+          "sky": "wheel",
+          "ground": "pillar",
+          "side": "sky",
+          "frame": "endless-3",
+          "rendered": 0.986979,
+          "original": 0.9869791666666666
+        },
+        {
+          "sky": "wheel",
+          "ground": "pillar",
+          "side": "ground",
+          "frame": "endless-5",
+          "rendered": 1.891626,
+          "original": 1.8916256157635467
+        },
+        {
+          "sky": "wheel",
+          "ground": "fireball",
+          "side": "sky",
+          "frame": "endless-3",
+          "rendered": 0.986979,
+          "original": 0.9869791666666666
+        },
+        {
+          "sky": "wheel",
+          "ground": "fireball",
+          "side": "ground",
+          "frame": "endless-6",
+          "rendered": 1.043478,
+          "original": 1.0434782608695652
+        }
+      ]
+    },
+    {
+      "id": "ART-RATIO-768",
+      "passed": true,
+      "detail": [
+        {
+          "sky": "cloud",
+          "ground": "mountain",
+          "side": "sky",
+          "frame": "endless-1",
+          "rendered": 0.760417,
+          "original": 0.7604166666666666
+        },
+        {
+          "sky": "cloud",
+          "ground": "mountain",
+          "side": "ground",
+          "frame": "endless-4",
+          "rendered": 0.953125,
+          "original": 0.953125
+        },
+        {
+          "sky": "cloud",
+          "ground": "pillar",
+          "side": "sky",
+          "frame": "endless-1",
+          "rendered": 0.760417,
+          "original": 0.7604166666666666
+        },
+        {
+          "sky": "cloud",
+          "ground": "pillar",
+          "side": "ground",
+          "frame": "endless-5",
+          "rendered": 1.891626,
+          "original": 1.8916256157635467
+        },
+        {
+          "sky": "cloud",
+          "ground": "fireball",
+          "side": "sky",
+          "frame": "endless-1",
+          "rendered": 0.760417,
+          "original": 0.7604166666666666
+        },
+        {
+          "sky": "cloud",
+          "ground": "fireball",
+          "side": "ground",
+          "frame": "endless-6",
+          "rendered": 1.043478,
+          "original": 1.0434782608695652
+        },
+        {
+          "sky": "lightning",
+          "ground": "mountain",
+          "side": "sky",
+          "frame": "endless-2",
+          "rendered": 1.04065,
+          "original": 1.0406504065040652
+        },
+        {
+          "sky": "lightning",
+          "ground": "mountain",
+          "side": "ground",
+          "frame": "endless-4",
+          "rendered": 0.953125,
+          "original": 0.953125
+        },
+        {
+          "sky": "lightning",
+          "ground": "pillar",
+          "side": "sky",
+          "frame": "endless-2",
+          "rendered": 1.04065,
+          "original": 1.0406504065040652
+        },
+        {
+          "sky": "lightning",
+          "ground": "pillar",
+          "side": "ground",
+          "frame": "endless-5",
+          "rendered": 1.891626,
+          "original": 1.8916256157635467
+        },
+        {
+          "sky": "lightning",
+          "ground": "fireball",
+          "side": "sky",
+          "frame": "endless-2",
+          "rendered": 1.04065,
+          "original": 1.0406504065040652
+        },
+        {
+          "sky": "lightning",
+          "ground": "fireball",
+          "side": "ground",
+          "frame": "endless-6",
+          "rendered": 1.043478,
+          "original": 1.0434782608695652
+        },
+        {
+          "sky": "wheel",
+          "ground": "mountain",
+          "side": "sky",
+          "frame": "endless-3",
+          "rendered": 0.986979,
+          "original": 0.9869791666666666
+        },
+        {
+          "sky": "wheel",
+          "ground": "mountain",
+          "side": "ground",
+          "frame": "endless-4",
+          "rendered": 0.953125,
+          "original": 0.953125
+        },
+        {
+          "sky": "wheel",
+          "ground": "pillar",
+          "side": "sky",
+          "frame": "endless-3",
+          "rendered": 0.986979,
+          "original": 0.9869791666666666
+        },
+        {
+          "sky": "wheel",
+          "ground": "pillar",
+          "side": "ground",
+          "frame": "endless-5",
+          "rendered": 1.891626,
+          "original": 1.8916256157635467
+        },
+        {
+          "sky": "wheel",
+          "ground": "fireball",
+          "side": "sky",
+          "frame": "endless-3",
+          "rendered": 0.986979,
+          "original": 0.9869791666666666
+        },
+        {
+          "sky": "wheel",
+          "ground": "fireball",
+          "side": "ground",
+          "frame": "endless-6",
+          "rendered": 1.043478,
+          "original": 1.0434782608695652
+        }
+      ]
+    },
+    {
+      "id": "AD-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "AD-02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "AD-03",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "AD-04",
+      "passed": true,
+      "detail": "rapid taps and give-up during pending ad do not open another video"
+    },
+    {
+      "id": "AD-05",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "AD-06",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "AD-07",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "AD-08",
+      "passed": true,
+      "detail": "second death has no second rewarded revive"
+    },
+    {
+      "id": "AD-09",
+      "passed": true,
+      "detail": "endless rewards do not mutate chapter progress"
+    },
+    {
+      "id": "AD-10",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "AD-11",
+      "passed": true,
+      "detail": "missing ad unit never fakes a reward"
+    },
+    {
+      "id": "AD-12",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-RETRY-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-RETRY-SPACING",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-SAVE-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-AD-LOCK",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-AD-CANCEL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-RETRY-02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-SAVE-02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-AD-STALE",
+      "passed": true,
+      "detail": "old video completion cannot revive a new run"
+    },
+    {
+      "id": "CH-AD-ERROR",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-ART-chapter-1-level-1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-PASS-chapter-1-level-1",
+      "passed": true,
+      "detail": {
+        "completed": true,
+        "collected": 3,
+        "target": 3,
+        "stars": 3,
+        "phase": "result"
+      }
+    },
+    {
+      "id": "CH-ART-chapter-1-level-2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-PASS-chapter-1-level-2",
+      "passed": true,
+      "detail": {
+        "completed": true,
+        "collected": 3,
+        "target": 3,
+        "stars": 3,
+        "phase": "result"
+      }
+    },
+    {
+      "id": "CH-ART-chapter-1-level-3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-PASS-chapter-1-level-3",
+      "passed": true,
+      "detail": {
+        "completed": true,
+        "collected": 3,
+        "target": 3,
+        "stars": 3,
+        "phase": "result"
+      }
+    },
+    {
+      "id": "CH-ART-chapter-1-level-4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-PASS-chapter-1-level-4",
+      "passed": true,
+      "detail": {
+        "completed": true,
+        "collected": 4,
+        "target": 4,
+        "stars": 3,
+        "phase": "result"
+      }
+    },
+    {
+      "id": "CH-ART-chapter-1-level-5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-PASS-chapter-1-level-5",
+      "passed": true,
+      "detail": {
+        "completed": true,
+        "collected": 4,
+        "target": 4,
+        "stars": 3,
+        "phase": "result"
+      }
+    },
+    {
+      "id": "CH-ART-chapter-1-level-6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-PASS-chapter-1-level-6",
+      "passed": true,
+      "detail": {
+        "completed": true,
+        "collected": 5,
+        "target": 5,
+        "stars": 3,
+        "phase": "result"
+      }
+    },
+    {
+      "id": "CH-ART-chapter-1-level-7",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-PASS-chapter-1-level-7",
+      "passed": true,
+      "detail": {
+        "completed": true,
+        "collected": 5,
+        "target": 5,
+        "stars": 3,
+        "phase": "result"
+      }
+    },
+    {
+      "id": "CH-ART-chapter-1-level-8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-PASS-chapter-1-level-8",
+      "passed": true,
+      "detail": {
+        "completed": true,
+        "collected": 6,
+        "target": 6,
+        "stars": 3,
+        "phase": "result"
+      }
+    },
+    {
+      "id": "CH-STARS-02",
+      "passed": true,
+      "detail": {
+        "stars": 2,
+        "targets": "已达成 · 抵达终点月门\n已达成 · 收集全部月华\n未达成 · 全收集且不使用复活\n进度已保存到本机"
+      }
+    },
+    {
+      "id": "CH-LAYOUT-320",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-LAYOUT-430",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "CH-LAYOUT-768",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "FONT-01",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "RUNTIME-01",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screens": [
+    "chapter-1-locked",
+    "level-1-preparation",
+    "level-1-takeoff",
+    "level-2-preparation",
+    "progress-after-reload",
+    "illustrated-mechanic-without-bracket",
+    "chapter-1-complete",
+    "chapter-2-complete",
+    "chapter-3-complete",
+    "chapter-4-complete",
+    "chapter-5-complete",
+    "chapter-6-complete",
+    "levels-320x568",
+    "levels-430x932",
+    "levels-768x1024",
+    "endless-new-art-1",
+    "endless-new-art-2",
+    "endless-new-art-3",
+    "endless-ad-offer",
+    "endless-ad-cancelled",
+    "endless-revive-countdown",
+    "endless-revived",
+    "endless-final-result",
+    "endless-ad-unavailable",
+    "challenge-failure-and-best",
+    "chapter-1-level-1-challenge",
+    "chapter-1-level-2-challenge",
+    "chapter-1-level-3-challenge",
+    "chapter-1-level-4-briefing",
+    "chapter-1-level-4-challenge",
+    "chapter-1-level-5-challenge",
+    "chapter-1-level-6-challenge",
+    "chapter-1-level-7-challenge",
+    "chapter-1-level-8-briefing",
+    "chapter-1-level-8-challenge",
+    "challenge-three-star-result",
+    "challenge-two-star-result",
+    "challenge-result-320x568",
+    "challenge-result-430x932",
+    "challenge-result-768x1024"
+  ],
+  "passed": 79,
+  "ad_testing": "Mock SDK through real RewardedAdService; production ad unit remains unset."
+}

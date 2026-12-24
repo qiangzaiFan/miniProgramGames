@@ -6,7 +6,7 @@ import { Flight, HEIGHT, PREPARATION_COUNTDOWN_SECONDS, WIDTH } from './Flight';
 import type { FlightEvent, FlightState } from './Flight';
 import { MoonStage } from './MoonStage';
 import type { Presentation } from './MoonStage';
-import { getChapter } from './LevelCatalog';
+import { calculateLevelStars, getChapter } from './LevelCatalog';
 import type { LevelDefinition } from './LevelCatalog';
 import { ProgressStore } from './ProgressStore';
 import { RewardedAdService } from './RewardedAdService';
@@ -101,6 +101,7 @@ export class MoonFlight extends Component {
   private adService?: RewardedAdService;
   private reviveRequestPending = false;
   private artworkReady = false;
+  private runId = 0;
 
   start() {
     if (!this.stageRoot || !this.mutedIcon || !this.startupFrame || this.poses.length !== 5 || this.hazards.length !== 7) {
@@ -124,6 +125,7 @@ export class MoonFlight extends Component {
     this.bindButton('Map Back', this.returnHome);
     this.bindButton('Levels Back', this.openMap);
     this.bindButton('Revive Button', this.requestRevive);
+    this.bindButton('Quick Retry', this.retryCurrent);
     this.bindButton('Give Up Button', this.giveUpAfterDeath);
     for (let index = 1; index <= 6; index += 1) {
       const chapter = index;
@@ -284,6 +286,7 @@ export class MoonFlight extends Component {
   }
 
   private startLevel(level: LevelDefinition) {
+    this.runId += 1;
     this.currentLevel = level;
     this.info.screen = 'run';
     this.info.selectedLevel = level.id;
@@ -298,6 +301,7 @@ export class MoonFlight extends Component {
   }
 
   private startEndless() {
+    this.runId += 1;
     if (!this.artworkReady) return;
     this.currentLevel = undefined;
     this.info.screen = 'run';
@@ -316,6 +320,7 @@ export class MoonFlight extends Component {
   }
 
   private retryCurrent() {
+    if (this.reviveRequestPending) return;
     if (this.currentLevel) this.startLevel(this.currentLevel);
     else this.startEndless();
   }
@@ -350,6 +355,7 @@ export class MoonFlight extends Component {
   private resumeFlight() { this.flight.resume(); this.refresh(); }
 
   private returnHome() {
+    this.runId += 1;
     this.music?.stop();
     this.flight.reset();
     this.currentLevel = undefined;
@@ -377,6 +383,7 @@ export class MoonFlight extends Component {
       this.info.reviveVisible = true;
       this.info.reviveHint = this.flight.mode === 'endless'
         ? '完整观看广告，保留 ' + this.flight.score + ' 分继续飞行\n每局可复活一次'
+        : this.currentLevel?.chapter === 1 ? '调整节奏，再挑战一次\n也可观看广告从驿站继续'
         : '完整观看广告，从月光驿站继续\n每局可复活一次';
       this.music?.pause();
       this.refresh();
@@ -395,7 +402,13 @@ export class MoonFlight extends Component {
       this.info.reviveVisible = false;
       this.refresh();
     }
-    if (event === 'hit') this.music?.stop();
+    if (event === 'hit') {
+      this.music?.stop();
+      if (this.currentLevel) {
+        this.info.progress = this.progressStore.recordAttempt(this.currentLevel.id, Math.min(99, Math.floor(this.flight.distance / this.currentLevel.finishDistance * 100)));
+        this.info.progressSaved = this.progressStore.lastSaveSucceeded;
+      }
+    }
     const clip = event === 'flap' ? this.flapSound : event === 'score' ? this.scoreSound : event === 'hit' ? this.hitSound : null;
     if (!this.info.muted && clip) this.effects?.playOneShot(clip, 0.56);
   }
@@ -403,6 +416,7 @@ export class MoonFlight extends Component {
   private async requestRevive() {
     if (!this.info.reviveVisible || this.flight.state !== 'reviveOffer' || this.reviveRequestPending) return;
     this.reviveRequestPending = true;
+    const requestedRun = this.runId;
     this.info.adPending = true;
     this.info.reviveHint = '正在准备广告…';
     this.refresh();
@@ -410,7 +424,8 @@ export class MoonFlight extends Component {
     try { result = await this.adService?.show(); }
     catch { result = { granted: false, reason: 'error' }; }
     finally { this.reviveRequestPending = false; this.info.adPending = false; }
-    if (!this.isValid || this.flight.state !== 'reviveOffer') return;
+    if (!this.isValid) return;
+    if (requestedRun !== this.runId || this.flight.state !== 'reviveOffer') { this.refresh(); return; }
     if (result?.granted) this.flight.revive();
     else {
       const end = this.flight.mode === 'endless' ? '本局' : '本关';
@@ -436,12 +451,7 @@ export class MoonFlight extends Component {
   }
 
   private calculateStars(level: LevelDefinition): number {
-    let stars = 1;
-    if (this.flight.score >= (level.targets.find((target) => target.kind === 'score')?.value ?? 0)) stars += 1;
-    const collectTarget = level.targets.find((target) => target.kind === 'collect');
-    const noReviveTarget = level.targets.find((target) => target.kind === 'no-revive');
-    if ((collectTarget && this.flight.collected >= collectTarget.value) || (noReviveTarget && !this.flight.revived)) stars += 1;
-    return stars;
+    return calculateLevelStars(level, this.flight);
   }
 
   private tapFlight(event: EventTouch) {

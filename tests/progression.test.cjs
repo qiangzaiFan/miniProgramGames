@@ -19,17 +19,17 @@ test('all 48 chapter levels have distinct, reproducible courses and reachable co
   assert.ok(LEVEL_CATALOG.every((chapter) => chapter.levels.length === 8));
   assert.equal(new Set(LEVEL_CATALOG.flatMap((chapter) => chapter.levels.map((level) => level.id))).size, 48);
   assert.equal(new Set(LEVEL_CATALOG.flatMap((chapter) => chapter.levels.map((level) => level.title))).size, 48);
-  assert.equal(getLevel('chapter-1-level-1').finishDistance, 2520);
+  assert.equal(getLevel('chapter-1-level-1').finishDistance, 3240);
   assert.equal(getLevel('chapter-4-level-4').mechanic, 'star-bridge');
   assert.equal(getLevel('chapter-1-level-2').course[1].behavior, 'cloud-current');
-  assert.equal(getLevel('chapter-1-level-8').course[6].behavior, 'moon-gate');
+  assert.equal(getLevel('chapter-1-level-8').course.at(-1).behavior, 'moon-gate');
   for (const chapter of LEVEL_CATALOG) {
     const patterns = chapter.levels.map((level) => level.course.map((beat) => [beat.center, beat.sky, beat.ground, beat.behavior].join('/')).join('|'));
     assert.equal(new Set(patterns).size, 8, 'chapter ' + chapter.id + ' should not repeat one course');
     for (const level of chapter.levels) {
-      assert.equal(level.course.length, 8);
+      assert.equal(level.course.length, chapter.id === 1 ? [8,10,12,14,14,16,18,20][level.index - 1] : 8);
       assert.ok(level.course.every((beat, index, beats) =>
-        beat.gap >= 206 && beat.center - beat.gap / 2 > 150 && beat.center + beat.gap / 2 < HEIGHT - 140 &&
+        beat.gap >= (chapter.id === 1 ? 140 : 206) && beat.center - beat.gap / 2 > 150 && beat.center + beat.gap / 2 < HEIGHT - 140 &&
         beat.atDistance < level.finishDistance - 300 &&
         (index === 0 || beat.atDistance > beats[index - 1].atDistance)));
       assert.equal(level.targetCollectibles, level.course.filter((beat) => beat.pickup).length);
@@ -49,6 +49,8 @@ test('every designed course can finish naturally and collect all targets', () =>
     const flight = new Flight((event) => events.push(event));
     flight.setBounds(-65, HEIGHT + 65);
     flight.startLevel(level);
+    const replay = level.chapter === 1 ? require('./fixtures/chapter-one-replays.json').replays[level.index - 1] : undefined;
+    const taps = new Set(replay?.taps);
     assert.equal(flight.mode, 'level');
     assert.equal(flight.levelId, level.id);
     assert.equal(flight.targetCollectibles, level.targetCollectibles);
@@ -56,7 +58,7 @@ test('every designed course can finish naturally and collect all targets', () =>
       const next = flight.pairs.find((pair) => pair.x + Math.max(pair.skyWidth, pair.groundWidth) / 2 > PLAYER_X);
       const item = flight.collectibles.find((item) => !item.collected && item.x > PLAYER_X - 20 && item.x < PLAYER_X + 190);
       const targetY = item ? item.y : next?.center ?? HEIGHT / 2;
-      if (flight.y > targetY + 14 && flight.velocity > 0) flight.flap();
+      if (replay ? taps.has(tick) : flight.y > targetY + 14 && flight.velocity > 0) flight.flap();
       flight.tick();
     }
     assert.equal(flight.state, 'result', level.id);

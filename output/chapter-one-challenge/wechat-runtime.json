@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "tool": "automation_evaluate",
+  "clientName": "Codex",
+  "result": {
+    "success": true,
+    "result": {
+      "available": true,
+      "preparationSeconds": 1.8,
+      "chapterOne": [
+        {
+          "id": "chapter-1-level-1",
+          "speed": 180,
+          "seconds": 18,
+          "obstacles": 8,
+          "targets": [
+            "finish",
+            "collect",
+            "perfect"
+          ]
+        },
+        {
+          "id": "chapter-1-level-2",
+          "speed": 184,
+          "seconds": 22,
+          "obstacles": 10,
+          "targets": [
+            "finish",
+            "collect",
+            "perfect"
+          ]
+        },
+        {
+          "id": "chapter-1-level-3",
+          "speed": 188,
+          "seconds": 25,
+          "obstacles": 12,
+          "targets": [
+            "finish",
+            "collect",
+            "perfect"
+          ]
+        },
+        {
+          "id": "chapter-1-level-4",
+          "speed": 192,
+          "seconds": 28,
+          "obstacles": 14,
+          "targets": [
+            "finish",
+            "collect",
+            "perfect"
+          ]
+        },
+        {
+          "id": "chapter-1-level-5",
+          "speed": 196,
+          "seconds": 28,
+          "obstacles": 14,
+          "targets": [
+            "finish",
+            "collect",
+            "perfect"
+          ]
+        },
+        {
+          "id": "chapter-1-level-6",
+          "speed": 202,
+          "seconds": 30,
+          "obstacles": 16,
+          "targets": [
+            "finish",
+            "collect",
+            "perfect"
+          ]
+        },
+        {
+          "id": "chapter-1-level-7",
+          "speed": 208,
+          "seconds": 32,
+          "obstacles": 18,
+          "targets": [
+            "finish",
+            "collect",
+            "perfect"
+          ]
+        },
+        {
+          "id": "chapter-1-level-8",
+          "speed": 216,
+          "seconds": 38,
+          "obstacles": 20,
+          "targets": [
+            "finish",
+            "collect",
+            "perfect"
+          ]
+        }
+      ],
+      "stars": [
+        1,
+        2,
+        3
+      ]
+    }
+  }
+}

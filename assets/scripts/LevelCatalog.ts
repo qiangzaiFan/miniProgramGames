@@ -22,6 +22,17 @@ export type CourseBehavior =
   | 'frost-pulse'
   | 'star-bridge';
 
+export interface BeatTuning {
+  amplitude?: number;
+  periodSeconds?: number;
+  phaseSeconds?: number;
+  windAcceleration?: number;
+  gapReduction?: number;
+  skyWidth?: number;
+  groundWidth?: number;
+  minGap?: number;
+}
+
 export interface CourseBeat {
   atDistance: number;
   center: number;
@@ -30,10 +41,12 @@ export interface CourseBeat {
   ground: 'mountain' | 'pillar' | 'fireball';
   behavior: CourseBehavior;
   pickup: boolean;
+  pickupOffset?: number;
+  tuning?: BeatTuning;
 }
 
 export interface LevelTarget {
-  kind: 'finish' | 'score' | 'collect' | 'no-revive';
+  kind: 'finish' | 'score' | 'collect' | 'no-revive' | 'perfect';
   value: number;
   label: string;
 }
@@ -47,6 +60,8 @@ export interface LevelDefinition {
   mechanic: MapMechanic;
   seed: number;
   finishDistance: number;
+  speed?: number;
+  challengeHint?: string;
   targetCollectibles: number;
   targets: readonly LevelTarget[];
   course: readonly CourseBeat[];
@@ -61,6 +76,78 @@ export interface ChapterDefinition {
   themeColor: string;
   visualTheme: string;
   levels: readonly LevelDefinition[];
+}
+
+export const CHAPTER_ONE_SPEEDS = [180, 184, 188, 192, 196, 202, 208, 216] as const;
+export const CHAPTER_ONE_SECONDS = [18, 22, 25, 28, 28, 30, 32, 38] as const;
+const GAPS = [240, 224, 208, 192, 180, 168, 156, 148];
+const CHALLENGE_HINTS = [
+  '初次踏云 · 练习抬高与松手，稳稳穿过高低云门',
+  '风灯指路 · 看清气流方向，及时补按或松手',
+  '摘月险径 · 高低路线交替，月华藏在通道边缘',
+  '踏云三连 · 连续抬高、下落、再抬高，难点后稍作调整',
+  '循兔摘月 · 玉兔指向月华，提前选择全收集路线',
+  '琉璃转月 · 玉门持续移动，提前判断到达时的高度',
+  '月潮呼吸 · 光点亮起后通道将收拢，保持节奏',
+  '广寒三试 · 踏云连门、御风转月、三叠月门依次登场',
+];
+const ROUTES: readonly (readonly number[])[] = [
+  [350, 400, 310, 410, 340, 300, 405, 350],
+  [350, 410, 300, 420, 315, 435, 305, 400, 325, 370],
+  [350, 275, 450, 280, 440, 315, 450, 275, 430, 300, 445, 350],
+  [350, 440, 265, 445, 310, 445, 270, 440, 320, 445, 270, 430, 300, 350],
+  [350, 280, 450, 300, 440, 270, 450, 310, 440, 280, 450, 305, 435, 350],
+  [350, 430, 280, 450, 300, 440, 270, 445, 310, 450, 280, 440, 300, 450, 285, 350],
+  [350, 275, 450, 280, 440, 300, 450, 270, 435, 290, 450, 275, 440, 310, 450, 280, 430, 350],
+  [350, 440, 275, 450, 290, 435, 310, 440, 280, 450, 300, 440, 270, 445, 300, 440, 280, 450, 300, 350],
+];
+const PATTERNS: readonly (readonly CourseBehavior[])[] = [
+  ['static'],
+  ['static', 'cloud-current', 'cloud-current', 'static'],
+  ['static', 'petal-drift', 'static', 'petal-drift'],
+  ['static', 'silk-rhythm', 'silk-rhythm', 'static'],
+  ['static', 'rabbit-guide', 'rabbit-guide'],
+  ['static', 'jade-shift', 'jade-shift', 'static'],
+  ['static', 'moon-tide', 'moon-tide', 'static'],
+  ['static', 'silk-rhythm', 'cloud-current', 'static', 'jade-shift', 'moon-gate'],
+];
+const RHYTHMS: readonly (readonly number[])[] = [
+  [1, 1.1, 1, 1.15], [1, 0.9, 1.1, 1.25], [1, 0.95, 1, 1.3],
+  [1.05, 0.92, 0.92, 1.35], [1, 1.1, 0.95, 1.3],
+  [1, 0.95, 1.1, 1.35], [1, 1.05, 0.95, 1.4], [1, 0.92, 1.05, 1.4],
+];
+
+export function createChapterOneCourse(index: number, finishDistance: number): CourseBeat[] {
+  const centers = ROUTES[index - 1];
+  const rhythm = RHYTHMS[index - 1];
+  const weights = centers.slice(1).map((_, i) => rhythm[i % rhythm.length]);
+  const unit = (finishDistance - 800) / weights.reduce((sum, weight) => sum + weight, 0);
+  let distance = 340;
+  return centers.map((center, i) => {
+    if (i) distance += weights[i - 1] * unit;
+    const atDistance = Math.round(distance);
+    const finale: readonly CourseBehavior[] = ['static', 'silk-rhythm', 'static', 'silk-rhythm', 'static', 'silk-rhythm', 'static', 'cloud-current', 'jade-shift', 'cloud-current', 'jade-shift', 'static', 'cloud-current', 'jade-shift', 'moon-tide', 'moon-gate', 'moon-tide', 'moon-gate', 'moon-gate', 'moon-gate'];
+    const behavior = index === 8 ? finale[i]
+      : PATTERNS[index - 1][i % PATTERNS[index - 1].length];
+    const gap = GAPS[index - 1] + (index >= 3 && i === 0 ? 24 : 0);
+    const pickup = i > 0 && i < centers.length - 1 && (i % 3 === 2 || (index === 1 && i === 4));
+    return {
+      atDistance, center, gap, behavior, pickup,
+      sky: center <= 315 ? 'cloud' : (['cloud', 'lightning', 'wheel'] as const)[i % 3],
+      ground: center >= 420 ? 'mountain' : (['pillar', 'fireball', 'mountain'] as const)[i % 3],
+      pickupOffset: (i % 2 === 0 ? -1 : 1) * Math.min(64, gap / 2 - 24),
+      tuning: {
+        amplitude: index < 3 ? 0 : index < 6 ? 12 : index === 6 ? 22 : 16,
+        periodSeconds: index === 6 ? 4.2 : 4.8,
+        phaseSeconds: -atDistance / CHAPTER_ONE_SPEEDS[index - 1],
+        windAcceleration: (i % 2 === 0 ? -1 : 1) * (index === 2 ? 210 : 260),
+        gapReduction: index >= 7 ? 24 : 0,
+        skyWidth: index >= 3 && center <= 315 ? 310 : 112 + (i % 3) * 6,
+        groundWidth: index >= 3 && center >= 420 ? 224 : 116 + (i % 3) * 6,
+        minGap: 140,
+      },
+    };
+  });
 }
 
 const CHAPTERS: readonly Omit<ChapterDefinition, 'levels'>[] = [
@@ -81,41 +168,8 @@ const LEVEL_TITLES: readonly (readonly string[])[] = [
   ['月门初鸣', '第一重门', '浮月转轴', '双环试飞', '隐月回廊', '三门将启', '守门星阵', '广寒终章'],
 ];
 
-const CHAPTER_ONE_CENTERS: readonly (readonly number[])[] = [
-  [345, 394, 315, 420, 354, 292, 408, 350],
-  [330, 410, 360, 295, 430, 374, 310, 400],
-  [410, 342, 295, 385, 438, 330, 405, 347],
-  [350, 427, 320, 390, 295, 414, 362, 305],
-  [380, 315, 424, 350, 296, 405, 340, 420],
-  [328, 395, 300, 431, 360, 310, 415, 350],
-  [405, 330, 390, 300, 425, 350, 295, 400],
-  [350, 410, 300, 430, 320, 390, 340, 405],
-];
-
-const CHAPTER_ONE_BEHAVIORS: readonly (readonly CourseBehavior[])[] = [
-  ['static', 'static', 'static', 'static', 'static', 'static', 'static', 'static'],
-  ['static', 'cloud-current', 'cloud-current', 'static', 'cloud-current', 'static', 'cloud-current', 'static'],
-  ['static', 'petal-drift', 'petal-drift', 'static', 'petal-drift', 'static', 'petal-drift', 'static'],
-  ['static', 'silk-rhythm', 'silk-rhythm', 'static', 'silk-rhythm', 'static', 'silk-rhythm', 'static'],
-  ['static', 'rabbit-guide', 'rabbit-guide', 'static', 'rabbit-guide', 'static', 'rabbit-guide', 'static'],
-  ['static', 'jade-shift', 'jade-shift', 'static', 'jade-shift', 'static', 'jade-shift', 'static'],
-  ['static', 'moon-tide', 'moon-tide', 'static', 'moon-tide', 'static', 'moon-tide', 'static'],
-  ['cloud-current', 'petal-drift', 'silk-rhythm', 'jade-shift', 'rabbit-guide', 'moon-tide', 'moon-gate', 'moon-gate'],
-];
-
-const CHAPTER_ONE_PAIRS: readonly (readonly [CourseBeat['sky'], CourseBeat['ground']][])[] = [
-  [['cloud', 'mountain'], ['lightning', 'pillar'], ['wheel', 'fireball'], ['cloud', 'pillar'], ['lightning', 'mountain'], ['wheel', 'pillar'], ['cloud', 'fireball'], ['lightning', 'pillar']],
-  [['cloud', 'pillar'], ['wheel', 'mountain'], ['lightning', 'fireball'], ['cloud', 'mountain'], ['wheel', 'pillar'], ['lightning', 'mountain'], ['cloud', 'fireball'], ['wheel', 'pillar']],
-  [['wheel', 'fireball'], ['cloud', 'mountain'], ['lightning', 'pillar'], ['wheel', 'pillar'], ['cloud', 'fireball'], ['lightning', 'mountain'], ['wheel', 'pillar'], ['cloud', 'mountain']],
-  [['lightning', 'pillar'], ['wheel', 'mountain'], ['cloud', 'fireball'], ['lightning', 'mountain'], ['wheel', 'pillar'], ['cloud', 'pillar'], ['lightning', 'fireball'], ['wheel', 'mountain']],
-  [['cloud', 'mountain'], ['wheel', 'pillar'], ['lightning', 'fireball'], ['cloud', 'pillar'], ['wheel', 'mountain'], ['lightning', 'pillar'], ['cloud', 'fireball'], ['wheel', 'pillar']],
-  [['wheel', 'pillar'], ['lightning', 'mountain'], ['cloud', 'fireball'], ['wheel', 'mountain'], ['lightning', 'pillar'], ['cloud', 'mountain'], ['wheel', 'fireball'], ['lightning', 'pillar']],
-  [['lightning', 'fireball'], ['cloud', 'pillar'], ['wheel', 'mountain'], ['lightning', 'mountain'], ['cloud', 'fireball'], ['wheel', 'pillar'], ['lightning', 'pillar'], ['cloud', 'mountain']],
-  [['cloud', 'pillar'], ['lightning', 'mountain'], ['wheel', 'fireball'], ['cloud', 'mountain'], ['lightning', 'pillar'], ['wheel', 'mountain'], ['cloud', 'fireball'], ['lightning', 'pillar']],
-];
-
 const CHAPTER_BEHAVIORS: readonly (readonly CourseBehavior[])[] = [
-  CHAPTER_ONE_BEHAVIORS[0],
+  ['static', 'static', 'static', 'static', 'static', 'static', 'static', 'static'],
   ['static', 'cloud-current', 'petal-drift', 'cloud-current', 'silk-rhythm', 'cloud-current', 'petal-drift', 'cloud-current'],
   ['static', 'frost-pulse', 'frost-pulse', 'jade-shift', 'frost-pulse', 'silk-rhythm', 'frost-pulse', 'frost-pulse'],
   ['static', 'star-bridge', 'silk-rhythm', 'star-bridge', 'jade-shift', 'star-bridge', 'moon-tide', 'star-bridge'],
@@ -124,22 +178,18 @@ const CHAPTER_BEHAVIORS: readonly (readonly CourseBehavior[])[] = [
 ];
 
 function makeCourse(chapter: Omit<ChapterDefinition, 'levels'>, index: number, finishDistance: number): CourseBeat[] {
+  if (chapter.id === 1) return createChapterOneCourse(index, finishDistance);
   const course: CourseBeat[] = [];
-  const behaviorSet = chapter.id === 1 ? CHAPTER_ONE_BEHAVIORS[index - 1] : CHAPTER_BEHAVIORS[chapter.id - 1];
-  const chapterOneCenters = chapter.id === 1 ? CHAPTER_ONE_CENTERS[index - 1] : undefined;
-  const chapterOnePairs = chapter.id === 1 ? CHAPTER_ONE_PAIRS[index - 1] : undefined;
+  const behaviorSet = CHAPTER_BEHAVIORS[chapter.id - 1];
   const step = (finishDistance - 700) / 7;
   for (let beat = 0; beat < 8; beat += 1) {
     const behavior = behaviorSet[beat];
-    const pairing = chapterOnePairs?.[beat];
-    const center = chapterOneCenters
-      ? chapterOneCenters[beat]
-      : 315 + ((chapter.id * 83 + index * 57 + beat * 71) % 126);
-    const pickup = chapter.id === 4 || (chapter.id === 1 && index >= 3)
+    const center = 315 + ((chapter.id * 83 + index * 57 + beat * 71) % 126);
+    const pickup = chapter.id === 4
       ? beat === 2 || beat === 5
       : (chapter.id === 5 && (beat === 3 || beat === 6));
-    const sky = pairing?.[0] ?? (['cloud', 'wheel', 'lightning'][(chapter.id + index + beat) % 3] as CourseBeat['sky']);
-    const ground = pairing?.[1] ?? (['pillar', 'mountain', 'fireball'][(chapter.id * 2 + index + beat) % 3] as CourseBeat['ground']);
+    const sky = (['cloud', 'wheel', 'lightning'][(chapter.id + index + beat) % 3] as CourseBeat['sky']);
+    const ground = (['pillar', 'mountain', 'fireball'][(chapter.id * 2 + index + beat) % 3] as CourseBeat['ground']);
     course.push({
       atDistance: Math.round(300 + step * beat),
       center,
@@ -154,15 +204,22 @@ function makeCourse(chapter: Omit<ChapterDefinition, 'levels'>, index: number, f
 }
 
 function makeLevel(chapter: Omit<ChapterDefinition, 'levels'>, index: number): LevelDefinition {
-  const finishDistance = 2520 + (index - 1) * 130 + (chapter.id - 1) * 140;
+  const speed = chapter.id === 1 ? CHAPTER_ONE_SPEEDS[index - 1] : undefined;
+  const finishDistance = speed ? speed * CHAPTER_ONE_SECONDS[index - 1] : 2520 + (index - 1) * 130 + (chapter.id - 1) * 140;
   const course = makeCourse(chapter, index, finishDistance);
   const targetCollectibles = course.filter((beat) => beat.pickup).length;
-  const targets: LevelTarget[] = [
+  const targets: LevelTarget[] = chapter.id === 1 ? [
+    { kind: 'finish', value: finishDistance, label: '抵达终点月门' },
+    { kind: 'collect', value: targetCollectibles, label: '收集全部月华' },
+    { kind: 'perfect', value: 1, label: '全收集且不使用复活' },
+  ] : [
     { kind: 'finish', value: finishDistance, label: '抵达月门' },
     { kind: 'score', value: 3 + Math.floor(index / 2) + Math.floor((chapter.id - 1) / 3), label: '穿过指定数量的障碍' },
   ];
-  if (targetCollectibles > 0) targets.push({ kind: 'collect', value: targetCollectibles, label: '收集全部月华' });
-  else targets.push({ kind: 'no-revive', value: 1, label: '不使用复活完成' });
+  if (chapter.id !== 1) {
+    if (targetCollectibles > 0) targets.push({ kind: 'collect', value: targetCollectibles, label: '收集全部月华' });
+    else targets.push({ kind: 'no-revive', value: 1, label: '不使用复活完成' });
+  }
   return {
     id: 'chapter-' + chapter.id + '-level-' + index,
     chapter: chapter.id,
@@ -172,6 +229,8 @@ function makeLevel(chapter: Omit<ChapterDefinition, 'levels'>, index: number): L
     mechanic: chapter.mechanic,
     seed: (0x9e3779b9 ^ (chapter.id * 7919) ^ (index * 104729)) >>> 0,
     finishDistance,
+    speed,
+    challengeHint: chapter.id === 1 ? CHALLENGE_HINTS[index - 1] : undefined,
     targetCollectibles,
     targets,
     course,
@@ -205,4 +264,20 @@ export function getFirstLevel(): LevelDefinition {
 
 export function isChapterUnlocked(chapterId: number, stars: number): boolean {
   return getChapter(chapterId).unlockStars <= stars;
+}
+
+export interface LevelPerformance { completed: boolean; collected: number; score: number; revived: boolean }
+
+export function levelTargetMet(level: LevelDefinition, kind: string, run: LevelPerformance): boolean {
+  const target = level.targets.find((item) => item.kind === kind);
+  if (!target || !run.completed) return false;
+  if (kind === 'finish') return true;
+  if (kind === 'collect') return run.collected >= target.value;
+  if (kind === 'perfect') return run.collected >= level.targetCollectibles && !run.revived;
+  if (kind === 'score') return run.score >= target.value;
+  return kind === 'no-revive' && !run.revived;
+}
+
+export function calculateLevelStars(level: LevelDefinition, run: LevelPerformance): number {
+  return level.targets.reduce((stars, target) => stars + (levelTargetMet(level, target.kind, run) ? 1 : 0), 0);
 }

@@ -49,6 +49,7 @@ def crash(page):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
+    replays=json.loads((ROOT/'tests/fixtures/chapter-one-replays.json').read_text(encoding='utf-8'))['replays']
     manifest=json.loads((ROOT/'output/level-previews/manifest.json').read_text(encoding='utf-8'))
     atlas=Image.open(ROOT/'assets/storybook/level-previews.png')
     hashes=[]
@@ -112,12 +113,9 @@ def main():
               return {labels,frozen:f.state==='countdown'&&snapshot()===before,ignoredTaps:!f.pendingFlap};}""")
             check('PREP-02',preparation['labels']==['3','2','1','起飞','起飞'] and preparation['frozen'] and preparation['ignoredTaps'],preparation)
             capture(page,'level-1-takeoff')
-            result=page.evaluate("""()=>{const f=moon.flight;f.tick();let ticks=0;
-              while(f.state==='playing'&&ticks++<20000){
-                const next=f.pairs.find(p=>p.x+Math.max(p.skyWidth,p.groundWidth)/2>111);
-                const item=f.collectibles.find(i=>!i.collected&&i.x>91&&i.x<301);
-                const target=item?item.y:(next?.center??356);if(f.y>target+14&&f.velocity>0)f.flap();f.tick();}
-              moon.refresh();return{completed:f.completed,progress:moon.info.progress,saved:moon.info.progressSaved}}""")
+            result=page.evaluate("""replay=>{const f=moon.flight;f.tick();const taps=new Set(replay.taps);let ticks=0;
+              while(f.state==='playing'&&ticks<6000){if(taps.has(ticks))f.flap();f.tick();ticks++;}
+              moon.refresh();return{completed:f.completed,progress:moon.info.progress,saved:moon.info.progressSaved}}""",replays[0])
             check('SAVE-01',result['completed'] and result['saved'] and result['progress']['totalStars']==3 and result['progress']['unlockedLevel']==2,result)
             click(page,'Next Level')
             check('PREP-03',page.evaluate("moon.currentLevel.id==='chapter-1-level-2'&&moon.flight.state==='countdown'&&moon.flight.countdown===1.8&&moon.flight.distance===0"))
@@ -235,6 +233,79 @@ def main():
             capture(page,'endless-ad-unavailable')
             click(page,'Give Up Button')
             check('AD-12',page.evaluate("moon.flight.state==='result'&&!moon.info.reviveVisible"))
+            page.evaluate("""async()=>{window.catalog=await System.import('chunks:///_virtual/LevelCatalog.ts');
+              moon.startLevel(catalog.getLevel('chapter-1-level-3'));for(let i=0;i<216;i++)moon.flight.tick();}""")
+            page.evaluate("""replay=>{const taps=new Set(replay.taps),f=moon.flight;
+              for(let t=0;t<800&&f.state==='playing';t++){if(taps.has(t))f.flap();f.tick();}moon.refresh();}""",replays[2])
+            crash(page)
+            check('CH-RETRY-01',page.evaluate("moon.flight.state==='reviveOffer'&&moon.stage.node('Quick Retry').activeInHierarchy&&moon.stage.labels.get('Attempt Progress').string.includes('最远')"))
+            check('CH-RETRY-SPACING',page.evaluate("""()=>{const rect=n=>moon.stage.node(n).getComponent(cc.UITransform).getBoundingBoxToWorld();
+              const a=rect('Quick Retry'),b=rect('Revive Button'),c=rect('Give Up Button');return a.yMin-b.yMax>=5&&b.yMin-c.yMax>=5;}"""))
+            attempt=page.evaluate("moon.info.progress.levelBestProgress['chapter-1-level-3']")
+            check('CH-SAVE-01',attempt>0 and page.evaluate("JSON.parse(localStorage.getItem('change-wont-fly-progress-v2')).levelBestProgress['chapter-1-level-3']") == attempt)
+            capture(page,'challenge-failure-and-best')
+            page.evaluate("moon.adService.dispose();moon.adService=new AdService('test-only-ad-unit')")
+            page.evaluate('moon.adService.preload()')
+            previous_shows=page.evaluate('testAd.shows')
+            click(page,'Revive Button')
+            page.wait_for_function('moon.info.adPending')
+            click(page,'Quick Retry')
+            check('CH-AD-LOCK',page.evaluate("moon.flight.state==='reviveOffer'&&!moon.stage.node('Quick Retry').getComponent(cc.Button).interactable"))
+            page.evaluate('for(const fn of [...testAd.close])fn({isEnded:false})')
+            page.wait_for_function('!moon.info.adPending')
+            check('CH-AD-CANCEL',page.evaluate('!moon.flight.revived&&testAd.shows') == previous_shows+1)
+            click(page,'Quick Retry')
+            check('CH-RETRY-02',page.evaluate("moon.currentLevel.id==='chapter-1-level-3'&&moon.flight.state==='countdown'&&moon.flight.countdown===1.8&&moon.flight.distance===0&&!moon.flight.revived"))
+            page.evaluate('for(let i=0;i<216;i++)moon.flight.tick()')
+            crash(page)
+            check('CH-SAVE-02',page.evaluate("moon.info.progress.levelBestProgress['chapter-1-level-3']") == attempt)
+            page.evaluate('moon.adService.preload()')
+            click(page,'Revive Button')
+            page.wait_for_function('moon.info.adPending')
+            page.evaluate("moon.returnHome();moon.startLevel(catalog.getLevel('chapter-1-level-4'));for(let i=0;i<216;i++)moon.flight.tick()")
+            crash(page)
+            page.evaluate('for(const fn of [...testAd.close])fn({isEnded:true})')
+            page.wait_for_function('!moon.info.adPending')
+            check('CH-AD-STALE',page.evaluate("moon.currentLevel.id==='chapter-1-level-4'&&moon.flight.state==='reviveOffer'&&!moon.flight.revived&&moon.stage.node('Quick Retry').getComponent(cc.Button).interactable"),'old video completion cannot revive a new run')
+            page.evaluate('moon.adService.preload()')
+            click(page,'Revive Button')
+            page.wait_for_function('moon.info.adPending')
+            page.evaluate("for(const fn of [...testAd.errors])fn(Error('mock playback error'))")
+            page.wait_for_function('!moon.info.adPending')
+            check('CH-AD-ERROR',page.evaluate("moon.flight.state==='reviveOffer'&&!moon.flight.revived&&moon.stage.node('Quick Retry').getComponent(cc.Button).interactable"))
+            for replay in replays:
+                level_id=replay['levelId']
+                page.evaluate("""id=>{moon.startLevel(catalog.getLevel(id));moon.info.screen='briefing';moon.refresh();}""",level_id)
+                if level_id.endswith('-4') or level_id.endswith('-8'): capture(page,level_id+'-briefing')
+                page.evaluate('moon.beginSelectedLevel();for(let i=0;i<216;i++)moon.flight.tick()')
+                half=replay['ticks']//2
+                page.evaluate("""({replay,end})=>{const taps=new Set(replay.taps),f=moon.flight;
+                  for(let t=0;t<end&&f.state==='playing';t++){if(taps.has(t))f.flap();f.tick();}moon.refresh();}""",{'replay':replay,'end':half})
+                capture(page,level_id+'-challenge')
+                check('CH-ART-'+level_id,page.evaluate("""()=>{let count=0;const ok=moon.flight.pairs.every((p,i)=>{
+                  const v=moon.stage.pairs[i];if(!v.sky.node.active)return true;count++;
+                  return [[v.sky,p.skyWidth],[v.ground,p.groundWidth]].every(([sprite,width])=>{
+                    const s=sprite.node.getComponent(cc.UITransform),original=sprite.spriteFrame.originalSize;
+                    return Math.abs(s.width-width)<.001&&Math.abs(s.height/s.width-original.height/original.width)<.00001;});});return ok&&count>0;}"""))
+                outcome=page.evaluate("""({replay,start})=>{const taps=new Set(replay.taps),f=moon.flight;
+                  for(let t=start;t<6000&&f.state==='playing';t++){if(taps.has(t))f.flap();f.tick();}moon.refresh();
+                  return{completed:f.completed,collected:f.collected,target:f.targetCollectibles,stars:moon.info.resultStars,phase:f.state};}""",{'replay':replay,'start':half})
+                check('CH-PASS-'+level_id,outcome['completed'] and outcome['collected']==outcome['target'] and outcome['stars']==3,outcome)
+            capture(page,'challenge-three-star-result')
+            # Render the two-star result through the same completion callback, with a revived run.
+            page.evaluate("moon.startLevel(catalog.getLevel('chapter-1-level-4'));for(let i=0;i<216;i++)moon.flight.tick();moon.flight.revived=true")
+            outcome=page.evaluate("""replay=>{const taps=new Set(replay.taps),f=moon.flight;
+              for(let t=0;t<6000&&f.state==='playing';t++){if(taps.has(t))f.flap();f.tick();}moon.refresh();
+              return{stars:moon.info.resultStars,targets:moon.stage.labels.get('Result Status').string};}""",replays[3])
+            check('CH-STARS-02',outcome['stars']==2 and '未达成' in outcome['targets'],outcome)
+            capture(page,'challenge-two-star-result')
+            for w,h in [(320,568),(430,932),(768,1024)]:
+                page.set_viewport_size({'width':w,'height':h})
+                page.wait_for_timeout(150)
+                check(f'CH-LAYOUT-{w}',page.evaluate("""()=>{const panel=moon.stage.node('Result Panel').getComponent(cc.UITransform).getBoundingBoxToWorld();
+                  return ['Next Level','Retry','Return from Result'].every(name=>{const r=moon.stage.node(name).getComponent(cc.UITransform).getBoundingBoxToWorld();
+                    return r.xMin>=panel.xMin&&r.xMax<=panel.xMax&&r.yMin>=panel.yMin&&r.yMax<=panel.yMax;});}"""))
+                capture(page,f'challenge-result-{w}x{h}')
             # Check all labels shown in both success/failure paths against the shipped font.
             labels=page.evaluate("Array.from(moon.stage.labels.values(),l=>l.string).join('')")
             cmap=TTFont(ROOT/'assets/fonts/NotoSansSC-MoonUI.ttf').getBestCmap()
