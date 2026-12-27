@@ -1,5 +1,5 @@
 {
-  "name": "change-wont-fly-cocos",
+  "name": "changeFly",
   "platform": "web-mobile",
   "buildPath": "project://build",
   "outputName": "web-mobile",
