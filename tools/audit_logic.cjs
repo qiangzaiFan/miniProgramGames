@@ -2,26 +2,34 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { performance } = require('node:perf_hooks');
 const { Flight, HEIGHT } = require('../assets/scripts/Flight.ts');
-const { LEVEL_CATALOG } = require('../assets/scripts/LevelCatalog.ts');
+const { LEVEL_CATALOG, calculateLevelStars } = require('../assets/scripts/LevelCatalog.ts');
+const { fixturePath } = require('./record_chapter_one.cjs');
 const levels = LEVEL_CATALOG.flatMap(c => c.levels);
+const inputs = new Map(LEVEL_CATALOG.flatMap(c => require(fixturePath(c.id)).replays)
+  .map(replay => [replay.levelId, new Set(replay.taps)]));
 const report = { courses: [], actionFuzz: {}, errors: [] };
 const start = performance.now();
-function pilot(f) {
-  const next=f.pairs.find(p=>p.x+Math.max(p.skyWidth,p.groundWidth)/2>111);
-  const item=f.collectibles.find(i=>!i.collected&&i.x>91&&i.x<301);
-  if(f.y>(item?item.y:next?.center??356)+14&&f.velocity>0) f.flap();
-}
 try {
   // Different real screen boundaries and frame-rate schedules, including occasional 0.5 s stalls.
   for (const bounds of [[0, HEIGHT],[-76, HEIGHT+76],[-225,HEIGHT+225]]) {
     for (const schedule of [[1/60],[1/30],[1/120,1/30,1/60,.5]]) {
       for (const level of levels) {
         const f=new Flight();f.setBounds(...bounds);f.startLevel(level);
+        // A single long frame may span multiple physics ticks. Deliver taps at
+        // their recorded simulation tick, leaving advance() and its clamp intact.
+        const taps = inputs.get(level.id), tick = f.tick.bind(f);
+        assert.ok(taps, 'Missing recorded input for ' + level.id);
+        f.tick = () => {
+          if (taps.has(Math.round(f.elapsed * 120))) f.flap();
+          tick();
+        };
         let frames=0;
-        while(f.state==='playing'&&frames<20000){pilot(f);f.advance(schedule[frames%schedule.length]);frames++;}
+        while(f.state==='playing'&&frames<20000){f.advance(schedule[frames%schedule.length]);frames++;}
         assert.ok(f.completed,`${level.id} bounds=${bounds} schedule=${schedule}`);
         assert.equal(f.collected,f.targetCollectibles);
-        report.courses.push({id:level.id,bounds,schedule,frames,completed:f.completed});
+        assert.equal(f.score,level.course.length);
+        assert.equal(calculateLevelStars(level,f),3);
+        report.courses.push({id:level.id,bounds,schedule,frames,completed:f.completed,collected:f.collected});
       }
     }
   }
@@ -46,6 +54,7 @@ try {
 }catch(error){report.errors.push(error.stack);}
 report.elapsed_ms=+(performance.now()-start).toFixed(2);
 report.passed=report.errors.length===0;
+fs.mkdirSync('output/acceptance', { recursive: true });
 fs.writeFileSync('output/acceptance/logic-stress.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify({courses:report.courses.length,...report.actionFuzz,elapsed_ms:report.elapsed_ms,errors:report.errors},null,2));
 if(!report.passed)process.exitCode=1;

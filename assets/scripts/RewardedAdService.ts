@@ -27,6 +27,10 @@ export class RewardedAdService {
   private cancelPending?: () => void;
   private readonly loadError = () => { this.available = false; };
 
+  get ready(): boolean {
+    return this.available && !this.disposed && !this.showing;
+  }
+
   constructor(adUnitId: string) {
     if (adUnitId && typeof wx !== 'undefined' && typeof wx.createRewardedVideoAd === 'function') {
       try {

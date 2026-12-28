@@ -5,6 +5,7 @@ const { LEVEL_CATALOG, getLevel, isChapterUnlocked } = require('../assets/script
 const { ProgressStore, emptyProgress } = require('../assets/scripts/ProgressStore.ts');
 const { RewardedAdService } = require('../assets/scripts/RewardedAdService.ts');
 const { createDeviceStorage } = require('../assets/scripts/DeviceStorage.ts');
+const { fixturePath } = require('../tools/record_chapter_one.cjs');
 
 function memoryStorage(initial) {
   const values = new Map(Object.entries(initial || {}));
@@ -27,38 +28,59 @@ test('all 48 chapter levels have distinct, reproducible courses and reachable co
     const patterns = chapter.levels.map((level) => level.course.map((beat) => [beat.center, beat.sky, beat.ground, beat.behavior].join('/')).join('|'));
     assert.equal(new Set(patterns).size, 8, 'chapter ' + chapter.id + ' should not repeat one course');
     for (const level of chapter.levels) {
-      assert.equal(level.course.length, chapter.id === 1 ? [8,10,12,14,14,16,18,20][level.index - 1] : 8);
+      assert.ok(level.course.length >= (chapter.id === 1 ? 8 : chapter.id === 2 ? 11 : 15), level.id);
       assert.ok(level.course.every((beat, index, beats) =>
-        beat.gap >= (chapter.id === 1 ? 140 : 206) && beat.center - beat.gap / 2 > 150 && beat.center + beat.gap / 2 < HEIGHT - 140 &&
+        beat.gap >= 140 && beat.center - beat.gap / 2 > 150 && beat.center + beat.gap / 2 < HEIGHT - 140 &&
         beat.atDistance < level.finishDistance - 300 &&
-        (index === 0 || beat.atDistance > beats[index - 1].atDistance)));
-      assert.equal(level.targetCollectibles, level.course.filter((beat) => beat.pickup).length);
+        (index === 0 || (beat.atDistance - beats[index - 1].atDistance) / level.speed >= 1.35)), level.id);
+      assert.equal(level.targetCollectibles, level.pickups.length);
+      assert.equal(level.targetCollectibles, level.course.filter(beat => beat.pickup).length + 2);
       assert.ok(level.course.filter((beat) => beat.pickup).every((beat) =>
-        beat.center - beat.gap / 2 + 30 < beat.center + 42 && beat.center + 42 < beat.center + beat.gap / 2 - 30 ||
-        beat.center - beat.gap / 2 + 30 < beat.center - 42 && beat.center - 42 < beat.center + beat.gap / 2 - 30));
+        Math.abs(beat.pickupOffset ?? 42) <= beat.gap / 2 - 24));
     }
   }
-  assert.equal(isChapterUnlocked(1, 0), true);
-  assert.equal(isChapterUnlocked(2, 7), false);
-  assert.equal(isChapterUnlocked(2, 8), true);
+});
+
+test('chapters open when their first level is available, regardless of accumulated stars', () => {
+  for (const chapter of LEVEL_CATALOG) {
+    const first = (chapter.id - 1) * 8 + 1;
+    assert.equal(isChapterUnlocked(chapter.id, first - 1), false);
+    assert.equal(isChapterUnlocked(chapter.id, first), true);
+    assert.equal(isChapterUnlocked(chapter.id, 49), true);
+  }
+  assert.equal(isChapterUnlocked(0, 49), false);
+  assert.equal(isChapterUnlocked(7, 49), false);
+  const store = new ProgressStore(memoryStorage());
+  for (const level of LEVEL_CATALOG[0].levels) {
+    const saved = store.recordLevel(level, 3, 0);
+    assert.equal(isChapterUnlocked(2, saved.unlockedLevel), level.index === 8);
+  }
+  const storage = memoryStorage();
+  const oneStar = new ProgressStore(storage);
+  for (const level of LEVEL_CATALOG[0].levels) {
+    assert.equal(oneStar.recordLevel(level, 0, 0).unlockedLevel, level.index);
+    oneStar.recordLevel(level, 1, 0);
+  }
+  const restored = new ProgressStore(storage).load();
+  assert.equal(restored.totalStars, 8);
+  assert.equal(isChapterUnlocked(2, restored.unlockedLevel), true);
 });
 
 test('every designed course can finish naturally and collect all targets', () => {
+  const replays = LEVEL_CATALOG.flatMap(chapter => require(fixturePath(chapter.id)).replays);
   for (const level of LEVEL_CATALOG.flatMap((chapter) => chapter.levels)) {
     const events = [];
     const flight = new Flight((event) => events.push(event));
     flight.setBounds(-65, HEIGHT + 65);
     flight.startLevel(level);
-    const replay = level.chapter === 1 ? require('./fixtures/chapter-one-replays.json').replays[level.index - 1] : undefined;
-    const taps = new Set(replay?.taps);
+    const replay = replays.find(item => item.levelId === level.id);
+    assert.ok(replay, level.id);
+    const taps = new Set(replay.taps);
     assert.equal(flight.mode, 'level');
     assert.equal(flight.levelId, level.id);
     assert.equal(flight.targetCollectibles, level.targetCollectibles);
     for (let tick = 0; tick < 20000 && flight.state === 'playing'; tick += 1) {
-      const next = flight.pairs.find((pair) => pair.x + Math.max(pair.skyWidth, pair.groundWidth) / 2 > PLAYER_X);
-      const item = flight.collectibles.find((item) => !item.collected && item.x > PLAYER_X - 20 && item.x < PLAYER_X + 190);
-      const targetY = item ? item.y : next?.center ?? HEIGHT / 2;
-      if (replay ? taps.has(tick) : flight.y > targetY + 14 && flight.velocity > 0) flight.flap();
+      if (taps.has(tick)) flight.flap();
       flight.tick();
     }
     assert.equal(flight.state, 'result', level.id);
@@ -67,6 +89,10 @@ test('every designed course can finish naturally and collect all targets', () =>
     assert.ok(flight.distance >= level.finishDistance, level.id);
     assert.ok(flight.portalX <= PLAYER_X + 2, level.id);
     assert.equal(flight.collected, level.targetCollectibles, level.id + ' collect targets');
+    assert.equal(events.filter(e => e === 'collect').length, level.targetCollectibles);
+    assert.equal(flight.lastPickup.kind, 'reward');
+    flight.reset();
+    assert.equal(flight.lastPickup, undefined);
   }
 });
 

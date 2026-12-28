@@ -10,6 +10,7 @@ export const WIDTH = 400;
 export const HEIGHT = 712;
 export const PLAYER_X = 111;
 export const RADIUS = 17;
+const GRAZE_MARGIN = 10;
 export const STEP = 1 / 120;
 export const PREPARATION_COUNTDOWN_SECONDS = 1.8;
 const PREPARATION_COUNTDOWN_GO_SECONDS = 0.3;
@@ -30,7 +31,7 @@ const PAIRS = SKY.reduce<{ sky: Sky; ground: Ground }[]>((pairs, sky) => {
   return pairs;
 }, []);
 
-import type { BeatTuning, CourseBeat, CourseBehavior, LevelDefinition, MapMechanic } from './LevelCatalog';
+import type { AttackKind, BeatTuning, CourseBeat, CourseBehavior, LevelDefinition, MapMechanic, MoonPickup } from './LevelCatalog';
 
 export function sampleMechanic(behavior: CourseBehavior, tuning: BeatTuning, elapsed: number) {
   const period = Math.max(3.8, tuning.periodSeconds ?? 4.8);
@@ -38,26 +39,30 @@ export function sampleMechanic(behavior: CourseBehavior, tuning: BeatTuning, ela
   const cycle = ((time % period) + period) % period;
   const wave = Math.sin(time * Math.PI * 2 / period);
   const moving = ['petal-drift', 'silk-rhythm', 'jade-shift', 'moon-tide'].indexOf(behavior) >= 0;
-  const closing = behavior === 'moon-tide' || behavior === 'moon-gate';
-  // The arrival phase is open for 2.2 s. Closing has a full 0.8 s warning.
+  const closing = behavior === 'moon-tide' || behavior === 'moon-gate' || behavior === 'frost-pulse';
+  const bridge = behavior === 'star-bridge';
+  // The route sets the arrival phase. Flash for 0.8 s before closing or materializing.
   const close = cycle < 1.1 || cycle >= period - 1.1 ? 0
     : Math.min(1, (cycle - 1.1) / 0.45, (period - 1.1 - cycle) / 0.45);
   return {
     shift: moving ? wave * (tuning.amplitude ?? 0) : 0,
     reduction: closing ? close * (tuning.gapReduction ?? 0) : 0,
-    telegraph: closing && cycle >= 0.3 && cycle < 1.1,
+    telegraph: (closing || bridge) && cycle >= 0.3 && cycle < 1.1,
+    solid: !bridge || cycle >= 1.1,
     wind: behavior === 'cloud-current' ? tuning.windAcceleration ?? 0 : 0,
   };
 }
 
 export type FlightState = 'ready' | 'playing' | 'paused' | 'countdown' | 'dying' | 'reviveOffer' | 'result';
 export type FlightMode = 'endless' | 'level';
-export type FlightEvent = 'flap' | 'hit' | 'score' | 'collect' | 'reviveOffer' | 'revive' | 'complete' | 'result';
+export type FlightEvent = 'flap' | 'hit' | 'score' | 'collect' | 'reviveOffer' | 'revive' | 'complete' | 'result' | 'lock' | 'fire';
+export type PassRating = 'normal' | 'perfect' | 'graze';
 export type Sky = typeof SKY[number];
 export type Ground = typeof GROUND[number];
 type StormPhase = 'warning' | 'strike' | 'quiet';
 
 export interface Obstacle {
+  sourceDistance?: number;
   x: number;
   sky: Sky;
   ground: Ground;
@@ -73,6 +78,7 @@ export interface Obstacle {
   age: number;
   phase: StormPhase;
   scored: boolean;
+  pass: PassRating | 'protected';
   offset: number;
   behavior: CourseBehavior;
   baseCenter: number;
@@ -90,9 +96,11 @@ export interface Collectible {
   y: number;
   collected: boolean;
   index: number;
+  kind: MoonPickup['kind'];
 }
 
 export function silhouetteHits(shapeIndex: number, x: number, y: number, centerX: number, centerY: number, width: number, height: number, radius = RADIUS, shapes = STORYBOOK_SHAPES) {
+  if (Math.abs(y - centerY) > height / 2 + radius || Math.abs(x - centerX) > width / 2 + radius) return false;
   const profile = shapes[shapeIndex];
   const left = centerX - width / 2;
   const top = centerY - height / 2;
@@ -111,17 +119,66 @@ export function silhouetteHits(shapeIndex: number, x: number, y: number, centerX
   return false;
 }
 
+// Seconds before the emitter crosses PLAYER_X. Even the fastest gate fires inside the viewport.
+const WARN_AT = 2.25;
+const LOCK_AT = 1.8;
+// Leave room for the seal to enter and charge fully, even on the fastest route.
+export const FIRE_DISTANCE = 218;
+const MIN_FIRE_DISTANCE = 195;
+const SHOT_SPEED = 405; // screen pixels per second, independent of scrolling
+export const SHOT_RADIUS = 11;
+
+interface AttackWave {
+  kind: AttackKind;
+  sourceDistance: number;
+  phase: 'warning' | 'locked' | 'fired';
+  firedAt?: number;
+  shots: { originY: number; targetY: number }[];
+}
+
+export interface Projectile {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+  sourceDistance: number;
+  kind: Exclude<AttackKind, 'split'>;
+}
+
+function copyWave(wave?: AttackWave): AttackWave | undefined {
+  return wave && { ...wave, shots: wave.shots.map(shot => ({ ...shot })) };
+}
+
+// Closest point on the relative motion segment. Neither glow nor trail can hit.
+export function shotHits(x0: number, y0: number, x1: number, y1: number, oldY: number, newY: number) {
+  const x = x0 - PLAYER_X, y = y0 - oldY;
+  const dx = x1 - x0, dy = y1 - y0 - (newY - oldY);
+  const length2 = dx * dx + dy * dy;
+  const t = length2 ? clamp(-(x * dx + y * dy) / length2, 0, 1) : 0;
+  return (x + dx * t) ** 2 + (y + dy * t) ** 2 <= (RADIUS + SHOT_RADIUS) ** 2;
+}
+
 interface FlightCheckpoint {
   y: number;
   velocity: number;
   angle: number;
   score: number;
+  lastPass: PassRating;
+  combo: number;
+  bestCombo: number;
+  perfectCount: number;
+  grazeCount: number;
   elapsed: number;
   distance: number;
   center: number;
   spawned: number;
   collected: number;
   nextCourseBeat: number;
+  nextAttack: number;
+  wave?: AttackWave;
+  projectiles: Projectile[];
+  pendingFlap: boolean;
   randomState: number;
   pairs: Obstacle[];
   collectibles: Collectible[];
@@ -157,24 +214,24 @@ export function boltPhase(age: number, offset: number): StormPhase {
   return cycle < 1.12 ? 'strike' : 'quiet';
 }
 
-function ellipseHits(px: number, py: number, cx: number, cy: number, rx: number, ry: number) {
-  const dx = (px - cx) / (rx + RADIUS);
-  const dy = (py - cy) / (ry + RADIUS);
+function ellipseHits(px: number, py: number, cx: number, cy: number, rx: number, ry: number, radius: number) {
+  const dx = (px - cx) / (rx + radius);
+  const dy = (py - cy) / (ry + radius);
   return dx * dx + dy * dy <= 1;
 }
 
-function rectHits(px: number, py: number, left: number, top: number, right: number, bottom: number) {
+function rectHits(px: number, py: number, left: number, top: number, right: number, bottom: number, radius: number) {
   const dx = px - clamp(px, left, right);
   const dy = py - clamp(py, top, bottom);
-  return dx * dx + dy * dy <= RADIUS * RADIUS;
+  return dx * dx + dy * dy <= radius * radius;
 }
 
 const MOUNTAIN_PROFILE = [[0.02, 0.19, 0.20], [0.19, 0.42, 0.40], [0.42, 0.66, 0.57], [0.66, 1, 0.78]];
 
-export function obstacleHits(pair: Obstacle, y: number, floor = HEIGHT) {
+export function obstacleHits(pair: Obstacle, y: number, floor = HEIGHT, radius = RADIUS, actorX = PLAYER_X) {
   if (pair.solid === false) return false;
   const { x, upper, lower, skyWidth, groundWidth } = pair;
-  if (Math.abs(x - PLAYER_X) > Math.max(skyWidth, groundWidth) / 2 + RADIUS) return false;
+  if (Math.abs(x - actorX) > Math.max(skyWidth, groundWidth) / 2 + radius) return false;
 
   if (pair.illustrated) {
     const shapes = pair.endlessArt ? ENDLESS_SHAPES : STORYBOOK_SHAPES;
@@ -182,39 +239,42 @@ export function obstacleHits(pair: Obstacle, y: number, floor = HEIGHT) {
     const groundIndex = { mountain: 3, pillar: 4, fireball: 5 }[pair.ground];
     const skyHeight = skyWidth * shapes[skyIndex].aspect;
     const groundHeight = groundWidth * shapes[groundIndex].aspect;
-    if (silhouetteHits(skyIndex, PLAYER_X, y, x, pair.skyY, skyWidth, skyHeight, RADIUS, shapes)) return true;
-    return silhouetteHits(groundIndex, PLAYER_X, y, x, pair.groundY, groundWidth, groundHeight, RADIUS, shapes);
+    if (silhouetteHits(skyIndex, actorX, y, x, pair.skyY, skyWidth, skyHeight, radius, shapes)) return true;
+    return silhouetteHits(groundIndex, actorX, y, x, pair.groundY, groundWidth, groundHeight, radius, shapes);
   }
 
   if (pair.sky === 'wheel') {
-    if (ellipseHits(PLAYER_X, y, x, pair.skyY, skyWidth * 0.45, skyWidth * 0.45)) return true;
+    if (ellipseHits(actorX, y, x, pair.skyY, skyWidth * 0.45, skyWidth * 0.45, radius)) return true;
   } else {
     const cloudHeight = skyWidth * (pair.sky === 'lightning' ? 0.53 : 0.565);
-    if (ellipseHits(PLAYER_X, y, x, pair.skyY, skyWidth * 0.46, cloudHeight * 0.43)) return true;
-    if (pair.phase === 'strike' && rectHits(PLAYER_X, y, x - 9, pair.skyY + 15, x + 8, upper - 3)) return true;
+    if (ellipseHits(actorX, y, x, pair.skyY, skyWidth * 0.46, cloudHeight * 0.43, radius)) return true;
+    if (pair.phase === 'strike' && rectHits(actorX, y, x - 9, pair.skyY + 15, x + 8, upper - 3, radius)) return true;
   }
 
   if (pair.ground === 'fireball') {
-    return ellipseHits(PLAYER_X, y, x - groundWidth * 0.09, pair.groundY, groundWidth * 0.37, groundWidth * 0.41);
+    return ellipseHits(actorX, y, x - groundWidth * 0.09, pair.groundY, groundWidth * 0.37, groundWidth * 0.41, radius);
   }
 
   if (pair.ground === 'pillar') {
     const cap = groundWidth * 0.39;
     const shaft = groundWidth * 0.24;
-    return rectHits(PLAYER_X, y, x - cap, lower + 3, x + cap, lower + 22) ||
-      rectHits(PLAYER_X, y, x - shaft, lower + 22, x + shaft, floor);
+    return rectHits(actorX, y, x - cap, lower + 3, x + cap, lower + 22, radius) ||
+      rectHits(actorX, y, x - shaft, lower + 22, x + shaft, floor, radius);
   }
 
   // Follow the narrowing silhouette of the mountain near the passage.
   const base = groundWidth / 2;
   const height = floor + 16 - lower;
   for (const [from, to, taper] of MOUNTAIN_PROFILE) {
-    if (rectHits(PLAYER_X, y, x - base * taper, lower + height * from, x + base * taper, lower + height * to)) return true;
+    if (rectHits(actorX, y, x - base * taper, lower + height * from, x + base * taper, lower + height * to, radius)) return true;
   }
   return false;
 }
 
 export class Flight {
+  wave?: AttackWave;
+  readonly projectiles: Projectile[] = [];
+  private nextAttack = 0;
   readonly pairs: Obstacle[] = [];
   readonly pool: Partial<Obstacle>[] = Array.from({ length: 4 }, () => ({}));
   readonly collectibles: Collectible[] = [];
@@ -226,6 +286,11 @@ export class Flight {
   velocity = 0;
   angle = 0;
   score = 0;
+  lastPass: PassRating = 'normal';
+  combo = 0;
+  bestCombo = 0;
+  perfectCount = 0;
+  grazeCount = 0;
   elapsed = 0;
   distance = 0;
   flapTime = 0;
@@ -241,12 +306,13 @@ export class Flight {
   finishDistance = Number.POSITIVE_INFINITY;
   targetCollectibles = 0;
   collected = 0;
+  lastPickup?: Collectible;
   invincibleTime = 0;
   revived = false;
   completed = false;
   portalX = WIDTH + 100;
   finishY = HEIGHT / 2;
-  lastHit?: { cause: 'ceiling' | 'floor' | 'obstacle'; x: number; y: number; distance: number };
+  lastHit?: { cause: 'ceiling' | 'floor' | 'obstacle' | 'projectile'; x: number; y: number; distance: number; shot?: Projectile };
   private bag: { sky: Sky; ground: Ground }[] = [];
   private accumulator = 0;
   private random = seededRandom(0);
@@ -267,6 +333,9 @@ export class Flight {
   }
 
   reset() {
+    this.nextAttack = 0;
+    this.wave = undefined;
+    this.projectiles.length = 0;
     for (const pair of this.pairs) this.pool.push(pair);
     this.pairs.length = 0;
     this.collectibles.length = 0;
@@ -275,6 +344,8 @@ export class Flight {
     this.velocity = 0;
     this.angle = 0;
     this.score = 0;
+    this.lastPass = 'normal';
+    this.combo = this.bestCombo = this.perfectCount = this.grazeCount = 0;
     this.elapsed = 0;
     this.distance = 0;
     this.flapTime = 0;
@@ -292,6 +363,7 @@ export class Flight {
     this.finishDistance = Number.POSITIVE_INFINITY;
     this.targetCollectibles = 0;
     this.collected = 0;
+    this.lastPickup = undefined;
     this.invincibleTime = 0;
     this.revived = false;
     this.completed = false;
@@ -361,6 +433,12 @@ export class Flight {
     this.revived = true;
     this.deathTime = 0;
     this.restoreCheckpoint(this.checkpoint);
+    // A real revive cancels a pending volley. Normal simulation copies keep it intact.
+    this.wave = undefined;
+    this.projectiles.length = 0;
+    this.lastHit = undefined;
+    this.combo = 0;
+    this.lastPass = 'normal';
     this.countdown = 2;
     this.reviveCountdown = true;
     this.preparing = false;
@@ -391,6 +469,7 @@ export class Flight {
     this.center = beat ? beat.center : clamp(this.center + (this.random() * 2 - 1) * drift, 254, 458);
     const gap = beat ? beat.gap : course.gap + (beginner ? 18 : 0);
     const pair = Object.assign(this.pool.pop() || {}, {
+      sourceDistance: beat?.atDistance,
       x, sky: picked.sky, ground: picked.ground, gap, center: this.center, baseCenter: this.center,
       upper: this.center - gap / 2, lower: this.center + gap / 2,
       skyWidth: beat?.tuning?.skyWidth ?? 101 + this.random() * 19,
@@ -398,8 +477,9 @@ export class Flight {
       skyY: 0, groundY: 0, rotation: 0, age: 0, scored: false, phase: 'quiet' as const,
       offset: this.random() * 2.45,
       behavior: beat?.behavior ?? 'static',
-      illustrated: this.mode === 'endless' || this.level?.chapter === 1,
+      illustrated: this.mode === 'endless' || this.level?.chapter === 1 || !!beat?.tuning,
       endlessArt: this.mode === 'endless',
+      pass: 'normal',
       solid: true,
       telegraph: false,
       baseGap: gap,
@@ -425,6 +505,7 @@ export class Flight {
       pair.center += motion.shift;
       pair.gap -= motion.reduction;
       pair.telegraph = motion.telegraph;
+      pair.solid = motion.solid;
       pair.wind = motion.wind;
     } else {
       if (pair.behavior === 'petal-drift') pair.center += Math.sin(pair.age * 2.2 + pair.offset) * 18;
@@ -476,6 +557,103 @@ export class Flight {
     }
   }
 
+  // Sample at the moving gate's center line. Only commit a rating once the
+  // whole obstacle is behind the player, so a late collision earns nothing.
+  private trackPass(pair: Obstacle, travel: number) {
+    if (pair.pass === 'protected') return;
+    if (this.invincibleTime > 0) {
+      pair.pass = 'protected';
+      return;
+    }
+    if (!pair.solid || pair.pass === 'graze') return;
+    if (obstacleHits(pair, this.y, this.floor, RADIUS + GRAZE_MARGIN)) {
+      pair.pass = 'graze';
+    } else if (pair.x <= PLAYER_X && pair.x + travel > PLAYER_X &&
+               Math.abs(this.y - pair.center) <= Math.min(26, pair.gap * 0.14)) {
+      pair.pass = 'perfect';
+    }
+  }
+
+  private awardPass(pair: Obstacle) {
+    pair.scored = true;
+    this.score += 1;
+    this.lastPass = pair.pass === 'protected' ? 'normal' : pair.pass;
+    if (this.lastPass === 'perfect') {
+      this.perfectCount += 1;
+      this.combo += 1;
+      this.bestCombo = Math.max(this.bestCombo, this.combo);
+    } else {
+      this.combo = 0;
+      if (this.lastPass === 'graze') this.grazeCount += 1;
+    }
+    this.onEvent('score', this.score);
+  }
+
+  private updateAttacks(level: LevelDefinition, previousY: number) {
+    for (let i = this.projectiles.length - 1; i >= 0; i--) {
+      const shot = this.projectiles[i];
+      const x = shot.x, y = shot.y;
+      shot.age += STEP;
+      shot.x += shot.vx * STEP;
+      shot.y += shot.vy * STEP;
+      if (shot.age > 1.25 || shot.x < -SHOT_RADIUS - this.horizontalPadding ||
+          shot.y < this.ceiling - SHOT_RADIUS || shot.y > this.floor + SHOT_RADIUS ||
+          this.pairs.some(p => p.sourceDistance !== shot.sourceDistance && obstacleHits(p, shot.y, this.floor, SHOT_RADIUS, shot.x))) {
+        this.projectiles.splice(i, 1);
+      } else if (this.invincibleTime <= 0 && shotHits(x, y, shot.x, shot.y, previousY, this.y)) {
+        return shot;
+      }
+    }
+
+    const gate = level.attacks[this.nextAttack];
+    if (gate && gate.atDistance - this.distance <= level.speed * WARN_AT) {
+      this.nextAttack++;
+      const remaining = (gate.atDistance - this.distance) / level.speed;
+      // Consume the whole slot during protection or if there isn't time for a full warning.
+      if (!this.wave && !this.projectiles.length && this.invincibleTime <= 0 &&
+          remaining >= WARN_AT - STEP - 1e-6 && FIRE_DISTANCE - STEP * level.speed >= MIN_FIRE_DISTANCE &&
+          FIRE_DISTANCE / level.speed <= LOCK_AT - .63) {
+        const top = gate.center - gate.gap / 2, bottom = gate.center + gate.gap / 2;
+        const offset = gate.attack === 'split' ? 60 : 20;
+        const upper = { originY: top, targetY: gate.center - offset };
+        const lower = { originY: bottom, targetY: gate.center + offset };
+        this.wave = {
+          kind: gate.attack, sourceDistance: gate.atDistance, phase: 'warning',
+          shots: gate.attack === 'split' ? [upper, lower] : [gate.attack === 'ember' ? lower : upper],
+        };
+      }
+    }
+    const wave = this.wave;
+    if (!wave) return;
+    const distance = wave.sourceDistance - this.distance;
+    if (wave.phase === 'warning') {
+      if (wave.kind === 'aim') wave.shots[0].targetY = this.y;
+      if (distance <= level.speed * LOCK_AT) {
+        wave.phase = 'locked';
+        this.onEvent('lock');
+      }
+    } else if (wave.phase === 'locked' && distance <= FIRE_DISTANCE) {
+      // Both halves of a split are simultaneous. Never fire a partial or point-blank volley.
+      if (distance < MIN_FIRE_DISTANCE || this.invincibleTime > 0) {
+        this.wave = undefined;
+        return;
+      }
+      for (const shot of wave.shots) {
+        this.projectiles.push({
+          x: PLAYER_X + distance, y: shot.originY, vx: -SHOT_SPEED,
+          vy: (shot.targetY - shot.originY) * SHOT_SPEED / distance,
+          kind: wave.kind === 'split' ? (shot.originY > shot.targetY ? 'ember' : 'frost') : wave.kind,
+          age: 0, sourceDistance: wave.sourceDistance,
+        });
+      }
+      wave.phase = 'fired';
+      wave.firedAt = this.elapsed;
+      this.onEvent('fire');
+    } else if (wave.phase === 'fired' && !this.projectiles.length) {
+      this.wave = undefined;
+    }
+  }
+
   tick() {
     if (this.state === 'countdown') {
       this.countdown -= STEP;
@@ -511,6 +689,7 @@ export class Flight {
     }
     this.flapTime = Math.max(0, this.flapTime - STEP);
     this.invincibleTime = Math.max(0, this.invincibleTime - STEP);
+    const previousY = this.y;
     this.elapsed += STEP;
     this.velocity = clamp(this.velocity + GRAVITY * STEP, -IMPULSE, 480);
     this.y += this.velocity * STEP;
@@ -543,15 +722,20 @@ export class Flight {
       if (Math.hypot(PLAYER_X - collectible.x, this.y - collectible.y) <= RADIUS + 16) {
         collectible.collected = true;
         this.collected += 1;
+        this.lastPickup = collectible;
         this.onEvent('collect', this.collected);
       }
     }
     const ceiling = this.ceiling + RADIUS;
     const floor = this.floor - RADIUS;
     if (this.invincibleTime > 0) this.y = clamp(this.y, ceiling + 1, floor - 1);
-    if (this.y <= ceiling || this.y >= floor || (this.invincibleTime <= 0 && this.pairs.some((pair) => obstacleHits(pair, this.y, this.floor)))) {
-      this.lastHit = { cause: this.y <= ceiling ? 'ceiling' : this.y >= floor ? 'floor' : 'obstacle', x: PLAYER_X, y: clamp(this.y, ceiling, floor), distance: this.distance };
+    const projectileHit = this.level && this.updateAttacks(this.level, previousY);
+    if (this.y <= ceiling || this.y >= floor || projectileHit || (this.invincibleTime <= 0 && this.pairs.some((pair) => obstacleHits(pair, this.y, this.floor)))) {
+      this.lastHit = { cause: this.y <= ceiling ? 'ceiling' : this.y >= floor ? 'floor' : projectileHit ? 'projectile' : 'obstacle',
+        x: PLAYER_X, y: clamp(this.y, ceiling, floor), distance: this.distance, shot: projectileHit };
       this.y = clamp(this.y, ceiling, floor);
+      this.combo = 0;
+      this.lastPass = 'normal';
       this.state = 'dying';
       this.onEvent('hit');
       return;
@@ -564,11 +748,13 @@ export class Flight {
     }
     let checkpointDue = false;
     for (const pair of this.pairs) {
-      if (!pair.scored && pair.x + Math.max(pair.skyWidth, pair.groundWidth) / 2 < PLAYER_X - RADIUS) {
-        pair.scored = true;
-        this.score += 1;
-        this.onEvent('score', this.score);
+      if (pair.scored) continue;
+      const reach = Math.max(pair.skyWidth, pair.groundWidth) / 2 + RADIUS;
+      if (pair.x < PLAYER_X - reach) {
+        this.awardPass(pair);
         checkpointDue = this.mode === 'endless' || this.score % 3 === 0;
+      } else if (pair.x <= PLAYER_X + reach) {
+        this.trackPass(pair, course.speed * STEP);
       }
     }
     const first = this.pairs[0];
@@ -601,12 +787,11 @@ export class Flight {
   }
 
   private seedCollectibles(level: LevelDefinition) {
-    for (let index = 0; index < level.course.length; index += 1) {
-      const beat = level.course[index];
-      if (!beat.pickup) continue;
+    for (const pickup of level.pickups) {
       this.collectibles.push({
-        x: PLAYER_X + beat.atDistance,
-        y: clamp(beat.center + (beat.pickupOffset ?? (index % 2 === 0 ? -42 : 42)), beat.center - beat.gap / 2 + 24, beat.center + beat.gap / 2 - 24),
+        x: PLAYER_X + pickup.atDistance,
+        y: pickup.y,
+        kind: pickup.kind,
         collected: false,
         index: this.collectibles.length,
       });
@@ -620,12 +805,21 @@ export class Flight {
       velocity: this.velocity,
       angle: this.angle,
       score: this.score,
+      lastPass: this.lastPass,
+      combo: this.combo,
+      bestCombo: this.bestCombo,
+      perfectCount: this.perfectCount,
+      grazeCount: this.grazeCount,
       elapsed: this.elapsed,
       distance: this.distance,
       center: this.center,
       spawned: this.spawned,
       collected: this.collected,
       nextCourseBeat: this.nextCourseBeat,
+      nextAttack: this.nextAttack,
+      wave: copyWave(this.wave),
+      projectiles: this.projectiles.map(shot => ({ ...shot })),
+      pendingFlap: this.pendingFlap,
       randomState: this.random.getState(),
       pairs: this.pairs.map((pair) => ({ ...pair })),
       collectibles: this.collectibles.map((item) => ({ ...item })),
@@ -638,13 +832,23 @@ export class Flight {
     this.velocity = checkpoint.velocity;
     this.angle = checkpoint.angle;
     this.score = checkpoint.score;
+    this.lastPass = checkpoint.lastPass;
+    this.combo = checkpoint.combo;
+    this.bestCombo = checkpoint.bestCombo;
+    this.perfectCount = checkpoint.perfectCount;
+    this.grazeCount = checkpoint.grazeCount;
     this.elapsed = checkpoint.elapsed;
     this.distance = checkpoint.distance;
     this.accumulator = 0;
     this.center = checkpoint.center;
     this.spawned = checkpoint.spawned;
     this.collected = checkpoint.collected;
+    this.lastPickup = undefined;
     this.nextCourseBeat = checkpoint.nextCourseBeat;
+    this.nextAttack = checkpoint.nextAttack;
+    this.wave = copyWave(checkpoint.wave);
+    this.projectiles.length = 0;
+    this.projectiles.push(...checkpoint.projectiles.map(shot => ({ ...shot })));
     this.random.setState(checkpoint.randomState);
     this.bag = checkpoint.bag.map((pair) => ({ ...pair }));
     this.pairs.length = 0;
@@ -653,7 +857,7 @@ export class Flight {
     for (let index = this.pairs.length; index < 4; index += 1) this.pool.push({});
     this.collectibles.length = 0;
     this.collectibles.push(...checkpoint.collectibles.map((item) => ({ ...item })));
-    this.pendingFlap = false;
+    this.pendingFlap = checkpoint.pendingFlap;
     this.portalX = PLAYER_X + this.finishDistance - this.distance;
   }
 }

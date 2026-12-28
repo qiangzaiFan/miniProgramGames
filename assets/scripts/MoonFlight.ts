@@ -6,11 +6,12 @@ import { Flight, HEIGHT, PREPARATION_COUNTDOWN_SECONDS, WIDTH } from './Flight';
 import type { FlightEvent, FlightState } from './Flight';
 import { MoonStage } from './MoonStage';
 import type { Presentation } from './MoonStage';
-import { calculateLevelStars, getChapter } from './LevelCatalog';
+import { calculateLevelStars, getChapter, isChapterUnlocked } from './LevelCatalog';
 import type { LevelDefinition } from './LevelCatalog';
 import { ProgressStore } from './ProgressStore';
 import { RewardedAdService } from './RewardedAdService';
 import { createDeviceStorage } from './DeviceStorage';
+import { PlayMetrics } from './PlayMetrics';
 
 const { ccclass, property } = _decorator;
 const SAVE_KEY = 'change-wont-fly-v1';
@@ -19,18 +20,20 @@ const deviceStorage = createDeviceStorage({
   setItem: (key, value) => sys.localStorage.setItem(key, value),
 });
 
-interface SavedGame { best: number; muted: boolean }
+interface SavedGame { best: number; legacyBest: number; muted: boolean }
 
 function readSave(): SavedGame {
   try {
     const raw = deviceStorage.getItem(SAVE_KEY);
     const saved = typeof raw === 'string' ? JSON.parse(raw) : raw;
     return {
-      best: Number.isSafeInteger(saved?.best) && saved.best > 0 ? saved.best : 0,
+      // Old builds mixed both modes. Preserve the old value without claiming it as an endless run.
+      legacyBest: Number.isSafeInteger(saved?.best) && saved.best > 0 ? saved.best : 0,
+      best: Number.isSafeInteger(saved?.endlessBest) && saved.endlessBest > 0 ? saved.endlessBest : 0,
       muted: saved?.muted === true,
     };
   } catch {
-    return { best: 0, muted: false };
+    return { best: 0, legacyBest: 0, muted: false };
   }
 }
 
@@ -67,16 +70,33 @@ export class MoonFlight extends Component {
   scoreSound: AudioClip | null = null;
 
   @property(AudioClip)
+  collectSound: AudioClip | null = null;
+
+  @property(AudioClip)
+  lockSound: AudioClip | null = null;
+
+  @property(AudioClip)
+  fireSound: AudioClip | null = null;
+
+  @property(AudioClip)
+  perfectSound: AudioClip | null = null;
+
+  @property(AudioClip)
+  grazeSound: AudioClip | null = null;
+
+  @property(AudioClip)
   hitSound: AudioClip | null = null;
 
-  @property({ tooltip: '微信激励视频广告位 ID，留空时复活按钮会进入不可用状态' })
+  @property({ tooltip: '微信激励视频广告位 ID，留空时隐藏广告入口' })
   rewardedVideoAdUnitId = '';
 
   private readonly flight = new Flight((event, score) => this.onFlightEvent(event, score));
   private readonly progressStore = new ProgressStore(deviceStorage);
+  private readonly metrics = new PlayMetrics(deviceStorage);
   private readonly info: Presentation = {
     screen: 'home',
     best: 0,
+    legacyBest: 0,
     muted: false,
     record: false,
     time: 0,
@@ -87,7 +107,9 @@ export class MoonFlight extends Component {
     resultStars: 0,
     resultCompleted: false,
     reviveVisible: false,
-    reviveHint: '完整观看广告，从月光驿站继续',
+    reviveHint: '',
+    adReady: false,
+    firstTap: false,
     adPending: false,
     startupProgress: (globalThis as { __moonStartupProgress?: number }).__moonStartupProgress ?? 0,
     progressSaved: true,
@@ -104,6 +126,7 @@ export class MoonFlight extends Component {
   private runId = 0;
 
   start() {
+    this.metrics.launch();
     if (!this.stageRoot || !this.mutedIcon || !this.startupFrame || this.poses.length !== 5 || this.hazards.length !== 7) {
       throw new Error('MoonFlight needs its scene root and all sprite frames.');
     }
@@ -111,7 +134,9 @@ export class MoonFlight extends Component {
     this.info.progress = this.progressStore.load();
     this.adService = new RewardedAdService(this.rewardedVideoAdUnitId);
     this.stage = new MoonStage(this.stageRoot, this.poses, this.hazards, this.mutedIcon, this.startupFrame);
-    this.bindButton('Start', this.openMap);
+    this.bindButton('Start', this.playNextCourse);
+    this.bindButton('Choose Chapter', this.openMap);
+    this.bindButton('Home Endless', this.startEndless);
     this.bindButton('Endless', this.startEndless);
     this.bindButton('Pause', this.pauseFlight);
     this.bindButton('Sound', this.toggleMute);
@@ -164,7 +189,7 @@ export class MoonFlight extends Component {
       const paths = ['map-overview', 'chapter-1-scene',
         ...Array.from({ length: 6 }, (_, index) => 'chapter-' + (index + 1)),
         ...Array.from({ length: 6 }, (_, index) => 'hazard-' + (index + 1)), 'level-previews',
-        ...Array.from({ length: 6 }, (_, index) => 'endless-' + (index + 1))];
+        ...Array.from({ length: 6 }, (_, index) => 'endless-' + (index + 1)), 'attack-fx'];
       const load = (path: string) => new Promise<SpriteFrame>((resolve, reject) => {
         bundle.load(path + '/spriteFrame', SpriteFrame, (error, value) => {
           if (error) { reject(error); return; }
@@ -183,11 +208,13 @@ export class MoonFlight extends Component {
         });
       });
       if (!this.isValid) return;
-      this.stage!.setArtwork({ map: frames[0], scene: frames[1], emblems: frames.slice(2, 8), hazards: frames.slice(8, 14), levelPreviews: frames[14], endlessHazards: frames.slice(15, 21) });
+      this.stage!.setArtwork({ map: frames[0], scene: frames[1], emblems: frames.slice(2, 8), hazards: frames.slice(8, 14), levelPreviews: frames[14], endlessHazards: frames.slice(15, 21), attackFX: frames[21] });
       this.artworkReady = true;
       this.layout();
       this.refresh();
+      this.metrics.homeReady();
     } catch (error) {
+      this.metrics.loadError();
       console.error('Moon palace artwork failed to load:', error);
       this.stage?.showAssetError();
       this.refresh();
@@ -195,6 +222,7 @@ export class MoonFlight extends Component {
   }
 
   onDestroy() {
+    this.metrics.flush();
     this.adService?.dispose();
     this.stage?.dispose();
     this.stage?.node('Touch Surface').off(Node.EventType.TOUCH_START, this.tapFlight, this);
@@ -232,22 +260,18 @@ export class MoonFlight extends Component {
   }
 
   private save() {
-    const { best, muted } = this.info;
+    const { best, muted, legacyBest } = this.info;
     try {
-      deviceStorage.setItem(SAVE_KEY, JSON.stringify({ best, muted }));
+      deviceStorage.setItem(SAVE_KEY, JSON.stringify({ best: legacyBest, endlessBest: best, muted }));
     } catch {
       // Keep the current session playable even if storage is disabled.
     }
   }
 
-  private startFlight() {
-    this.info.record = false;
-    this.info.scoreFlash = 0;
-    this.flight.start(Math.floor(Math.random() * 4294967296));
-    if (!this.info.muted) {
-      this.music?.stop();
-      this.music?.play();
-    }
+  private playNextCourse() {
+    if (!this.artworkReady || this.info.screen !== 'home') return;
+    const index = Math.min(48, this.info.progress.unlockedLevel) - 1;
+    this.startLevel(getChapter(1 + Math.floor(index / 8)).levels[index % 8]);
   }
 
   private openMap() {
@@ -261,8 +285,7 @@ export class MoonFlight extends Component {
   }
 
   private openLevels(chapterId: number) {
-    const chapter = getChapter(chapterId);
-    if (chapter.unlockStars > this.info.progress.totalStars) return;
+    if (!isChapterUnlocked(chapterId, this.info.progress.unlockedLevel)) return;
     this.info.selectedChapter = chapterId;
     this.info.screen = 'levels';
     this.info.reviveVisible = false;
@@ -285,42 +308,44 @@ export class MoonFlight extends Component {
     if (this.currentLevel && this.artworkReady) this.startLevel(this.currentLevel);
   }
 
-  private startLevel(level: LevelDefinition) {
+  private prepareRun(level?: LevelDefinition) {
+    const source = this.info.screen === 'home' ? 'home' : this.info.screen !== 'run' ? 'map'
+      : this.flight.completed && level !== this.currentLevel ? 'next' : 'retry';
+    this.metrics.startRun(level?.id ?? 'endless', source);
     this.runId += 1;
     this.currentLevel = level;
     this.info.screen = 'run';
-    this.info.selectedLevel = level.id;
+    if (level) this.info.selectedChapter = level.chapter;
+    this.info.selectedLevel = level?.id ?? '';
     this.info.resultStars = 0;
     this.info.resultCompleted = false;
     this.info.reviveVisible = false;
+    this.info.reviveHint = '';
+    this.info.firstTap = false;
     this.info.record = false;
     this.info.scoreFlash = 0;
-    this.flight.startLevel(level, PREPARATION_COUNTDOWN_SECONDS);
+    this.stage?.resetPickups();
+    if (!this.adService?.ready && !this.reviveRequestPending) void this.adService?.preload();
     this.music?.stop();
+  }
+
+  private startLevel(level: LevelDefinition) {
+    this.prepareRun(level);
+    this.flight.startLevel(level, PREPARATION_COUNTDOWN_SECONDS);
     this.refresh();
   }
 
   private startEndless() {
-    this.runId += 1;
     if (!this.artworkReady) return;
-    this.currentLevel = undefined;
-    this.info.screen = 'run';
-    this.info.selectedLevel = '';
-    this.info.resultCompleted = false;
-    this.info.resultStars = 0;
-    this.info.reviveVisible = false;
-    this.info.record = false;
-    this.info.scoreFlash = 0;
+    this.prepareRun();
     this.flight.start(Math.floor(Math.random() * 4294967296));
-    if (!this.info.muted) {
-      this.music?.stop();
-      this.music?.play();
-    }
+    this.metrics.control();
+    if (!this.info.muted) this.music?.play();
     this.refresh();
   }
 
   private retryCurrent() {
-    if (this.reviveRequestPending) return;
+    if (this.reviveRequestPending || (this.flight.state !== 'reviveOffer' && this.flight.state !== 'result')) return;
     if (this.currentLevel) this.startLevel(this.currentLevel);
     else this.startEndless();
   }
@@ -339,7 +364,7 @@ export class MoonFlight extends Component {
       return;
     }
     const nextChapter = getChapter(chapter.id + 1);
-    if (nextChapter.id > chapter.id && nextChapter.unlockStars <= this.info.progress.totalStars) {
+    if (nextChapter.id > chapter.id && isChapterUnlocked(nextChapter.id, this.info.progress.unlockedLevel)) {
       this.openLevels(nextChapter.id);
       return;
     }
@@ -373,29 +398,36 @@ export class MoonFlight extends Component {
   }
 
   private onFlightEvent(event: FlightEvent, score?: number) {
-    if (event === 'score') this.info.scoreFlash = 0.6;
-    if ((event === 'result' || event === 'complete' || event === 'reviveOffer') && score !== undefined && score > this.info.best) {
+    if (event === 'collect') this.stage?.showPickup(this.flight);
+    if (event === 'score') {
+      this.info.scoreFlash = 0.85;
+      this.metrics.gate();
+    }
+    if (this.flight.mode === 'endless' && (event === 'result' || event === 'reviveOffer') && score !== undefined && score > this.info.best) {
       this.info.best = score;
       this.info.record = true;
       this.save();
     }
     if (event === 'reviveOffer') {
+      this.metrics.fail(this.flight.lastHit?.cause, this.flight.score,
+        this.currentLevel ? Math.floor(this.flight.distance * 100 / this.currentLevel.finishDistance) : undefined);
+      if (this.adService?.ready) this.metrics.ad('ready');
       this.info.reviveVisible = true;
-      this.info.reviveHint = this.flight.mode === 'endless'
-        ? '完整观看广告，保留 ' + this.flight.score + ' 分继续飞行\n每局可复活一次'
-        : this.currentLevel?.chapter === 1 ? '调整节奏，再挑战一次\n也可观看广告从驿站继续'
-        : '完整观看广告，从月光驿站继续\n每局可复活一次';
+      this.info.reviveHint = '';
       this.music?.pause();
       this.refresh();
     }
     if (event === 'revive') {
+      this.metrics.revive();
       this.info.reviveVisible = false;
+      this.info.reviveHint = '';
       this.refresh();
     }
     if (event === 'complete' && this.currentLevel) {
       this.music?.stop();
       this.info.resultCompleted = true;
       const stars = this.calculateStars(this.currentLevel);
+      this.metrics.complete(stars);
       this.info.resultStars = stars;
       this.info.progress = this.progressStore.recordLevel(this.currentLevel, stars, this.flight.collected);
       this.info.progressSaved = this.progressStore.lastSaveSucceeded;
@@ -403,35 +435,49 @@ export class MoonFlight extends Component {
       this.refresh();
     }
     if (event === 'hit') {
+      this.info.scoreFlash = 0;
+      this.stage?.resetPickups();
       this.music?.stop();
       if (this.currentLevel) {
         this.info.progress = this.progressStore.recordAttempt(this.currentLevel.id, Math.min(99, Math.floor(this.flight.distance / this.currentLevel.finishDistance * 100)));
         this.info.progressSaved = this.progressStore.lastSaveSucceeded;
       }
     }
-    const clip = event === 'flap' ? this.flapSound : event === 'score' ? this.scoreSound : event === 'hit' ? this.hitSound : null;
-    if (!this.info.muted && clip) this.effects?.playOneShot(clip, 0.56);
+    if (this.info.muted) return;
+    let clip: AudioClip | null = null;
+    if (event === 'flap') clip = this.flapSound;
+    if (event === 'collect') clip = this.collectSound;
+    if (event === 'lock') clip = this.lockSound;
+    if (event === 'fire') clip = this.fireSound;
+    if (event === 'hit') clip = this.hitSound;
+    if (event === 'score') {
+      const rating = this.flight.lastPass;
+      clip = (rating === 'perfect' ? this.perfectSound : rating === 'graze' ? this.grazeSound : null) ?? this.scoreSound;
+    }
+    if (clip) this.effects?.playOneShot(clip, 0.56);
   }
 
   private async requestRevive() {
-    if (!this.info.reviveVisible || this.flight.state !== 'reviveOffer' || this.reviveRequestPending) return;
+    if (!this.info.reviveVisible || this.flight.state !== 'reviveOffer' || this.reviveRequestPending ||
+        !this.adService?.ready || !this.info.adReady) return;
     this.reviveRequestPending = true;
+    this.metrics.ad('request');
     const requestedRun = this.runId;
     this.info.adPending = true;
     this.info.reviveHint = '正在准备广告…';
     this.refresh();
     let result;
-    try { result = await this.adService?.show(); }
-    catch { result = { granted: false, reason: 'error' }; }
+    try { result = await this.adService.show(); }
+    catch { result = { granted: false, reason: 'error' as const }; }
     finally { this.reviveRequestPending = false; this.info.adPending = false; }
     if (!this.isValid) return;
     if (requestedRun !== this.runId || this.flight.state !== 'reviveOffer') { this.refresh(); return; }
-    if (result?.granted) this.flight.revive();
+    this.metrics.ad(result.reason);
+    if (result.granted) this.flight.revive();
     else {
-      const end = this.flight.mode === 'endless' ? '本局' : '本关';
-      this.info.reviveHint = result?.reason === 'cancelled'
-        ? '广告未看完，可重试或结束' + end
-        : '广告暂不可用，可重试或结束' + end;
+      this.info.reviveHint = result.reason === 'cancelled'
+        ? '广告未看完，未使用复活机会'
+        : '广告暂不可用，可免费重试';
       this.refresh();
     }
   }
@@ -445,6 +491,7 @@ export class MoonFlight extends Component {
 
   private refresh() {
     if (!this.stage) return;
+    if (!this.info.adPending) this.info.adReady = !!this.adService?.ready;
     this.stage.draw(this.flight, this.info);
     this.renderedState = this.flight.state;
     this.dirty = false;
@@ -455,10 +502,18 @@ export class MoonFlight extends Component {
   }
 
   private tapFlight(event: EventTouch) {
-    if (event.getAllTouches().length <= 1) this.flight.flap();
+    if (event.getAllTouches().length <= 1) this.playerFlap();
+  }
+
+  private playerFlap() {
+    if (this.info.screen !== 'run' || this.flight.state !== 'playing' || !this.visible) return;
+    if (!this.info.firstTap) this.metrics.tap();
+    this.info.firstTap = true;
+    this.flight.flap();
   }
 
   private keyDown(event: EventKeyboard) {
+    if (!this.visible) return;
     const state = this.flight.state;
     switch (event.keyCode) {
       case KeyCode.KEY_M: this.toggleMute(); break;
@@ -470,20 +525,23 @@ export class MoonFlight extends Component {
       case KeyCode.SPACE:
       case KeyCode.ENTER:
       case KeyCode.ARROW_UP:
-        if (state === 'ready' && this.info.screen === 'home') this.openMap();
-        else if (state === 'result') this.retryCurrent();
+        if (this.info.screen === 'home') this.playNextCourse();
+        else if (this.info.screen !== 'run') return;
+        else if (state === 'result' || state === 'reviveOffer') this.retryCurrent();
         else if (state === 'paused') this.resumeFlight();
-        else this.flight.flap();
+        else this.playerFlap();
         break;
     }
   }
 
   private hide() {
+    this.metrics.flush();
     this.visible = false;
     this.pauseFlight();
   }
 
   private show() {
+    this.metrics.resume();
     this.visible = true;
     this.layout();
   }
@@ -494,8 +552,12 @@ export class MoonFlight extends Component {
     this.flight.advance(dt);
     if (this.flight.state === 'ready' && this.info.screen === 'home') this.info.time += dt;
     if (this.flight.state === 'playing') this.info.scoreFlash = Math.max(0, this.info.scoreFlash - dt);
-    if (previous === 'countdown' && this.flight.state === 'playing' && !this.info.muted) this.music?.play();
+    if (previous === 'countdown' && this.flight.state === 'playing') {
+      this.metrics.control();
+      if (!this.info.muted) this.music?.play();
+    }
     const current = this.flight.state;
+    if (current === 'reviveOffer' && !this.info.adPending) this.info.adReady = !!this.adService?.ready;
     if (this.dirty || current !== this.renderedState || (current !== 'paused' && current !== 'result')) {
       this.stage.draw(this.flight, this.info);
       this.renderedState = current;

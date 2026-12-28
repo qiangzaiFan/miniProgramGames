@@ -19,6 +19,42 @@ MOTIFS = {
     'star-bridge': 'chapter-4',
 }
 
+# A chapter emblem anchors each new region. Pair it with the most distinctive
+# obstacle of the level where several mechanics appear together.
+ACCENTS = {
+    2: ['hazard-6', 'hazard-4', 'hazard-2', 'hazard-3', 'hazard-1', 'hazard-2', 'hazard-6', 'hazard-3'],
+    3: [None, None, 'hazard-4', 'hazard-3', 'hazard-5', 'hazard-3', 'hazard-5', 'hazard-5'],
+    4: [None, None, 'hazard-3', 'hazard-3', 'hazard-5', 'hazard-3', 'chapter-6', 'hazard-5'],
+    5: [None, 'hazard-2', 'hazard-5', 'chapter-4', 'hazard-3', 'chapter-3', 'hazard-6', 'chapter-6'],
+    6: [None, None, 'hazard-5', 'hazard-5', 'chapter-4', 'hazard-5', 'hazard-6', 'chapter-1'],
+}
+
+
+def draw_route(tile, level):
+    # Only the first five gates fit at 64 px. Keep the trail above the number
+    # and star badges, which cover the bottom quarter of completed levels.
+    gates = level['course'][:5]
+    start, end = gates[0]['atDistance'], gates[-1]['atDistance']
+    pickups = {p['atDistance']: p for p in level['pickups']}
+    route = []
+    for gate in gates:
+        x = round(66 + 252 * (gate['atDistance'] - start) / (end - start))
+        pickup = pickups.get(gate['atDistance'])
+        y = pickup['y'] if pickup else gate['center']
+        route.append((x, round(241 + (y - 350) * .14), pickup))
+    shade = Image.new('RGBA', tile.size)
+    ImageDraw.Draw(shade).ellipse((-74,195,458,362), fill=(18,49,61,190))
+    tile.alpha_composite(shade.filter(ImageFilter.GaussianBlur(20)))
+    d = ImageDraw.Draw(tile)
+    d.line([(x,y) for x,y,_ in route], fill='#E4CF96', width=4)
+    for x,y,pickup in route:
+        if not pickup:
+            d.ellipse((x-5,y-5,x+5,y+5), fill='#E4CF96')
+        elif pickup['kind'] == 'risk':
+            d.polygon([(x,y-15),(x+13,y),(x,y+15),(x-13,y)], fill='#FFAC68', outline='#FFF1BB', width=4)
+        else:
+            d.ellipse((x-10,y-10,x+10,y+10), fill='#FFF1BB', outline='#FFCB62', width=3)
+
 
 def paste_art(target, source, box):
     tile = ImageOps.contain(source, (box[2], box[3]), Image.Resampling.LANCZOS)
@@ -48,20 +84,22 @@ def preview(level, background, images):
     if level['chapter'] == 1 and level['index'] == 8:
         motif = 'chapter-1'
     if level['chapter'] > 1:
-        # Later chapters retain the common scenery; their existing emblem denotes the mechanism.
-        motif = 'chapter-' + str(level['chapter'])
-    if motif == 'hazard-2': box = (8,55,360,255)
-    elif motif == 'hazard-3': box = (24,34,336,300)
-    else: box = (48,30,288,304)
-    paste_art(tile, images[motif], box)
-    # Small course-dependent moonlight trail provides orientation without adding text.
-    d = ImageDraw.Draw(tile)
-    points = level['course'][1:5]
-    for k, point in enumerate(points):
-        px = 91 + k*64
-        py = 322 + int((point['center']-365)*.15)
-        radius = 4 if not point['pickup'] else 7
-        d.ellipse((px-radius,py-radius,px+radius,py+radius), fill=(255,239,179,235))
+        emblem = 'chapter-' + str(level['chapter'])
+        accent = ACCENTS[level['chapter']][i]
+        if accent:
+            # Alternate near and far art. Reserve the bottom for actual gate heights.
+            near, far = (accent, emblem) if i in (0,1,2,5) else (emblem, accent)
+            left = i in (0,1,3,6)
+            paste_art(tile, images[far], (126 if left else 20, 16, 240, 240))
+            paste_art(tile, images[near], (14 if left else 144, 74, 226, 217))
+            motif = near
+        else:
+            motif = emblem
+            paste_art(tile, images[emblem], (18, 15, 348, 295) if i == 0 else (-10, 15, 404, 375))
+    else:
+        box = (10,28,364,258) if motif == 'hazard-2' else (35,16,314,280)
+        paste_art(tile, images[motif], box)
+    draw_route(tile, level)
     mask = Image.new('L',tile.size)
     ImageDraw.Draw(mask).ellipse((10,10,374,374),fill=255)
     tile.putalpha(mask)
@@ -85,27 +123,33 @@ def main():
             x,y = (level['index']-1)*CELL,(level['chapter']-1)*CELL
             atlas.paste(tile,(x,y))
             sy = (level['chapter']-1)*(CELL+30)
-            sheet.paste(tile,(x,sy),tile)
             draw.text((x+CELL/2,sy+CELL+4),level['title'],font=font,fill='#FFF3D5',anchor='mt')
             entries.append({'id':level['id'],'rect':[x,y,CELL,CELL],'motif':motif,'behavior':behavior,
                 'course_sha256':hashlib.sha256(json.dumps(level['course'],sort_keys=True).encode()).hexdigest(),
-                'pixels_sha256':hashlib.sha256(tile.tobytes()).hexdigest()})
+                'pickups_sha256':hashlib.sha256(json.dumps(level['pickups'],sort_keys=True).encode()).hexdigest()})
     path = TARGET/'level-previews.png'
     quantized = atlas.convert('RGB').quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     optimized = quantized.convert('RGBA')
     optimized.putalpha(atlas.getchannel('A'))
     for entry in entries:
         x,y,w,h=entry['rect']
-        entry['pixels_sha256']=hashlib.sha256(optimized.crop((x,y,x+w,y+h)).tobytes()).hexdigest()
+        tile = optimized.crop((x,y,x+w,y+h))
+        entry['pixels_sha256'] = hashlib.sha256(tile.tobytes()).hexdigest()
+        sheet.paste(tile, (x, y // CELL * (CELL + 30)), tile)
+    if len({entry['pixels_sha256'] for entry in entries}) != 48:
+        raise ValueError('All 48 level previews must be present and distinct')
     optimized.save(path,optimize=True)
-    write_meta(path,atlas)
     meta_path = path.with_suffix('.png.meta')
+    if not meta_path.exists():
+        write_meta(path,atlas)
     meta = json.loads(meta_path.read_text(encoding='utf-8'))
-    meta['subMetas']['f9941']['userData']['packable'] = False
+    frame = meta['subMetas']['f9941']['userData']
     # This atlas already has antialiased circle edges. Creator's alpha-bleed pass
     # fills its large invisible gutters with RGB noise, adding ~270 KiB to the package.
-    meta['userData']['fixAlphaTransparencyArtifacts'] = False
-    meta_path.write_text(json.dumps(meta,indent=2),encoding='utf-8')
+    if frame.get('packable') is not False or meta['userData'].get('fixAlphaTransparencyArtifacts') is not False:
+        frame['packable'] = False
+        meta['userData']['fixAlphaTransparencyArtifacts'] = False
+        meta_path.write_text(json.dumps(meta,indent=2),encoding='utf-8')
     output = ROOT/'output/level-previews'
     output.mkdir(parents=True,exist_ok=True)
     sheet.save(output/'contact-sheet.jpg',quality=93)

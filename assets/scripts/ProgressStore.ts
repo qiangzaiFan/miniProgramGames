@@ -116,7 +116,7 @@ export class ProgressStore {
 
   recordLevel(level: LevelDefinition, stars: number, moonlight: number): ProgressData {
     const progress = this.load();
-    if (!LEVEL_ID.test(level.id) || level.id !== `chapter-${level.chapter}-level-${level.index}`) return progress;
+    if (!LEVEL_ID.test(level.id) || level.id !== `chapter-${level.chapter}-level-${level.index}` || !integer(stars, 3)) return progress;
     const previous = progress.levelStars[level.id] ?? 0;
     const nextStars = Math.max(previous, integer(stars, 3));
     progress.levelStars[level.id] = nextStars;

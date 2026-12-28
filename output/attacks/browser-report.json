@@ -1,0 +1,1157 @@
+{
+  "cases": [
+    {
+      "id": "FUN-01",
+      "title": "cold startup reaches home with a complete numeric progress",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-27",
+      "title": "primary action opens the first course directly",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-02",
+      "title": "physical click opens chapter map",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-03",
+      "title": "locked chapter cannot open by clicking",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-04",
+      "title": "chapter card opens the eight-level route",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-05",
+      "title": "locked level cannot start by clicking",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-06",
+      "title": "level card opens the correct briefing",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-07",
+      "title": "begin button enters a 1.8-second preparation countdown",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-08",
+      "title": "touch input queues an upward flap",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-09",
+      "title": "keyboard input queues an upward flap",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-10",
+      "title": "pause freezes physics for repeated advances",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-11",
+      "title": "sound toggle updates stored preference",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-12",
+      "title": "resume starts a countdown and blocks early flight",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-13",
+      "title": "background event pauses; foreground keeps a manual resume",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-14",
+      "title": "return home resets the current run",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-15",
+      "title": "all 48 controller-driven levels naturally complete at three stars",
+      "status": "PASS",
+      "detail": {
+        "completed": 48,
+        "stars": 144
+      }
+    },
+    {
+      "id": "FUN-16",
+      "title": "chapter transitions and the final chapter return correctly",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-17",
+      "title": "all results persist with 144 stars and final sentinel 49",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-26",
+      "title": "Creator-compiled save normalization keeps valid string skins",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-18",
+      "title": "next-level button starts the next course",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-19",
+      "title": "visible boundary collision opens a revive offer",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-20",
+      "title": "unconfigured advertising stays hidden and retry is free",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-28",
+      "title": "free retry starts the same level in one tap",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-21",
+      "title": "give-up opens the failed result",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-22",
+      "title": "retry resets distance and revive state",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-23",
+      "title": "endless has its own mode and does not change chapter progress",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-29",
+      "title": "home opens endless flight directly",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-30",
+      "title": "endless failure offers free retry without an ad slot",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-31",
+      "title": "endless retry starts clean in one tap",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "UI-01",
+      "title": "active button bounds remain visible at five viewport/DPR combinations",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "UI-02",
+      "title": "button text uses at least 4.5:1 opaque-fill contrast",
+      "status": "PASS",
+      "detail": {
+        "primary": 7.12,
+        "secondary": 7.29,
+        "disabled": 6.01,
+        "chapter": 10.44,
+        "level-1": 6.3,
+        "level-2": 5.81,
+        "level-3": 7.08,
+        "level-4": 7.58,
+        "level-5": 5.64,
+        "level-6": 8.78
+      }
+    },
+    {
+      "id": "UI-03",
+      "title": "bundled font covers all labels observed across 48 courses",
+      "status": "PASS",
+      "detail": {
+        "observed_characters": 345,
+        "missing": []
+      }
+    },
+    {
+      "id": "FUN-24",
+      "title": "reload retains all stars, final unlock and mute preference",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "STA-01",
+      "title": "200 full-course restart cycles complete without scene node growth",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "STA-02",
+      "title": "collected JS heap grows by less than 5 MiB after 200 cycles",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "FUN-25",
+      "title": "normal session emits no uncaught JavaScript exception",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "ERR-01",
+      "title": "art bundle failure gives a hint and does not expose a false ready state",
+      "status": "PASS",
+      "detail": {
+        "ready": false,
+        "progress": 0.6,
+        "hint": "画卷载入失败，请重新打开小游戏",
+        "startActive": false
+      }
+    },
+    {
+      "id": "ERR-02",
+      "title": "denied storage allows startup and full-course completion in the current session",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "id": "ERR-03",
+      "title": "Creator-compiled store bounds corrupted values and filters invalid IDs/skins",
+      "status": "PASS",
+      "detail": true
+    }
+  ],
+  "levels": [
+    {
+      "id": "chapter-1-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 2160,
+      "collected": 7,
+      "target": 7,
+      "stars": 3,
+      "score": 8,
+      "gates": 8,
+      "distance": 3240,
+      "finish": 3240
+    },
+    {
+      "id": "chapter-1-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 2641,
+      "collected": 8,
+      "target": 8,
+      "stars": 3,
+      "score": 10,
+      "gates": 10,
+      "distance": 4049.533333333268,
+      "finish": 4048
+    },
+    {
+      "id": "chapter-1-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 3361,
+      "collected": 9,
+      "target": 9,
+      "stars": 3,
+      "score": 13,
+      "gates": 13,
+      "distance": 5265.566666666519,
+      "finish": 5264
+    },
+    {
+      "id": "chapter-1-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 4080,
+      "collected": 11,
+      "target": 11,
+      "stars": 3,
+      "score": 16,
+      "gates": 16,
+      "distance": 6528.000000000388,
+      "finish": 6528
+    },
+    {
+      "id": "chapter-1-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 4081,
+      "collected": 11,
+      "target": 11,
+      "stars": 3,
+      "score": 16,
+      "gates": 16,
+      "distance": 6665.633333333053,
+      "finish": 6664
+    },
+    {
+      "id": "chapter-1-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 4680,
+      "collected": 13,
+      "target": 13,
+      "stars": 3,
+      "score": 19,
+      "gates": 19,
+      "distance": 7878.000000000231,
+      "finish": 7878
+    },
+    {
+      "id": "chapter-1-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 4920,
+      "collected": 13,
+      "target": 13,
+      "stars": 3,
+      "score": 21,
+      "gates": 21,
+      "distance": 8528.000000000384,
+      "finish": 8528
+    },
+    {
+      "id": "chapter-1-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 6001,
+      "collected": 15,
+      "target": 15,
+      "stars": 3,
+      "score": 24,
+      "gates": 24,
+      "distance": 10801.79999999953,
+      "finish": 10800
+    },
+    {
+      "id": "chapter-2-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 3481,
+      "collected": 11,
+      "target": 11,
+      "stars": 3,
+      "score": 13,
+      "gates": 13,
+      "distance": 5685.633333333126,
+      "finish": 5684
+    },
+    {
+      "id": "chapter-2-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 3961,
+      "collected": 12,
+      "target": 12,
+      "stars": 3,
+      "score": 16,
+      "gates": 16,
+      "distance": 6733.699999999538,
+      "finish": 6732
+    },
+    {
+      "id": "chapter-2-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 4681,
+      "collected": 13,
+      "target": 13,
+      "stars": 3,
+      "score": 19,
+      "gates": 19,
+      "distance": 8269.766666666326,
+      "finish": 8268
+    },
+    {
+      "id": "chapter-2-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 5204,
+      "collected": 15,
+      "target": 15,
+      "stars": 3,
+      "score": 21,
+      "gates": 21,
+      "distance": 9367.20000000011,
+      "finish": 9366
+    },
+    {
+      "id": "chapter-2-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 4247,
+      "collected": 12,
+      "target": 12,
+      "stars": 3,
+      "score": 17,
+      "gates": 17,
+      "distance": 7432.25,
+      "finish": 7432
+    },
+    {
+      "id": "chapter-2-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 4999,
+      "collected": 14,
+      "target": 14,
+      "stars": 3,
+      "score": 20,
+      "gates": 20,
+      "distance": 8956.541666666963,
+      "finish": 8955
+    },
+    {
+      "id": "chapter-2-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 5497,
+      "collected": 15,
+      "target": 15,
+      "stars": 3,
+      "score": 22,
+      "gates": 22,
+      "distance": 9986.21666666728,
+      "finish": 9986
+    },
+    {
+      "id": "chapter-2-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 6029,
+      "collected": 17,
+      "target": 17,
+      "stars": 3,
+      "score": 25,
+      "gates": 25,
+      "distance": 11153.650000001246,
+      "finish": 11152
+    },
+    {
+      "id": "chapter-3-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 4607,
+      "collected": 13,
+      "target": 13,
+      "stars": 3,
+      "score": 18,
+      "gates": 18,
+      "distance": 8062.25,
+      "finish": 8062
+    },
+    {
+      "id": "chapter-3-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 4774,
+      "collected": 14,
+      "target": 14,
+      "stars": 3,
+      "score": 19,
+      "gates": 19,
+      "distance": 8434.066666666304,
+      "finish": 8434
+    },
+    {
+      "id": "chapter-3-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 4985,
+      "collected": 15,
+      "target": 15,
+      "stars": 3,
+      "score": 20,
+      "gates": 20,
+      "distance": 8931.458333333638,
+      "finish": 8931
+    },
+    {
+      "id": "chapter-3-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 5301,
+      "collected": 17,
+      "target": 17,
+      "stars": 3,
+      "score": 22,
+      "gates": 22,
+      "distance": 9762.674999999525,
+      "finish": 9762
+    },
+    {
+      "id": "chapter-3-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 4783,
+      "collected": 14,
+      "target": 14,
+      "stars": 3,
+      "score": 19,
+      "gates": 19,
+      "distance": 8569.541666667094,
+      "finish": 8569
+    },
+    {
+      "id": "chapter-3-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 5485,
+      "collected": 16,
+      "target": 16,
+      "stars": 3,
+      "score": 22,
+      "gates": 22,
+      "distance": 10010.12500000015,
+      "finish": 10010
+    },
+    {
+      "id": "chapter-3-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 5616,
+      "collected": 17,
+      "target": 17,
+      "stars": 3,
+      "score": 23,
+      "gates": 23,
+      "distance": 10389.600000001095,
+      "finish": 10388
+    },
+    {
+      "id": "chapter-3-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 6219,
+      "collected": 19,
+      "target": 19,
+      "stars": 3,
+      "score": 26,
+      "gates": 26,
+      "distance": 11660.625,
+      "finish": 11659
+    },
+    {
+      "id": "chapter-4-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 4734,
+      "collected": 15,
+      "target": 15,
+      "stars": 3,
+      "score": 19,
+      "gates": 19,
+      "distance": 8481.750000000457,
+      "finish": 8481
+    },
+    {
+      "id": "chapter-4-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 4963,
+      "collected": 16,
+      "target": 16,
+      "stars": 3,
+      "score": 20,
+      "gates": 20,
+      "distance": 8974.758333333191,
+      "finish": 8973
+    },
+    {
+      "id": "chapter-4-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 5460,
+      "collected": 18,
+      "target": 18,
+      "stars": 3,
+      "score": 22,
+      "gates": 22,
+      "distance": 10010.00000000006,
+      "finish": 10010
+    },
+    {
+      "id": "chapter-4-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 5771,
+      "collected": 20,
+      "target": 20,
+      "stars": 3,
+      "score": 24,
+      "gates": 24,
+      "distance": 10868.716666666154,
+      "finish": 10868
+    },
+    {
+      "id": "chapter-4-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 4892,
+      "collected": 16,
+      "target": 16,
+      "stars": 3,
+      "score": 20,
+      "gates": 20,
+      "distance": 8968.666666666382,
+      "finish": 8968
+    },
+    {
+      "id": "chapter-4-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 5595,
+      "collected": 18,
+      "target": 18,
+      "stars": 3,
+      "score": 23,
+      "gates": 23,
+      "distance": 10444.00000000049,
+      "finish": 10444
+    },
+    {
+      "id": "chapter-4-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 6107,
+      "collected": 20,
+      "target": 20,
+      "stars": 3,
+      "score": 25,
+      "gates": 25,
+      "distance": 11501.516666666113,
+      "finish": 11500
+    },
+    {
+      "id": "chapter-4-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 6298,
+      "collected": 21,
+      "target": 21,
+      "stars": 3,
+      "score": 27,
+      "gates": 27,
+      "distance": 12071.166666665958,
+      "finish": 12070
+    },
+    {
+      "id": "chapter-5-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 4875,
+      "collected": 15,
+      "target": 15,
+      "stars": 3,
+      "score": 20,
+      "gates": 20,
+      "distance": 8978.124999999318,
+      "finish": 8977
+    },
+    {
+      "id": "chapter-5-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 5413,
+      "collected": 17,
+      "target": 17,
+      "stars": 3,
+      "score": 22,
+      "gates": 22,
+      "distance": 10059.158333333891,
+      "finish": 10058
+    },
+    {
+      "id": "chapter-5-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 5542,
+      "collected": 18,
+      "target": 18,
+      "stars": 3,
+      "score": 23,
+      "gates": 23,
+      "distance": 10437.433333332849,
+      "finish": 10436
+    },
+    {
+      "id": "chapter-5-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 5864,
+      "collected": 21,
+      "target": 21,
+      "stars": 3,
+      "score": 25,
+      "gates": 25,
+      "distance": 11288.199999999377,
+      "finish": 11287
+    },
+    {
+      "id": "chapter-5-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 5031,
+      "collected": 17,
+      "target": 17,
+      "stars": 3,
+      "score": 21,
+      "gates": 21,
+      "distance": 9391.200000000421,
+      "finish": 9390
+    },
+    {
+      "id": "chapter-5-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 6069,
+      "collected": 21,
+      "target": 21,
+      "stars": 3,
+      "score": 25,
+      "gates": 25,
+      "distance": 11531.099999998714,
+      "finish": 11530
+    },
+    {
+      "id": "chapter-5-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 6253,
+      "collected": 22,
+      "target": 22,
+      "stars": 3,
+      "score": 26,
+      "gates": 26,
+      "distance": 12037.024999999094,
+      "finish": 12037
+    },
+    {
+      "id": "chapter-5-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 6750,
+      "collected": 24,
+      "target": 24,
+      "stars": 3,
+      "score": 29,
+      "gates": 29,
+      "distance": 13218.75000000105,
+      "finish": 13218
+    },
+    {
+      "id": "chapter-6-level-1",
+      "state": "result",
+      "completed": true,
+      "ticks": 5373,
+      "collected": 19,
+      "target": 19,
+      "stars": 3,
+      "score": 22,
+      "gates": 22,
+      "distance": 10074.375,
+      "finish": 10074
+    },
+    {
+      "id": "chapter-6-level-2",
+      "state": "result",
+      "completed": true,
+      "ticks": 5523,
+      "collected": 20,
+      "target": 20,
+      "stars": 3,
+      "score": 23,
+      "gates": 23,
+      "distance": 10493.699999998913,
+      "finish": 10492
+    },
+    {
+      "id": "chapter-6-level-3",
+      "state": "result",
+      "completed": true,
+      "ticks": 6032,
+      "collected": 22,
+      "target": 22,
+      "stars": 3,
+      "score": 25,
+      "gates": 25,
+      "distance": 11561.333333332786,
+      "finish": 11560
+    },
+    {
+      "id": "chapter-6-level-4",
+      "state": "result",
+      "completed": true,
+      "ticks": 6013,
+      "collected": 23,
+      "target": 23,
+      "stars": 3,
+      "score": 26,
+      "gates": 26,
+      "distance": 11825.566666666731,
+      "finish": 11824
+    },
+    {
+      "id": "chapter-6-level-5",
+      "state": "result",
+      "completed": true,
+      "ticks": 5459,
+      "collected": 20,
+      "target": 20,
+      "stars": 3,
+      "score": 23,
+      "gates": 23,
+      "distance": 10508.574999999671,
+      "finish": 10508
+    },
+    {
+      "id": "chapter-6-level-6",
+      "state": "result",
+      "completed": true,
+      "ticks": 6382,
+      "collected": 23,
+      "target": 23,
+      "stars": 3,
+      "score": 27,
+      "gates": 27,
+      "distance": 12444.900000001047,
+      "finish": 12444
+    },
+    {
+      "id": "chapter-6-level-7",
+      "state": "result",
+      "completed": true,
+      "ticks": 6869,
+      "collected": 25,
+      "target": 25,
+      "stars": 3,
+      "score": 29,
+      "gates": 29,
+      "distance": 13566.275000001611,
+      "finish": 13566
+    },
+    {
+      "id": "chapter-6-level-8",
+      "state": "result",
+      "completed": true,
+      "ticks": 7186,
+      "collected": 27,
+      "target": 27,
+      "stars": 3,
+      "score": 31,
+      "gates": 31,
+      "distance": 14372,
+      "finish": 14372
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "dpr": 1,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "dpr": 3,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 1,
+      "checks": [
+        {
+          "screen": "home",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "map",
+          "count": 8,
+          "bad": []
+        },
+        {
+          "screen": "levels",
+          "count": 9,
+          "bad": []
+        },
+        {
+          "screen": "briefing",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 1,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 3,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        },
+        {
+          "screen": "run",
+          "count": 2,
+          "bad": []
+        }
+      ]
+    }
+  ],
+  "performance": [],
+  "errors": [],
+  "external_requests": [],
+  "browser_version": "159.0.8154.113",
+  "stability": {
+    "completed_cycles": 200,
+    "before": {
+      "usedSize": 13999252,
+      "totalSize": 14999552,
+      "embedderHeapUsedSize": 5659448,
+      "backingStorageSize": 5911781,
+      "nodes": 361,
+      "stageNodes": 246,
+      "pairViews": 1,
+      "pooledPhysics": 4,
+      "assetCount": 228
+    },
+    "after": {
+      "usedSize": 14567696,
+      "totalSize": 15785984,
+      "embedderHeapUsedSize": 5636144,
+      "backingStorageSize": 5911781,
+      "nodes": 361,
+      "stageNodes": 246,
+      "pairViews": 1,
+      "pooledPhysics": 4,
+      "assetCount": 228
+    },
+    "js_heap_delta_bytes": 568444
+  },
+  "functional_ready_ms": 866.6000000005588,
+  "elapsed_seconds": 27.14,
+  "passed": 39,
+  "failed": 0
+}

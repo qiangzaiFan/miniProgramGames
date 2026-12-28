@@ -11,6 +11,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("GAME_CHECK_OUTPUT", str(ROOT / "output/verification")))
 OUT.mkdir(parents=True, exist_ok=True)
+REPLAYS = json.loads((ROOT / 'tests/fixtures/chapter-one-replays.json').read_text(encoding='utf-8'))['replays']
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
@@ -34,6 +35,20 @@ def click(page, name):
     }""", name)
     page.mouse.click(position["x"], position["y"])
     page.wait_for_timeout(100)
+
+def play_until(page, replay, end):
+    # Flight.elapsed counts only active play, preserving the tap schedule across pause/resume.
+    return page.evaluate("""({replay,end}) => {
+      const f = moon.flight, taps = new Set(replay.taps);
+      for(let i=0;f.state==='countdown'&&i<360;i++)f.tick();
+      for(let t=Math.round(f.elapsed*120);f.state==='playing'&&t<end;t++){
+        if(taps.has(t))moon.playerFlap();
+        f.tick();
+      }
+      moon.refresh();
+      return {index: moon.currentLevel.index, id:f.levelId, state:f.state, completed:f.completed,
+        distance:f.distance, collected:f.collected, stars:moon.info.resultStars};
+    }""", {'replay':replay, 'end':end})
 
 try:
     with sync_playwright() as p:
@@ -61,7 +76,9 @@ try:
         assert page.evaluate("!moon.stage.node('Backdrop Shade').active")
         assert page.evaluate("!moon.stage.oldFrames.has('Moon Sky') && moon.stage.oldFrames.has('Startup Backdrop')")
         capture(page, 'startup-artwork-loading')
-        first = Image.open(OUT / 'startup-390x844.png').convert('RGB').crop((0, 0, 390, 650))
+        baseline = OUT / 'startup-390x844.png'
+        assert baseline.exists(), 'Run tools/check_wechat_build.py first using the same GAME_CHECK_OUTPUT.'
+        first = Image.open(baseline).convert('RGB').crop((0, 0, 390, 650))
         continued = Image.open(OUT / 'startup-artwork-loading.png').convert('RGB').crop((0, 0, 390, 650))
         difference = ImageStat.Stat(ImageChops.difference(first, continued)).mean
         assert max(difference) < 5, f'startup artwork changed during handoff: {difference}'
@@ -74,8 +91,8 @@ try:
         assert page.evaluate("moon.info.startupProgress === 1 && !moon.stage.node('Startup').active")
         page.set_viewport_size({"width": 400, "height": 820})
         capture(page, "home")
-        click(page, "Start")
-        assert page.evaluate("moon.info.screen") == "map", "start click failed"
+        click(page, "Choose Chapter")
+        assert page.evaluate("moon.info.screen") == "map", "chapter selection click failed"
         capture(page, "chapter-map")
         click(page, "Chapter Card 1")
         assert page.evaluate("moon.info.screen") == "levels", "chapter click failed"
@@ -83,31 +100,19 @@ try:
         click(page, "Level Card 1")
         assert page.evaluate("moon.info.screen") == "briefing", "level click failed"
         capture(page, "briefing")
-        click(page, "Begin Level")
-        assert page.evaluate("moon.flight.state") == "countdown", "begin click failed"
         # Stop automatic updates so natural flight ticks can run deterministically.
         page.evaluate("moon.enabled = false")
-        for index in range(1, 9):
+        click(page, "Begin Level")
+        assert page.evaluate("moon.flight.state==='countdown'&&moon.flight.countdown===1.8"), "begin click failed"
+        assert len(REPLAYS) == 8
+        for index, replay in enumerate(REPLAYS, 1):
             if index > 1:
                 page.evaluate("""(index) => {
                   moon.startSelectedLevel(index);
                   moon.beginSelectedLevel();
                 }""", index)
-            outcome = page.evaluate("""(index) => {
-              const f = moon.flight;
-              let ticks = 0;
-              while(f.state==='countdown'&&ticks++<360)f.tick();ticks=0;
-              while (f.state === 'playing' && ticks++ < 12000) {
-                const next = f.pairs.find(pair => pair.x + Math.max(pair.skyWidth, pair.groundWidth) / 2 > 111);
-                const goal = next ? next.center : 356;
-                if (f.y > goal + 23 && f.velocity > 0) f.flap();
-                f.tick();
-                if (index === 1 && ticks === 350) { moon.refresh(); break; }
-              }
-              moon.refresh();
-              return {index, state: f.state, completed: f.completed, distance: f.distance, collected: f.collected};
-            }""", index)
             if index == 1:
+                assert play_until(page, replay, 350)['state'] == 'playing'
                 capture(page, "chapter-1-playing")
                 # Verify pause/resume freezes the physical state and does not flap.
                 click(page, "Pause")
@@ -115,33 +120,22 @@ try:
                 capture(page, "paused")
                 click(page, "Resume")
                 assert page.evaluate("moon.flight.state") == "countdown"
-                outcome = page.evaluate("""() => {
-                  const f = moon.flight;
-                  for (let t = 0; t < 360; t++) f.tick();
-                  let ticks = 0;
-                  while (f.state === 'playing' && ticks++ < 12000) {
-                    const next = f.pairs.find(pair => pair.x + Math.max(pair.skyWidth, pair.groundWidth) / 2 > 111);
-                    if (f.y > (next?.center ?? 356) + 23 && f.velocity > 0) f.flap();
-                    f.tick();
-                  }
-                  moon.refresh();
-                  return {index: 1,state:f.state,completed:f.completed,distance:f.distance,collected:f.collected};
-                }""")
+                assert page.evaluate("moon.flight.countdown===3&&!moon.flight.pendingFlap")
+            outcome = play_until(page, replay, replay['ticks'])
             report["levels"].append(outcome)
-            assert outcome["completed"], f"level {index} failed: {outcome}"
+            assert outcome['id'] == replay['levelId'] and outcome["completed"] and outcome['stars'] == 3, f"level {index} failed: {outcome}"
         capture(page, "chapter-1-complete")
-        # Missing advertising configuration must keep the decision dialog open.
+        # Missing advertising configuration must hide the ad and leave free retry enabled.
         page.evaluate("""() => {
           moon.startLevel(moon.currentLevel);
           const f = moon.flight;
-          for(let i=0;i<360;i++)f.tick();
+          for(let i=0;i<216;i++)f.tick();
           f.y = f.floor;
           for (let i = 0; i < 60; i++) f.tick();
           moon.refresh();
         }""")
         assert page.evaluate("moon.flight.state") == "reviveOffer"
-        click(page, "Revive Button")
-        assert page.evaluate("moon.flight.state") == "reviveOffer"
+        assert page.evaluate("!moon.stage.node('Revive Button').activeInHierarchy&&moon.stage.node('Quick Retry').activeInHierarchy&&moon.stage.node('Quick Retry').getComponent(cc.Button).interactable")
         capture(page, "ad-unavailable")
         click(page, "Give Up Button")
         assert page.evaluate("moon.flight.state") == "result"
@@ -151,6 +145,7 @@ try:
             page.evaluate("moon.openMap();moon.layout()")
             capture(page, f"map-{width}x{height}")
         report["progress"] = page.evaluate("moon.info.progress")
+        assert not report['errors'] and not report['requests_failed'], report
         browser.close()
 finally:
     server.shutdown()

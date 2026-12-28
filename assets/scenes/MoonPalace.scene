@@ -8777,6 +8777,26 @@
       "__uuid__": "a8d7b19e-6370-4102-bcef-b4678271a792",
       "__expectedType__": "cc.AudioClip"
     },
+    "collectSound": {
+      "__uuid__": "a681fafb-2f21-49b1-87ae-e53d293f6926",
+      "__expectedType__": "cc.AudioClip"
+    },
+    "lockSound": {
+      "__uuid__": "59444eae-eb00-46c7-af8f-42c19929e688",
+      "__expectedType__": "cc.AudioClip"
+    },
+    "fireSound": {
+      "__uuid__": "983c02a7-6f65-425b-8e24-d7cac0275918",
+      "__expectedType__": "cc.AudioClip"
+    },
+    "perfectSound": {
+      "__uuid__": "e0e8e23d-0942-42d1-8f82-d59c42222e63",
+      "__expectedType__": "cc.AudioClip"
+    },
+    "grazeSound": {
+      "__uuid__": "0dd017e2-3038-400b-8b4d-964af25b6362",
+      "__expectedType__": "cc.AudioClip"
+    },
     "hitSound": {
       "__uuid__": "58a37de1-a50f-45e6-95f9-528c74b77f82",
       "__expectedType__": "cc.AudioClip"

@@ -21,23 +21,30 @@ OUT = ROOT / 'output/acceptance'
 URL = 'http://127.0.0.1:8177/'
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 REPORT = {'cases': [], 'levels': [], 'layouts': [], 'performance': [], 'errors': [], 'external_requests': []}
+REPLAYS = {
+    replay['levelId']: replay['taps']
+    for path in sorted((ROOT / 'tests/fixtures').glob('chapter-*-replays.json'))
+    for replay in json.loads(path.read_text(encoding='utf-8'))['replays']
+}
 BOOT = """async () => {
   window.cc = await System.import('cc');
   cc.director.getScene().walk(n => { const m=n.getComponent('MoonFlight'); if(m) window.moon=m; });
   window.catalog = (await System.import('chunks:///_virtual/LevelCatalog.ts')).LEVEL_CATALOG;
-}"""
-PILOT = """const next=f.pairs.find(p=>p.x+Math.max(p.skyWidth,p.groundWidth)/2>111);
-const item=f.collectibles.find(i=>!i.collected&&i.x>91&&i.x<301);
-const target=item?item.y:(next?.center??356);
-if(f.y>target+14&&f.velocity>0) f.flap();"""
+  window.replayTaps = Object.fromEntries(Object.entries(%s).map(([id,taps])=>[id,new Set(taps)]));
+}""" % json.dumps(REPLAYS)
 FINISH = """() => {
-const f=moon.flight; let ticks=0;
-while(f.state==='countdown'&&ticks++<600)f.tick();ticks=0;
-while(f.state==='playing'&&ticks++<20000){%s f.tick();}
+const f=moon.flight,taps=replayTaps[f.levelId];
+if (!taps) throw Error('Missing recorded input for '+f.levelId);
+for(let i=0;f.state==='countdown'&&i<600;i++)f.tick();
+let ticks=0;
+while(f.state==='playing'&&ticks<20000){
+  if(taps.has(ticks))moon.playerFlap();
+  f.tick();ticks++;
+}
 moon.refresh(); return {id:f.levelId,state:f.state,completed:f.completed,ticks,
 collected:f.collected,target:f.targetCollectibles,stars:moon.info.resultStars,
-score:f.score,distance:f.distance,finish:f.finishDistance};
-}""" % PILOT
+score:f.score,gates:moon.currentLevel.course.length,distance:f.distance,finish:f.finishDistance};
+}"""
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -96,6 +103,10 @@ def functional(browser):
         "moon.artworkReady&&moon.info.startupProgress===1&&moon.info.screen==='home'&&!moon.stage.node('Startup').active")))
     capture(page, 'home')
     click(page, 'Start')
+    case('FUN-27', 'primary action opens the first course directly', lambda: require(page.evaluate(
+        "moon.info.screen==='run'&&moon.currentLevel.id==='chapter-1-level-1'&&moon.flight.preparing&&moon.flight.countdown===1.8")))
+    page.evaluate('moon.returnHome()')
+    click(page, 'Choose Chapter')
     case('FUN-02', 'physical click opens chapter map', lambda: require(page.evaluate("moon.info.screen==='map'")))
     click(page, 'Chapter Card 2')
     case('FUN-03', 'locked chapter cannot open by clicking', lambda: require(page.evaluate("moon.info.screen==='map'")))
@@ -147,7 +158,8 @@ def functional(browser):
             observed_text.update(page.evaluate("Array.from(moon.stage.labels.values(),l=>l.string).join('')"))
             REPORT['levels'].append(outcome)
             require(outcome['id'] == f'chapter-{chapter}-level-{level}', str(outcome))
-            require(outcome['completed'] and outcome['stars'] == 3 and outcome['collected'] == outcome['target'], str(outcome))
+            require(outcome['completed'] and outcome['stars'] == 3 and outcome['collected'] == outcome['target'] > 0
+                    and outcome['score'] == outcome['gates'], str(outcome))
             if level == 8:
                 capture(page, f'chapter-{chapter}-result')
                 page.evaluate('moon.nextLevel()')
@@ -166,9 +178,13 @@ def functional(browser):
     case('FUN-18', 'next-level button starts the next course', lambda: require(page.evaluate("moon.flight.state==='countdown'&&moon.currentLevel.id==='chapter-1-level-2'")))
     page.evaluate("for(let i=0;i<360;i++)moon.flight.tick();moon.flight.y=moon.flight.floor;for(let i=0;i<120;i++)moon.flight.tick();moon.refresh()")
     case('FUN-19', 'visible boundary collision opens a revive offer', lambda: require(page.evaluate("moon.flight.state==='reviveOffer'")))
-    click(page, 'Revive Button')
-    case('FUN-20', 'unconfigured advertising never grants a revive', lambda: require(page.evaluate("moon.flight.state==='reviveOffer'&&!moon.flight.revived&&!moon.info.adPending")))
+    case('FUN-20', 'unconfigured advertising stays hidden and retry is free', lambda: require(page.evaluate(
+        "moon.flight.state==='reviveOffer'&&!moon.flight.revived&&!moon.info.adPending&&!moon.stage.node('Revive Button').activeInHierarchy&&moon.stage.node('Quick Retry').activeInHierarchy")))
     capture(page, 'ad-unavailable')
+    click(page, 'Quick Retry')
+    case('FUN-28', 'free retry starts the same level in one tap', lambda: require(page.evaluate(
+        "moon.currentLevel.id==='chapter-1-level-2'&&moon.flight.preparing&&moon.flight.countdown===1.8&&moon.flight.distance===0&&!moon.flight.revived")))
+    page.evaluate("for(let i=0;i<216;i++)moon.flight.tick();moon.flight.y=moon.flight.floor;for(let i=0;i<60;i++)moon.flight.tick();moon.refresh()")
     click(page, 'Give Up Button')
     case('FUN-21', 'give-up opens the failed result', lambda: require(page.evaluate("moon.flight.state==='result'&&!moon.flight.completed")))
     click(page, 'Retry')
@@ -179,6 +195,16 @@ def functional(browser):
     case('FUN-23', 'endless has its own mode and does not change chapter progress', lambda: require(page.evaluate(
         '(saved)=>moon.flight.mode==="endless"&&!moon.currentLevel&&JSON.stringify(moon.info.progress)===saved', saved)))
     page.evaluate('moon.returnHome()')
+    click(page, 'Home Endless')
+    case('FUN-29', 'home opens endless flight directly', lambda: require(page.evaluate(
+        "moon.flight.state==='playing'&&moon.flight.mode==='endless'&&!moon.currentLevel")))
+    page.evaluate("moon.flight.y=moon.flight.floor;for(let i=0;i<60;i++)moon.flight.tick();moon.refresh()")
+    case('FUN-30', 'endless failure offers free retry without an ad slot', lambda: require(page.evaluate(
+        "moon.flight.state==='reviveOffer'&&!moon.stage.node('Revive Button').activeInHierarchy&&moon.stage.node('Quick Retry').activeInHierarchy")))
+    click(page, 'Quick Retry')
+    case('FUN-31', 'endless retry starts clean in one tap', lambda: require(page.evaluate(
+        "moon.flight.state==='playing'&&moon.flight.mode==='endless'&&moon.flight.distance===0&&moon.flight.score===0&&!moon.flight.revived")))
+    page.evaluate('moon.returnHome()')
     # Bounds are based on actual UITransform world boxes, not guessed coordinates.
     for width, height, dpr in [(320,568,1),(390,844,2),(430,932,3),(768,1024,2),(844,390,1)]:
         layout_context = browser.new_context(viewport={'width':width,'height':height},device_scale_factor=dpr)
@@ -186,13 +212,18 @@ def functional(browser):
         ready(lp)
         lp.evaluate('moon.enabled=false;moon.info.muted=true')
         checks = []
-        for screen in ['home','map','levels','briefing','run','paused','result']:
+        for screen in ['home','map','levels','briefing','run','paused','reviveOffer','result']:
             lp.evaluate("""s=>{moon.returnHome();if(s==='map')moon.openMap();
               if(s==='levels')moon.openLevels(1);
-              if(['briefing','run','paused','result'].includes(s)){moon.openLevels(1);moon.startSelectedLevel(1)}
-              if(['run','paused','result'].includes(s))moon.beginSelectedLevel();
+              if(['briefing','run','paused','reviveOffer','result'].includes(s)){moon.openLevels(1);moon.startSelectedLevel(1)}
+              if(['run','paused','reviveOffer','result'].includes(s)){
+                moon.beginSelectedLevel();for(let i=0;i<216;i++)moon.flight.tick();
+              }
               if(s==='paused')moon.pauseFlight();
-              if(s==='result'){for(let i=0;i<360;i++)moon.flight.tick();moon.flight.y=moon.flight.floor;for(let i=0;i<120;i++)moon.flight.tick();moon.giveUpAfterDeath()}
+              if(s==='result'||s==='reviveOffer'){
+                moon.flight.y=moon.flight.floor;for(let i=0;i<120;i++)moon.flight.tick();
+                if(s==='result')moon.giveUpAfterDeath();
+              }
               moon.layout();moon.refresh();}""", screen)
             bounds = lp.evaluate("""()=>{const v=cc.view.getVisibleSize();const bad=[];let count=0;
               for(const [name,n]of moon.stage.nodes){const b=n.getComponent(cc.Button);if(!b||!n.activeInHierarchy)continue;
@@ -240,11 +271,10 @@ def functional(browser):
         return {**heap,**counts}
     def cycles(n):
         return page.evaluate("""n=>{moon.info.muted=true;let completed=0;
-          for(let i=0;i<n;i++){moon.startLevel(catalog[i%%6].levels[i%%8]);const f=moon.flight;let t=0;
-            while(f.state==='countdown'&&t++<600)f.tick();t=0;
-            while(f.state==='playing'&&t++<20000){%s f.tick();}
-            if(f.completed)completed++;moon.returnHome();}
-          return completed;}""" % PILOT,n)
+          const finish=%s;
+          for(let i=0;i<n;i++){moon.startLevel(catalog[i%%6].levels[i%%8]);
+            if(finish().completed)completed++;moon.returnHome();}
+          return completed;}""" % FINISH,n)
     cycles(24)
     before=snapshot()
     completed=cycles(200)
@@ -309,7 +339,7 @@ def percentile(values, p):
 def performance(browser, duration):
     # Budgets set before measurements; desktop browser emulation is not mobile certification.
     REPORT['performance_budgets']={'desktop_avg_fps_min':50,'desktop_p95_frame_ms_max':33.4,
-        'cpu4_avg_fps_min':30,'cold_ready_ms_max':22000,'post_gc_heap_growth_mib_max':5}
+        'cpu4_avg_fps_min':30,'cold_ready_ms_max':20000,'post_gc_heap_growth_mib_max':5}
     for name,width,height,dpr,cpu,network in [
         ('desktop',390,844,1,1,False),('mobile-dpr3',430,932,3,1,False),
         ('cpu4-network4mbps',390,844,2,4,True)]:
@@ -360,7 +390,7 @@ def performance(browser, duration):
             'frames_over_50ms':sum(x>50 for x in frame_times),'frames_over_100ms':sum(x>100 for x in frame_times),**sample}
         REPORT['performance'].append(result)
         case('PERF-'+name,'real rendering performance meets the declared browser budget',lambda:require(
-            result['avg_fps']>=(30 if cpu>1 else 50) and max(cold)<20000 and
+            result['avg_fps']>=(30 if cpu>1 else 50) and max(cold)<REPORT['performance_budgets']['cold_ready_ms_max'] and
             (cpu>1 or result['p95_frame_ms']<=33.4),str({k:v for k,v in result.items() if k not in ('resources','longTasks')})))
         print(f"PERF {name}: {result['avg_fps']} FPS, p95 {result['p95_frame_ms']} ms, cold {cold}",flush=True)
         context.close()

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>嫦娥冲上月 · 首次试玩观察</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143e41;--gold:#e7c186;--line:#dfdfcf;--jade:#18675e}
+body{margin:0;background:#f4f2e9;color:var(--ink);font:15px/1.6 "Microsoft Yahei",system-ui,sans-serif}
+main,header>div{width:min(1100px,92%);margin:auto}
+header{background:radial-gradient(ellipse at top right,#235d59,transparent 70%),#0c3339;color:#fff9e8;padding:28px 0 24px}
+header>div,.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:"Songti SC",SimSun,serif}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:.08em}
+h2{font-size:23px}
+header p{letter-spacing:.23em;color:var(--gold);font-size:13px}
+a{color:var(--jade);text-underline-offset:4px}
+button,.action{font:inherit;font-weight:600;cursor:pointer;border:1px solid transparent;background:var(--jade);color:white;border-radius:8px;padding:8px 16px;text-decoration:none}
+.action{background:var(--gold);color:var(--ink)}
+.plain{background:none;color:var(--ink);border-color:#b5c7be}
+main{padding:26px 0 44px}
+.cards,.fields,.gallery{display:grid;gap:14px}
+.cards{grid-template-columns:repeat(4,1fr);margin:14px 0 12px}
+.cards div,section,details{border:1px solid var(--line);background:#fffef8;border-radius:14px;padding:20px}
+.cards div:first-child{color:white;background:#165954}
+.cards div:first-child small{color:#e1ebdd}
+strong{font-size:32px;font-weight:600;display:block;line-height:1.45;font-variant-numeric:tabular-nums}
+small,.muted{color:#516866;font-size:13px}
+section,details{margin-top:22px}
+nav{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;margin:16px 0}
+nav button{padding:8px 0;background:#f3f4ea;color:var(--ink);font-size:14px}
+nav .done{background:#d9ebe1}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 0 0 2px var(--gold)}
+.fields{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}
+label{font-size:14px;display:block}
+input,select,textarea{display:block;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #c2cfc7;border-radius:7px;padding:8px;margin:4px 0 0;width:100%;min-width:0}
+input,select{height:44px}
+textarea{resize:vertical}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+fieldset:disabled{opacity:.55}
+summary{cursor:pointer;font-weight:600}
+section details{padding:12px;background:#f4f6ef;margin:16px 0}
+summary~*{margin-top:10px}
+.gallery{grid-template-columns:repeat(5,1fr);text-align:center;font-size:14px}
+img{width:100%;display:block;border-radius:10px;margin:6px 0;aspect-ratio:499/1080}
+footer{padding-top:16px}
+button:hover,.action:hover{filter:brightness(.93)}
+[role=status]{color:var(--jade);font-size:13px}
+@media(max-width:780px){
+ .cards,.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ nav{grid-template-columns:repeat(5,1fr)}
+ .gallery{display:flex;overflow:auto;scroll-snap-type:x mandatory}
+ figure{flex:0 0 45%;scroll-snap-align:start}
+ section,details,.cards div{padding:12px}
+ .bar{gap:8px}
+ strong{font-size:26px}
+}
+@media(max-width:380px){.fields{grid-template-columns:1fr}.cards div{padding:9px}.cards{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div>
+  <div><p>嫦娥冲上月　／　第一轮</p><h1>首次试玩观察</h1></div>
+  <a class="action" href="#record">登记试玩 ↓</a>
+</div></header>
+<main>
+<div class="bar"><h2>真人试玩</h2><span id="count"></span></div>
+<div class="cards" aria-live="polite">
+ <div>至少两局有效<strong id="again">—</strong><small></small></div>
+ <div>首局通过首门<strong id="gate">—</strong><small></small></div>
+ <div>首败后 10 秒内重试<strong id="retry">—</strong><small></small></div>
+ <div>次日有效开飞<strong id="day">—</strong><small></small></div>
+</div>
+<p class="muted">每局至少一次有效点按才算有效局。首项包含启动失败。分母中有未知结果时显示已确认人数和待核数，先不计算百分比。</p>
+<section id="record">
+  <div class="bar"><h2 id="who">记录 P01</h2><span role="status" id="saved"></span><button type="button" id="export">导出记录 ↓</button></div>
+  <p class="muted">征得同意后再观察，每人 3～5 分钟，首分钟不提示。仅记录匿名编号，不填姓名、账号或联系方式。</p>
+  <nav aria-label="选择匿名编号"></nav>
+  <form autocomplete="off">
+    <div class="fields">
+      <label>试玩状态<select name="state"><option value="">尚未登记</option><option value="play">已开局</option><option value="home">进入首页后未开局</option><option value="blocked">启动失败</option></select></label>
+      <label>设备与平台<input name="device" maxlength="48" placeholder="如 安卓 · 微信"></label>
+      <label>打开到首页（秒）<input name="seconds" type="number" min="0" step="any" placeholder="现场计时"></label>
+    </div>
+    <fieldset id="play">
+      <div class="fields">
+        <label>首局有效点按<select name="tap"></select></label>
+        <label>首局通过首门<select name="gate"></select></label>
+        <label>首次会话至少两局有效<select name="again"></select></label>
+        <label>见到首败面板<select name="fail"></select></label>
+        <label>10 秒内免费重试<select name="retry"></select></label>
+        <label>首次会话有通关<select name="clear"></select></label>
+      </div>
+    </fieldset>
+    <div class="fields">
+      <label>次日有效开飞<select name="day"></select></label>
+      <label>试玩日期<input type="date" name="date"></label>
+      <label>版本与网络<input name="build" maxlength="64" placeholder="如 本地 Web · Wi-Fi"></label>
+    </div>
+    <label>观察笔记<textarea name="note" rows="2" maxlength="1200" placeholder="首败原因、已过门数、重试秒数、退出位置、原话或介入情况"></textarea></label>
+  </form>
+  <details>
+    <summary>从单次试玩的游戏统计预填</summary>
+    <p class="muted">仅限独立新档，试玩结束后粘贴 summary 或完整快照。只读取首次启动的结果，不写入设备、现场计时、笔记和次日数据。请人工核实启动失败及未开局的情况。</p>
+    <textarea aria-label="单人统计 JSON" id="raw" rows="3" placeholder="粘贴 JSON 文本"></textarea>
+    <button id="apply">预填当前编号</button>
+    <span id="message" role="status"></span>
+  </details>
+  <div class="bar"><button id="reset" class="plain">清除当前一人</button><button id="next">下一位 →</button></div>
+</section>
+<details open>
+ <summary>游戏实录与自动验收</summary>
+ <div class="gallery">
+   <figure><a href="screens/home.webp"><img src="screens/home.webp" alt="嫦娥与玉兔首页"></a>一键起飞</figure>
+   <figure><a href="screens/pass-combo.webp"><img src="screens/pass-combo.webp" alt="完美过门反馈"></a>连续完美</figure>
+   <figure><a href="screens/chapter-2-level-2-challenge.webp"><img src="screens/chapter-2-level-2-challenge.webp" alt="第二章第二关风场"></a>逆风预判</figure>
+   <figure><a href="screens/first-failure.webp"><img src="screens/first-failure.webp" alt="失败后的重试界面"></a>免费重试</figure>
+   <figure><a href="screens/challenge-three-star-result.webp"><img src="screens/challenge-three-star-result.webp" alt="全收集通关结算"></a>三星通关</figure>
+ </div>
+ <p>逻辑测试 39 项通过 · <a href="browser/checks.json">画布检查 103 项通过</a> · <a href="browser-report.json">浏览器验收 42 项通过</a> · <a href="storybook-report.json">首章回放</a> · <a href="wechat-build-report.json">微信包体检查</a></p>
+ <p class="muted">48 关自动回放获得 144 星。Chrome 限速模拟冷启动中位数 19.07 秒，热启动 2.55 秒。微信真机及真实激励视频待测。自动验收数据不计入真人试玩。</p>
+</details>
+<footer class="muted">仅保存在当前浏览器本页。每轮结束请导出 JSON 备份。<a href="README.md">观察方法与字段说明</a>　<a href="../commercial-review/index.html">查看商业化分析</a></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const form = document.querySelector('form'), fields = form.elements;
+const key = 'moon-observer-v1', ids = Array.from({length:15}, (_,i) => 'P'+String(i+1).padStart(2,'0'));
+const playFields = ['tap','gate','again','fail','retry','clear'];
+for(const name of [...playFields,'day']){
+  const select = fields.namedItem(name);
+  select.add(new Option(name==='day'?'未完整观察':'未知',''));
+  select.add(new Option('是','yes'));
+  select.add(new Option('否','no'));
+}
+const inputs = [...form.querySelectorAll('input,textarea,select')];
+let current=0, records={}, persistent=true;
+try{
+  const data=JSON.parse(localStorage.getItem(key)||'{}');
+  for(const id of ids){
+    if(!data[id] || typeof data[id]!=='object') continue;
+    const row={};
+    for(const input of inputs){
+      const v=data[id][input.name];
+      if(typeof v==='string' && (input.tagName!=='SELECT'||[...input.options].some(o=>o.value===v))) row[input.name]=v;
+    }
+    records[id]=row;
+  }
+}catch{persistent=false}
+function hint(){
+  $('saved').textContent=persistent?'保存在本机 · 请及时导出':'本地存储不可用 · 关闭前请导出';
+}
+function ratio(name,rows,unit){
+  const n=rows.length, yes=rows.filter(r=>r[name]==='yes').length, pending=rows.filter(r=>!r[name]).length;
+  $(name).textContent=n && !pending ? Math.round(100*yes/n)+'%' : '—';
+  $(name).nextElementSibling.textContent=yes+' / '+n+' '+unit+(pending?' · '+pending+' 待核':'');
+}
+function refresh(){
+  const rows=Object.values(records).filter(r=>r.state);
+  const played=rows.filter(r=>r.state==='play');
+  $('count').textContent=rows.length+' 人已登记 · 计划 10～15 人';
+  ratio('again',rows.map(r=>r.state==='play'?r:{again:'no'}),'尝试');
+  ratio('gate',played,'开局');
+  ratio('retry',played.filter(r=>r.fail==='yes'),'首败');
+  ratio('day',rows.filter(r=>r.day),'完整观察');
+  ids.forEach((id,i)=>{
+    const button=$(id);
+    button.classList.toggle('done',!!records[id]?.state);
+    button.setAttribute('aria-pressed',String(i===current));
+    button.title=records[id]?.state?'已登记':'待登记';
+  });
+  $('play').disabled=fields.state.value!=='play';
+  fields.retry.disabled=fields.fail.value!=='yes';
+  fields.seconds.disabled=fields.state.value==='blocked';
+  $('next').disabled=current===ids.length-1;
+  hint();
+}
+function choose(i){
+  current=i;
+  $('who').textContent='记录 '+ids[i];
+  const row=records[ids[i]]||{};
+  for(const input of inputs) input.value=row[input.name]||'';
+  $('raw').value=''; $('message').textContent='';
+  refresh();
+}
+function persist(){
+  if(persistent) try{localStorage.setItem(key,JSON.stringify(records))}catch{persistent=false}
+  refresh();
+}
+function save(){
+  if(fields.state.value!=='play') for(const name of playFields) fields.namedItem(name).value='';
+  if(fields.fail.value!=='yes') fields.retry.value='';
+  if(fields.state.value==='blocked') fields.seconds.value='';
+  const row=Object.fromEntries(inputs.map(input=>[input.name,input.value]));
+  if(Object.values(row).some(Boolean)) records[ids[current]]=row;
+  else delete records[ids[current]];
+  persist();
+}
+ids.forEach((id,i)=>{
+  const button=document.createElement('button');
+  button.textContent=button.id=id;
+  button.onclick=()=>choose(i);
+  document.querySelector('nav').append(button);
+});
+form.oninput=save;
+form.onsubmit=e=>e.preventDefault();
+$('next').onclick=()=>{if(current+1<ids.length) choose(current+1)};
+$('reset').onclick=()=>{
+  if(!confirm('清除 '+ids[current]+' 的观察记录？')) return;
+  delete records[ids[current]];
+  choose(current);
+  persist();
+};
+$('apply').onclick=()=>{
+  try{
+    const data=JSON.parse($('raw').value);
+    const s=data.summary||data;
+    const boolKeys=['firstRunTap','firstRunGate','secondRunActive','firstFail','retryWithin10s'];
+    if(s.launches!==1 || s.nextDayReturn===true || boolKeys.some(k=>typeof s[k]!=='boolean') ||
+      ['runs','homeReady','clears'].some(k=>!Number.isSafeInteger(s[k])||s[k]<0) ||
+      (s.runs>0&&!s.homeReady) || s.clears>s.runs) throw Error();
+    if(records[ids[current]]?.state&&!confirm('替换 '+ids[current]+' 已登记的首次试玩结果？')) return;
+    fields.state.value=s.runs?'play':s.homeReady?'home':'blocked';
+    const results=[s.firstRunTap,s.firstRunGate,s.secondRunActive,s.firstFail,s.retryWithin10s,s.clears>0];
+    playFields.forEach((name,i)=>fields.namedItem(name).value=results[i]?'yes':'no');
+    save();
+    $('raw').value='';
+    $('message').textContent='已预填 '+ids[current]+'，请核对。';
+  }catch{$('message').textContent='请粘贴独立新档首次启动、未跨日的有效统计 JSON。'}
+};
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,records},null,2)],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=url;a.download='moon-playtest-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+choose(0);
+</script>
+</body>
+</html>

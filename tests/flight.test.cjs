@@ -155,3 +155,112 @@ test('new endless silhouettes collide with solid art and leave transparent corne
     }
   }
 });
+
+test('recorded level inputs produce the same ratings, combos and total points at every frame rate', () => {
+  const level = require('../assets/scripts/LevelCatalog.ts').getLevel('chapter-1-level-1');
+  const taps = new Set(require('./fixtures/chapter-one-replays.json').replays[0].taps);
+  for (const fps of [30, 60, 120]) {
+    const ratings = [];
+    const game = new Flight((event, score) => {
+      if (event === 'score') ratings.push([score, game.lastPass, game.combo]);
+    });
+    game.startLevel(level);
+    for (let t = 0; t < 2400 && game.state === 'playing'; t += 120 / fps) {
+      if (taps.has(t)) game.flap();
+      game.advance(1 / fps);
+    }
+    assert.ok(game.completed);
+    assert.deepEqual(ratings, [
+      [1, 'perfect', 1], [2, 'normal', 0], [3, 'perfect', 1], [4, 'perfect', 2],
+      [5, 'perfect', 3], [6, 'graze', 0], [7, 'perfect', 1], [8, 'normal', 0],
+    ]);
+    assert.deepEqual([game.score, game.perfectCount, game.grazeCount, game.bestCombo], [8, 5, 1, 3]);
+    game.startLevel(level);
+    assert.deepEqual([game.lastPass, game.combo, game.bestCombo, game.perfectCount, game.grazeCount], ['normal', 0, 0, 0, 0]);
+    assert.equal(game.pairs[0].pass, 'normal');
+  }
+});
+
+test('an actual near miss requires safe exit, and a later collision cancels the pending award', () => {
+  const game = new Flight();
+  game.start(12);
+  const pair = game.pairs[0];
+  pair.x = PLAYER_X + 1;
+  game.pendingFlap = false;
+  game.y = pair.lower - RADIUS - 5;
+  game.tick();
+  assert.equal(game.state, 'playing');
+  assert.equal(pair.pass, 'graze');
+  assert.equal(game.grazeCount, 0);
+  assert.equal(game.score, 0);
+  game.y = pair.lower - RADIUS + 2;
+  game.tick();
+  assert.equal(game.state, 'dying');
+  assert.equal(game.score, 0);
+  assert.equal(game.grazeCount, 0);
+});
+
+test('the graze test follows the cut-out in the jade arch and ignores ghost hazards', () => {
+  const pair = {
+    x: PLAYER_X, ground: 'pillar', sky: 'cloud', skyY: 100, groundY: 400,
+    groundWidth: 160, skyWidth: 120, illustrated: true, solid: true,
+  };
+  const y = pair.groundY + pair.groundWidth * STORYBOOK_SHAPES[4].aspect * 0.3;
+  assert.equal(obstacleHits(pair, y, HEIGHT, RADIUS + 10), false);
+  pair.x += 160 * 0.4;
+  assert.equal(obstacleHits(pair, y), true);
+  pair.solid = false;
+  assert.equal(obstacleHits(pair, y, HEIGHT, RADIUS + 10), false);
+});
+
+test('pause freezes a pending perfect, death breaks the streak, and protected flight awards only points', () => {
+  const game = new Flight();
+  game.start(35);
+  const pair = game.pairs[0];
+  pair.x = PLAYER_X + 1;
+  game.pendingFlap = false;
+  game.y = pair.center;
+  game.tick();
+  assert.equal(pair.pass, 'perfect');
+  assert.equal(game.score, 0);
+  game.pause();
+  game.resume();
+  for (let i = 0; i < 360; i++) game.tick();
+  assert.equal(pair.pass, 'perfect');
+  assert.equal(game.combo, 0);
+  pair.x = PLAYER_X - 110;
+  game.tick();
+  assert.deepEqual([game.score, game.combo, game.bestCombo], [1, 1, 1]);
+  game.y = HEIGHT;
+  game.tick();
+  assert.equal(game.combo, 0);
+  for (let i = 0; i < 52; i++) game.tick();
+  assert.ok(game.revive());
+  assert.deepEqual([game.score, game.combo, game.bestCombo, game.perfectCount], [1, 0, 1, 1]);
+  for (let i = 0; i < 240; i++) game.tick();
+  const next = game.pairs.find(p => !p.scored);
+  next.x = PLAYER_X + 1;
+  game.y = next.center;
+  game.tick();
+  assert.equal(next.pass, 'protected');
+  game.invincibleTime = 0;
+  next.x = PLAYER_X - 110;
+  game.tick();
+  assert.deepEqual([game.score, game.lastPass, game.combo, game.perfectCount, game.grazeCount], [2, 'normal', 0, 1, 0]);
+});
+
+test('a level revive rolls back post-checkpoint ratings so replayed gates do not count twice', () => {
+  const level = require('../assets/scripts/LevelCatalog.ts').getLevel('chapter-1-level-1');
+  const taps = new Set(require('./fixtures/chapter-one-replays.json').replays[0].taps);
+  const game = new Flight();
+  game.startLevel(level);
+  for (let t = 0; t < 2160 && game.score < 7; t++) {
+    if (taps.has(t)) game.flap();
+    game.tick();
+  }
+  assert.deepEqual([game.score, game.perfectCount, game.grazeCount, game.combo], [7, 5, 1, 1]);
+  game.y = HEIGHT;
+  for (let i = 0; i < 53; i++) game.tick();
+  assert.ok(game.revive());
+  assert.deepEqual([game.score, game.perfectCount, game.grazeCount, game.combo], [6, 4, 1, 0]);
+});

@@ -3,7 +3,7 @@
   "columns": 8,
   "rows": 6,
   "source": "existing gameplay scene, hazards and chapter emblems",
-  "atlas_bytes": 985004,
+  "atlas_bytes": 1103561,
   "encoding": "256-color palette RGB with original 8-bit alpha",
   "entries": [
     {
@@ -16,8 +16,9 @@
       ],
       "motif": "hazard-1",
       "behavior": "static",
-      "course_sha256": "7c706e45760b894efa87bdd32677e1f553d8b4186147945eee867f75a94f2688",
-      "pixels_sha256": "99903dfefc2fe9cf743e9ecd2b1f30d83f4b87d418f7de4474d06135c530acdb"
+      "course_sha256": "5eb6932747f922e029291da3b68ea9ae6da2515878b5ac6d12d21a0aee249e0c",
+      "pickups_sha256": "e0a6ca3e029a22b3e7a8758576f449c74dc9be0048028b0b1b7f45b384921561",
+      "pixels_sha256": "af8461bb322285ea3edb331aafede7292c3d67881503780c59843c42dbb6e4fe"
     },
     {
       "id": "chapter-1-level-2",
@@ -29,8 +30,9 @@
       ],
       "motif": "hazard-6",
       "behavior": "cloud-current",
-      "course_sha256": "407d4b453787eb99b688826c4d27dd06d2bbdb8476c1c780f77aa8a2e6432da3",
-      "pixels_sha256": "fc8165df099afc0222b478c67bf3e2f131f6c9327550ca75a6c47565e3ba7900"
+      "course_sha256": "fab948b2c3309cd7dcd793df63b965b8ec9dcc699391cec2e25d9eefc03409f7",
+      "pickups_sha256": "b00c0cd205eb6b3c609cf40521d939e269d1c6521ca55e868edcb6b47cddb6e8",
+      "pixels_sha256": "37938777c02aad23580c94e0bc8fc54520a92c7387b681a08dff94252f16b367"
     },
     {
       "id": "chapter-1-level-3",
@@ -42,8 +44,9 @@
       ],
       "motif": "hazard-2",
       "behavior": "petal-drift",
-      "course_sha256": "1c10d6ebbec98b1b3e93c7a32499ed7a7d315d9a4b62afe2c2336e2ca1ca3f82",
-      "pixels_sha256": "ccff87b53d9c826f5b56a8132aa10bf0c51b7054c587136ee3f1cd98d280bd1c"
+      "course_sha256": "b48b27d0988972610987306b840f7691fd75ff3bf155e6c853040c2dbdd56c70",
+      "pickups_sha256": "6895d37b7ab0dbdcf00f651df5dbd14a6aa78263b7051c669e2ed96922857d30",
+      "pixels_sha256": "7402300c09848abb5b88d3d54cd69dd99d4e4383e12356c1939b05e0f2c2dc40"
     },
     {
       "id": "chapter-1-level-4",
@@ -55,8 +58,9 @@
       ],
       "motif": "hazard-3",
       "behavior": "silk-rhythm",
-      "course_sha256": "7549fa89db68d79a3f8479bcea3165f8199fe4e9469f57e8baa1c561316f7ecb",
-      "pixels_sha256": "38e3f45f61622604b91669b3c3e6a2338daa17d24fe0141da77a93c6b4187656"
+      "course_sha256": "ee80d4ba68a33a95baf5cfca9998bdf2ee77052100e658a7546a9a0c54349058",
+      "pickups_sha256": "91c1a699e012bfa2c24f079c74617c4346ec61573c9e03518e3b31dbabf099f6",
+      "pixels_sha256": "668cc9eb906ce46ad97f710039106728ff44fc012f05b15bcf892001cc9d8430"
     },
     {
       "id": "chapter-1-level-5",
@@ -68,8 +72,9 @@
       ],
       "motif": "chapter-5",
       "behavior": "rabbit-guide",
-      "course_sha256": "9e82d3f8fb4c35f83d316165d9324c146eb8060ab761fbc019e2965e3b662de4",
-      "pixels_sha256": "ab5b4d456bdf676ec9e606b8dae456ad5aeb14fd22e3f0d2b69e6f8f26cba5d9"
+      "course_sha256": "b5fa98a84b021a7cd24aaa0e64c94332c1c652039e58ebdec53a666cde5ca367",
+      "pickups_sha256": "55c5ad3e829381fadc32c875c815be153bdc9191560b4a400b42d5b06f492157",
+      "pixels_sha256": "583594281d389ca1b09770480749802edf4953456bc1878e209ee08b7bad6b9b"
     },
     {
       "id": "chapter-1-level-6",
@@ -81,8 +86,9 @@
       ],
       "motif": "hazard-5",
       "behavior": "jade-shift",
-      "course_sha256": "e75827470786ccb8f51b104b06b0ab3ff4082173173c31269d74c70bce1e32ee",
-      "pixels_sha256": "18ea73a3300e081275272ed2edd0bd23cd7d9b236b527e8e34106efa64135ed4"
+      "course_sha256": "5ed79f3beecb31dd050eea0f80d8428bb9c2935ad7fe1e4e9b0f7f38ea588a79",
+      "pickups_sha256": "0e70cf5f0a0b064167162caa3ccd665cba3c5c8e7773954e57c19e3dd1e1587f",
+      "pixels_sha256": "cb3c93a0f236072bcd7a998437b2a718f2711da61fdaf953aab15c40d67a2394"
     },
     {
       "id": "chapter-1-level-7",
@@ -94,8 +100,9 @@
       ],
       "motif": "chapter-6",
       "behavior": "moon-tide",
-      "course_sha256": "851a2fa54579bb2bc5169bc8034a1222c442c74af26bda5f1dd2ed1ec8530b27",
-      "pixels_sha256": "d803e02bb41c797601d647bb52e0af2084df9369dbd211dc4fb2fa691f552e69"
+      "course_sha256": "2246103e2f42a658533dd469a75fe8907f580c05648c24b75dfab0ce7bae45e7",
+      "pickups_sha256": "e97093a32e32d46e887492a57dbbe6a5b5b61cb53589f2e0abe30ba96644ac37",
+      "pixels_sha256": "6b2825ade30c313e5314669d3c6c0cae1863321ee7f482c4bc0edb6465c1dec1"
     },
     {
       "id": "chapter-1-level-8",
@@ -106,9 +113,10 @@
         128
       ],
       "motif": "chapter-1",
-      "behavior": "cloud-current",
-      "course_sha256": "716ea324cabb1ed2bd9b4487f1bdd7bb63e8ab7c9fbedb88a3b3f1235dc90f19",
-      "pixels_sha256": "a01168a0f65cafadd87224553c41c06210743e24a4cbd474c5861abad376aa1d"
+      "behavior": "silk-rhythm",
+      "course_sha256": "e9ccd452bcb50b660c519b30936d6fb4c3d92de66ed6fe1d6af9182eefa15782",
+      "pickups_sha256": "d63b519a7ed39cab6bf0ced0c49a28cca860565c59ea5cbf2147be0b20db7c76",
+      "pixels_sha256": "3161c1f592b7a13466c1db898d7ba2b91d0f4ecfddee05512aec316521dd8eca"
     },
     {
       "id": "chapter-2-level-1",
@@ -118,10 +126,11 @@
         128,
         128
       ],
-      "motif": "chapter-2",
+      "motif": "hazard-6",
       "behavior": "cloud-current",
-      "course_sha256": "17e021e90f4851c94e5192e14410e1dabf07d95d9907d055f709b57c25092498",
-      "pixels_sha256": "937f992201bdac9089246734cc7c062218eebd23183100da2601cd75e116762f"
+      "course_sha256": "e256fc687e4003defb32fc00e1ae13e8fb1d3806b09f70a574cf69ace57dc68d",
+      "pickups_sha256": "765f4a8c0516c55f8dd82f3a8142a26fc5fb7e40ef9931cdf3109eeb446902fd",
+      "pixels_sha256": "b6da8fb7afba35f1902cd94e17f5e073bf5bffd5242ed552cd9004d5de9b9528"
     },
     {
       "id": "chapter-2-level-2",
@@ -131,10 +140,11 @@
         128,
         128
       ],
-      "motif": "chapter-2",
+      "motif": "hazard-4",
       "behavior": "cloud-current",
-      "course_sha256": "1781b9cb8be3e745d38a3b60bdab382b933e138044dcf63825b81c72135834f8",
-      "pixels_sha256": "ca7bbf9cfa478d716f2f533931bf50c4b7e5b640bc67337b5961bceaceaf4f7b"
+      "course_sha256": "d897837ffedab948b901772ae4b8505ab1caef23863f4b1bdcfb0b465f86811d",
+      "pickups_sha256": "9cfba40034fed0b81e8b42b69a325288bf9f163f9ec85246036c46b22d84c182",
+      "pixels_sha256": "f66f95d961f6b2a7bca24e50e999ab6734fc57f94ddf956131f282f37a45005e"
     },
     {
       "id": "chapter-2-level-3",
@@ -144,10 +154,11 @@
         128,
         128
       ],
-      "motif": "chapter-2",
+      "motif": "hazard-2",
       "behavior": "cloud-current",
-      "course_sha256": "95a14ba805babc700475b3641f0a22644db4d49adda9e24bd50b628523299f19",
-      "pixels_sha256": "7f8b2849c290651a2b45b34a899f0525f95aabc9bc5c1913045e6f300c40faec"
+      "course_sha256": "22efa506b6e17512b993af46c434d857d375dcf297dba60c58e1463e4e85b8e7",
+      "pickups_sha256": "5ee1a158f9be280ca5f5e1e0596243fd9d4ef93b11d17911b83ff3a08473bbe3",
+      "pixels_sha256": "621d0e35516134bb9c8761dc5e39b48495a7f6678424b72b3564b4880258ca49"
     },
     {
       "id": "chapter-2-level-4",
@@ -159,8 +170,9 @@
       ],
       "motif": "chapter-2",
       "behavior": "cloud-current",
-      "course_sha256": "59f456448c2d347b43b08d4ccb3ee0e0a482ddfbccd56804f0882f1ee3848bea",
-      "pixels_sha256": "1a9d268ab560f7bbab109e915cc8c2587123c3dbb6910fdfe65955e47c62a1b2"
+      "course_sha256": "cf7c9fee0d25bb4cd7af560edd916632a55a439de1607f556abc5ed96fd31561",
+      "pickups_sha256": "7788587646128dd12836cfe189060de07eefaa7b755205d3f6bccb9b462ba208",
+      "pixels_sha256": "c870f3e84522cfe15cf1671c32377a9d15a92b9f692cbaf09ee40b1fe5e1f6b4"
     },
     {
       "id": "chapter-2-level-5",
@@ -172,8 +184,9 @@
       ],
       "motif": "chapter-2",
       "behavior": "cloud-current",
-      "course_sha256": "902e509739c988d2afc97550e18524b2e9c8333f0e64e5b390127a388264a533",
-      "pixels_sha256": "1cdd03336a2c67a36b9d284adecb2b7d2de298fb53d134155aeab08bbcc8c1e2"
+      "course_sha256": "12ff2b24bc94a858c5b5ac11afbb8ffb7e162889ddd845331236f42ec55e15f8",
+      "pickups_sha256": "35c38b0c85bdbc0d9618251d4b76df1a8320f08bb0fba6da66915ce2533e7a4b",
+      "pixels_sha256": "340661f7582bb2e71c985b394662f868a5f8a730e660dc72af6dfecaebaf695c"
     },
     {
       "id": "chapter-2-level-6",
@@ -183,10 +196,11 @@
         128,
         128
       ],
-      "motif": "chapter-2",
+      "motif": "hazard-2",
       "behavior": "cloud-current",
-      "course_sha256": "1f2ec8628f4f88a0d55adfadb9d529c5cf4b6817bcb3747815441fe1c3370eb9",
-      "pixels_sha256": "6ef0a00ef83dd44e281961fc40ad3b2e710857790e5e27fe6d3c3969ab0edc17"
+      "course_sha256": "3e2da105ee2db3ee38c3fd6997755fd26361ee2e94496f66dbf4244ede7db4f4",
+      "pickups_sha256": "7d00751e409eec192a831aa747cebc0410e0c3c94110dc8b819f640618132f26",
+      "pixels_sha256": "6f1ca80dde0f7ef9e70fa955e1114898637d4b2fe37cfebd2349c17b3e80b3aa"
     },
     {
       "id": "chapter-2-level-7",
@@ -198,8 +212,9 @@
       ],
       "motif": "chapter-2",
       "behavior": "cloud-current",
-      "course_sha256": "b05b1eb43bf06b356f4dfe6fc4676575486ac32675fc60c3408542e60e42fda7",
-      "pixels_sha256": "dbf5e02a7e1ff19a95ea68a230b3942e6f6ec61b148354de160de04adc649852"
+      "course_sha256": "50ebc4a3e0c3bd76f7d43556c65ed00f0ea2c736f813d6228ae79748c95bd496",
+      "pickups_sha256": "5d966f8db9200f2f16c149192d4f9163b72fd604053a5a8119d89b6eca977e0d",
+      "pixels_sha256": "dc9594dbc351e4983467c70ada3450cba7f6d8d4bda60674f65b6b1fbb242a28"
     },
     {
       "id": "chapter-2-level-8",
@@ -211,8 +226,9 @@
       ],
       "motif": "chapter-2",
       "behavior": "cloud-current",
-      "course_sha256": "9fde1af64b9cea3d76790dd9fc7ac6b1fe11bcb0c591f872e5e17a78668f1521",
-      "pixels_sha256": "77f751b925081148e9992d5f7a096949cb131c10f005de50fe7e385ce5291cdf"
+      "course_sha256": "b38a1c91ab20ed7ef4d1972af0b1047ed093084fa7428bbc9ff030211dd0b306",
+      "pickups_sha256": "f188116544e7be45a3fbcc916a65d8189797ddb3561e5c08fa7b74176bb0407e",
+      "pixels_sha256": "dadbd7860497c53f6945e88b5b66ed3cacd9eddd42616d706bbad18b15f9d032"
     },
     {
       "id": "chapter-3-level-1",
@@ -224,8 +240,9 @@
       ],
       "motif": "chapter-3",
       "behavior": "frost-pulse",
-      "course_sha256": "1b43e90ae4752b277ea6a2435e491b875c58d18a97cea813299b8f602beb77a0",
-      "pixels_sha256": "034c39908aba16497927c94bf28c29218a5fcf9b0731df2aec84ef93bc50a54b"
+      "course_sha256": "1a8d0fd7828476b3be1315050317d350969bae69f35004c03341f22bb1397cf4",
+      "pickups_sha256": "2d75420bc8ecc552cba0c1e3699d3fa114b20cb5682a0e4c4b17696fb0a54f40",
+      "pixels_sha256": "4ba0a09c863fa03abf36cfa2ca020d2ae2e8192066e936db30ce3bee280fc2f1"
     },
     {
       "id": "chapter-3-level-2",
@@ -237,8 +254,9 @@
       ],
       "motif": "chapter-3",
       "behavior": "frost-pulse",
-      "course_sha256": "22398cd83642d0f1b365c1a5e545d7f6dac0a4415c9605562998f2b946add0fd",
-      "pixels_sha256": "53d9d3b1dd0457fd787dbda93e80dc48cf659b589dfec3fc0c0a4b79ba6b9f6c"
+      "course_sha256": "d5313b8fe3f794d3f5e07303b84c31dbffb1cf0a02c3575eb36f145448d0c17b",
+      "pickups_sha256": "e83ae0588c15a92b8eb8dcd51303aba7f1f2039d8f0da1b44c0600da4f583efd",
+      "pixels_sha256": "6818618a4ac6b7fa4a1f1d1399b78a305e8f88e1d8220a2735ed7ae9cf9a2394"
     },
     {
       "id": "chapter-3-level-3",
@@ -248,10 +266,11 @@
         128,
         128
       ],
-      "motif": "chapter-3",
+      "motif": "hazard-4",
       "behavior": "frost-pulse",
-      "course_sha256": "8fce6c5a4ebf94d03304cdbd0dc93a596fdbd834ed256ad6cc466417dd151b8d",
-      "pixels_sha256": "f64df667054da9e815adf3ed6fe9803c10e001aa6ecef45f9f696452a4df4a58"
+      "course_sha256": "81a0f6a4f8040f652aca49b48c2713499d88c5fa65f7678105931b013ca84b09",
+      "pickups_sha256": "5c8e9221bd3fb044123a0ed2c4f0fc171d89267d476b03d319f2d8d312db0b02",
+      "pixels_sha256": "3136cc04b4f64b3f9408a859877f9efab983d5c39bb213a20405cb7e208143dd"
     },
     {
       "id": "chapter-3-level-4",
@@ -263,8 +282,9 @@
       ],
       "motif": "chapter-3",
       "behavior": "frost-pulse",
-      "course_sha256": "4acf036f77df36df0a69c1e1e1240325b3ab4b3c9f55ceea2ec9cac36effcd1a",
-      "pixels_sha256": "e2b02db64dbab0f48b7198def784ad9a824b13a7660333c4904cee0960a36781"
+      "course_sha256": "bdadf6d6cef7404ab0bef0cbfd8a153aff2af5c117a65d8e1d2978005eb9959d",
+      "pickups_sha256": "3697c4e46b72f2d2ccea9cc24e51ed1e88994872f3e148d6e23615e700ac6c56",
+      "pixels_sha256": "9777585df2f640e8014c8caf610e3063dc730f42c8aaaf61b2e0ccd0c22a9841"
     },
     {
       "id": "chapter-3-level-5",
@@ -275,9 +295,10 @@
         128
       ],
       "motif": "chapter-3",
-      "behavior": "frost-pulse",
-      "course_sha256": "d629de414f183cad775f419bb2413f63c546323a56b2e8ee471890cf42a8bef2",
-      "pixels_sha256": "18c25f8dc02c67e0174f568e5571ac8b97f1392a1f70a1abf7f36514dac32d64"
+      "behavior": "jade-shift",
+      "course_sha256": "3408c02b686cb05bcc3ca7e753b6413423e86cbc635f80ac7b01ccd590af9557",
+      "pickups_sha256": "58781f2d0c056e9ee4acb63d82423c4112ff9d34b269137e9614f03c74ff5d46",
+      "pixels_sha256": "35216ed869d0efe684c728b56a9b87cfd34ce48384f2b83c976422d7343066b5"
     },
     {
       "id": "chapter-3-level-6",
@@ -287,10 +308,11 @@
         128,
         128
       ],
-      "motif": "chapter-3",
+      "motif": "hazard-3",
       "behavior": "frost-pulse",
-      "course_sha256": "c4f3471b374401e36b90f4e5e822fedf0d3a89506487707cb5018e73d440798e",
-      "pixels_sha256": "e90c53b050b5913640187d0cc68ddfdb99d55dfd05c50d64713e8d5bede45214"
+      "course_sha256": "b65c08d23bd6adbd9af92a77018d1749a4a8df77b01b9f0585ed6618f8e858b8",
+      "pickups_sha256": "ad89c369e85b770c8a31db5040c5608ded1dc37e913b0bd2b24d6a499cfc31b4",
+      "pixels_sha256": "06ec085f05758887cba5d801329b4eeab40eb2f712a3fd7d2c9f1dbb75485ab4"
     },
     {
       "id": "chapter-3-level-7",
@@ -302,8 +324,9 @@
       ],
       "motif": "chapter-3",
       "behavior": "frost-pulse",
-      "course_sha256": "adfd53b781f4abd60d73ce9d706dc0baf7c4cb3c937a6cae5b7da5b49e31150b",
-      "pixels_sha256": "0aa9099db4c16141ad90db93ac900860b4ba347f1cbc4fd874dc8031c89ecba6"
+      "course_sha256": "567b7ca3cf6470bd7adac9ca61ac8fdc27c975916d5dabad51069288aef4a92f",
+      "pickups_sha256": "8a2285787a5de4e646242b086393161609b47d0dda1c4fcd752354fc1b5306d4",
+      "pixels_sha256": "8c51da40e95a4ffaa8907475620eca423c9441ab96f671b752970a64ce380e2f"
     },
     {
       "id": "chapter-3-level-8",
@@ -314,9 +337,10 @@
         128
       ],
       "motif": "chapter-3",
-      "behavior": "frost-pulse",
-      "course_sha256": "4a8659c8e5503b49e1a4fc2840d2a763e6fa53add72e66f4c1c49ce971a97811",
-      "pixels_sha256": "a8ef1b55fde29e00162439b6869fa3e50895ad86708906403a0743e37ccb6d40"
+      "behavior": "jade-shift",
+      "course_sha256": "c4a2243f03084bda66af073772622bde35d3e09d9280f5b624ebd0b656833740",
+      "pickups_sha256": "2d10bd40805548d84c75518274f6b3b0ad1cf6b63f1bda0cfcdb0109eab5ec57",
+      "pixels_sha256": "9ceaf07c36b5be59fa08e3e366b76ae952ead7c8cecf86ae41cdd699f8561e2d"
     },
     {
       "id": "chapter-4-level-1",
@@ -328,8 +352,9 @@
       ],
       "motif": "chapter-4",
       "behavior": "star-bridge",
-      "course_sha256": "619c53b44f1079434a66c61d01e61cb8791ed0a13d8770eaed0f0ca65351f431",
-      "pixels_sha256": "8c1903e9016a75613e50bd36940b27664a5d3f7ae3eb73fe60837b70dabe0c94"
+      "course_sha256": "cc6b1acf6b70fa062d346e7bbab8eb0b763d40815b5eb3ef34f94b082c184d77",
+      "pickups_sha256": "724d8a6537903563ac2b8cf1b4db482169ff5a6c3c24d089a493bd94563c0d5f",
+      "pixels_sha256": "c27dc6b38e88b739aa6b1bd26137c8e35e855b070e59a768617f7fadb8c929a2"
     },
     {
       "id": "chapter-4-level-2",
@@ -341,8 +366,9 @@
       ],
       "motif": "chapter-4",
       "behavior": "star-bridge",
-      "course_sha256": "6d1663df3a01bae745eef535ad8106d15bbcd365242aa5d9eb7c82cd7266acc8",
-      "pixels_sha256": "5314d05478308b9cc53c7928106e2572af88663b3f19fdb3c251e23134763bd6"
+      "course_sha256": "ff55ee1f1179322b729678dae44042fa5f66e751022d68426c7d3c17796ed6cb",
+      "pickups_sha256": "24d540d2c82313f5848546a5db7e150009b387e7f0ffac3649d33a62ad21a542",
+      "pixels_sha256": "860e4c76a00634ffaf52515878cb37465076392ce473f35af1bfb1cc003abf07"
     },
     {
       "id": "chapter-4-level-3",
@@ -352,10 +378,11 @@
         128,
         128
       ],
-      "motif": "chapter-4",
+      "motif": "hazard-3",
       "behavior": "star-bridge",
-      "course_sha256": "eb6f531b5eb5755783cbc5c68ea8c695228b0940646f6bd3755f0c03a1187993",
-      "pixels_sha256": "7731e9f9627f0eaddd9acf8c2044c828b668df308c3c0e64d44977e2f682393f"
+      "course_sha256": "c82ebb38235f1a84c7475913888695c491fa7ccdac3eac98c85ffb57f8b65c82",
+      "pickups_sha256": "91df6f679d3380556751e53718acd94c78b90909384d2a940e6387f382539290",
+      "pixels_sha256": "87f7c79942b256b9da33cd78e33af981cfb7ebed80e5a4b65d364f2c80c370ea"
     },
     {
       "id": "chapter-4-level-4",
@@ -367,8 +394,9 @@
       ],
       "motif": "chapter-4",
       "behavior": "star-bridge",
-      "course_sha256": "7a22d5f8aba0c30d7e87c7e9cd57eb837613db7c5a416f8577085f1a67a5c019",
-      "pixels_sha256": "de12f1f860b6904d9f62486cba291ad15347381c330289c81c9be5027dcb2451"
+      "course_sha256": "02ddb7f2aa21ab73819fb533ee186796a9ea457e7fcca698505e80a79eb71613",
+      "pickups_sha256": "2f67c2370465325fc93f7520e26b8eae49997acf922a1d4cb337a6373032705d",
+      "pixels_sha256": "76461d7bc55ac8e7451bb7defd042da7deedb3a3cfa8c5f9e15575351fe3cd8f"
     },
     {
       "id": "chapter-4-level-5",
@@ -379,9 +407,10 @@
         128
       ],
       "motif": "chapter-4",
-      "behavior": "star-bridge",
-      "course_sha256": "27a5921879707d848053eb4e6a262cd9adf2f3173d790b7b84ab1bb2a4837241",
-      "pixels_sha256": "85ea98467412cd915da3119f13a9a8d9ca1a045bb339ffdfc3a721d314221b9d"
+      "behavior": "jade-shift",
+      "course_sha256": "f078359e2e7ff9a35d29842f7e1c392ffb2ce5df8b335fcf8e1dc44c19bda4c5",
+      "pickups_sha256": "cec2b64fe72ea13ab705ac92179740b5a5d751ea284c36320e4d0ce64f9e6005",
+      "pixels_sha256": "903b0b671ab1c389c914e588cf736d780307772d2f7ce5cc80ecdaa0ac85af72"
     },
     {
       "id": "chapter-4-level-6",
@@ -391,10 +420,11 @@
         128,
         128
       ],
-      "motif": "chapter-4",
+      "motif": "hazard-3",
       "behavior": "star-bridge",
-      "course_sha256": "b821bd949c18cfdfaa9df9fac5718654f67d0dc267a66b3d17b4d696aa421a7b",
-      "pixels_sha256": "4e3e5347baa7a611f348c8c3be7417374bf2a85ae1fe82383938b20c1efad97b"
+      "course_sha256": "dd1af798cfdcbf595ae2e80f47a4b173f6b853a00bb00e95c4d818f9663e8a5f",
+      "pickups_sha256": "524c485f1555fb0e7dc10eb882ed169fe936b296b54749d5c299e8c8a4f712e8",
+      "pixels_sha256": "4157dacf702ff070a5d1e1afbcbef11e30745be178ec86c5c5ec54f783724820"
     },
     {
       "id": "chapter-4-level-7",
@@ -406,8 +436,9 @@
       ],
       "motif": "chapter-4",
       "behavior": "star-bridge",
-      "course_sha256": "0bb222662351cb52070d27136b1d9881e6561b2acd391c9f6b40d7ed4f9f4fec",
-      "pixels_sha256": "2289b95ecc31db7cdef65a5c3cdd09adf5901f4ba2813e31d14a39c162d78a04"
+      "course_sha256": "62f9c965d3e530b40b9cabbfa744516ce1e0054c82798afa36971e45290621a8",
+      "pickups_sha256": "0d152635c415789a64d1b93f3777eadef12ee2212da9619777e2a6d40afe714c",
+      "pixels_sha256": "4ad7069823cd1ae1bcf2da23e4380098a34d1f90270d36eba56adda3d89f07d0"
     },
     {
       "id": "chapter-4-level-8",
@@ -419,8 +450,9 @@
       ],
       "motif": "chapter-4",
       "behavior": "star-bridge",
-      "course_sha256": "ff572f10dd61d452c43a7ccad4d24d725d5a7388a04ce3a186a4515e41e89e19",
-      "pixels_sha256": "c65cc6001ff56c18daa371710f56a29e20c42a350730af1e9ffcbfff70c706c0"
+      "course_sha256": "93d7d7ec424c4f91879c43954c1b09e4cbda6b4af4a7217bd4c05c4b776cc003",
+      "pickups_sha256": "c401692cd9288733d9fc41f6cd0ec408c3791222ea99743475ef771e24ce28ea",
+      "pixels_sha256": "e146e44a3d263576244057838560483a469c3730f4821527b81c1cf660d9838d"
     },
     {
       "id": "chapter-5-level-1",
@@ -432,8 +464,9 @@
       ],
       "motif": "chapter-5",
       "behavior": "rabbit-guide",
-      "course_sha256": "b1118ff3dc1555c2c1619457b07eb73e7d592a3ce148ea52c30dac9376c36cd8",
-      "pixels_sha256": "b506d8c7080c4faf20b3ca99ea1c0542d03f18f0129482120e789a79650a85ba"
+      "course_sha256": "f31048001c3b0845526c61ff4adc8dd12a1ba9cec54d695cf77bef6ed9650310",
+      "pickups_sha256": "52a09f566fc0c0eb5f1d018fce5f087403ac82f4a284d497f4b183e57a2f1d95",
+      "pixels_sha256": "2e074fcccdbd221379490a7c45d1d217dac7d4b7fa33108a16415b830ff30b5f"
     },
     {
       "id": "chapter-5-level-2",
@@ -443,10 +476,11 @@
         128,
         128
       ],
-      "motif": "chapter-5",
+      "motif": "hazard-2",
       "behavior": "rabbit-guide",
-      "course_sha256": "1759db3f52ea9ec7e698ccb43dfe9551d6749a079c91d5dc7230410337fc7d8b",
-      "pixels_sha256": "4231a1aa252dd92186f06f63f8c8603309f2c8f9ac25e6c665b4a89cacfe972a"
+      "course_sha256": "ac385a2496ded9ecfdd64ce9ba00594cdbaf8f26f2e57ca805d986f0c431aae1",
+      "pickups_sha256": "aea98b868d42746d28ac970ec15a2fad5e37d87b274c6d7f46179814066d455f",
+      "pixels_sha256": "c21d85324893e85adb9ea50193cbcd2c5ad6339d7c3eccb67a85b45c6a7481e9"
     },
     {
       "id": "chapter-5-level-3",
@@ -456,10 +490,11 @@
         128,
         128
       ],
-      "motif": "chapter-5",
+      "motif": "hazard-5",
       "behavior": "rabbit-guide",
-      "course_sha256": "99ea3f5734d638084e227c6c31b12e4505799d70f18c608e43c01559263895fa",
-      "pixels_sha256": "359ebbf20b9f01f3c6cf081a133d19ca86cf108211a9e9ce92e63fa590b36150"
+      "course_sha256": "0c8382b0728839ade115246d1e862985a880a7b1794ddbd44026d75d0b956b3b",
+      "pickups_sha256": "9fef5e7a6f5e57686b20c2c6a37f6fd7b32f8ff878ab4b892989d6bf63ce89b0",
+      "pixels_sha256": "0430691ca61eaf91e72fad00252a0b9e9ef26be55aa1a677530e6fc63f05aea8"
     },
     {
       "id": "chapter-5-level-4",
@@ -471,8 +506,9 @@
       ],
       "motif": "chapter-5",
       "behavior": "rabbit-guide",
-      "course_sha256": "4a524458ff27b46f8aa4b49b28eb307fc5e3611b4d663e401431be19a7a1fb5c",
-      "pixels_sha256": "740f2a3d3f59bfe7b4109258f0f07295df7db121d0f133d70f8ce150298289b4"
+      "course_sha256": "2f27374ae8bb2fb0d47c8f1489643658b67b01c2be7cebcf6a045dcfdd40879b",
+      "pickups_sha256": "997bebbc528c163a1cd573da98011a85c67fac36a7958d421aea351c8e9b4485",
+      "pixels_sha256": "91ba3cbb6fec2b4ae64deffaa8ee56ba87c505bdbf09c21f015f6f4e587bb1b4"
     },
     {
       "id": "chapter-5-level-5",
@@ -484,8 +520,9 @@
       ],
       "motif": "chapter-5",
       "behavior": "rabbit-guide",
-      "course_sha256": "962d1693f4e32bb298b6d74a667a967d9c32ab5fdd705f6d5f6cb6f96936520f",
-      "pixels_sha256": "47fd207571913e76ae8def83f6ef5f90e4e28b0e4df90e9a9faf400545233f14"
+      "course_sha256": "182186f71b479d548e419c2a326d4f83b7c8c017cbfcd59e6feb1d2c76f18717",
+      "pickups_sha256": "e44d9da607c00721154ff74cd7154390a4b217ed697d815547845fed533a7c1f",
+      "pixels_sha256": "3bacaaa8a6f68fe1fe2a1670119d60cd30011606cc3a05369a412a27a3decd1c"
     },
     {
       "id": "chapter-5-level-6",
@@ -495,10 +532,11 @@
         128,
         128
       ],
-      "motif": "chapter-5",
+      "motif": "chapter-3",
       "behavior": "rabbit-guide",
-      "course_sha256": "050c2183168bdf5433565ae1796cc9518db17cb9be972c67f0c2f6ea9b408d9d",
-      "pixels_sha256": "36172c65114ac44d379e895b9f541298d22ee572fffa84399546c41168b1715f"
+      "course_sha256": "5fd1b9d7b43bff936769d208e685286b2554ae8c4a99e65053e21e6a1ca0644d",
+      "pickups_sha256": "4aa38944f45fcae603fe5acacc40af0f4040f6dc40534e44d17ef9f9111b905d",
+      "pixels_sha256": "74a53978de021df66fe14ea67b86d5b48176868e49d959a5804b79a6e5101c49"
     },
     {
       "id": "chapter-5-level-7",
@@ -510,8 +548,9 @@
       ],
       "motif": "chapter-5",
       "behavior": "rabbit-guide",
-      "course_sha256": "93406c4beeb3eb3432fc1c14ab1d25a9c48c2e9acc4c09acd040cda0969d4213",
-      "pixels_sha256": "bfb17c3d9629c53a8e73ae81a6c2f5b9962fe3eb3bffa16b94d8006f5a8c0cbf"
+      "course_sha256": "d69f02d3aa910181ec13b5ca421d0c5e4880b8e2afa13b3f93c6e711e96f8c49",
+      "pickups_sha256": "778f3240bdc179a7b59199a00c211d02c3fb5bd4fd393e98d7056475265fe42b",
+      "pixels_sha256": "b6d096513a9688f181cf44f305e323565cfe2bde2318b81c4fc1b8f8fed1fc2d"
     },
     {
       "id": "chapter-5-level-8",
@@ -523,8 +562,9 @@
       ],
       "motif": "chapter-5",
       "behavior": "rabbit-guide",
-      "course_sha256": "adf7a80518e2af6a9e893109236735c9985be238eee8c0df1e517e3dea7b089c",
-      "pixels_sha256": "51bb8430d3016ec552e47575b81efc64195a8da8b788135bf87af41670a4bde8"
+      "course_sha256": "1fb6936a2b2f0fad0fb986413b21d1bbdafe9fdeefbdeb2729d55ec39660fa18",
+      "pickups_sha256": "5aeb7879f073ee72be0ac9fade6dffe3c3269f80df79461b3ecd536ed2f3a29e",
+      "pixels_sha256": "af450aec94eb271ef9a6647fad538cb9109bcaec56b7ab8b69546508760494cf"
     },
     {
       "id": "chapter-6-level-1",
@@ -536,8 +576,9 @@
       ],
       "motif": "chapter-6",
       "behavior": "moon-gate",
-      "course_sha256": "8932a03957f6cf4648d1c9dbacd5e4bc0d17c0bb570c845a1578905a854abed7",
-      "pixels_sha256": "df7b902f8560a15fa49f78decf3775c9b0b1c4523a38fd195ecc27ac3c1f1d08"
+      "course_sha256": "b3edf62af7320c208685d9ae65fbe9493252c17553cb1baa90aeddd8829de742",
+      "pickups_sha256": "0d906105dc81b151b616f71b3e3d0045e183d38205c0cf26264b9b639363aef9",
+      "pixels_sha256": "85c632f55c43cbd8a782e9403018f24cebc4159a9b4e69dc7421af24667ce421"
     },
     {
       "id": "chapter-6-level-2",
@@ -549,8 +590,9 @@
       ],
       "motif": "chapter-6",
       "behavior": "moon-gate",
-      "course_sha256": "94c8643e7c34e4ba536e8c7bf8ee250161ca86b253e406761f8824d0d50589dd",
-      "pixels_sha256": "72ffe70cb11bafb14b87566070236a29b0aadcdf5a0eb4b16f2e12664f4e66ce"
+      "course_sha256": "423172343cdc5828daee1cd11ed9e9cf22606d35d6684c082573142e7921669d",
+      "pickups_sha256": "06d1ef82cb59190707a8db289e5c1fd5436db1b4e22ecfda5553f565a8304949",
+      "pixels_sha256": "1376ce15121ea83541aecf405f370eb844efc5ea1af5414343ff4f61d3260f71"
     },
     {
       "id": "chapter-6-level-3",
@@ -560,10 +602,11 @@
         128,
         128
       ],
-      "motif": "chapter-6",
+      "motif": "hazard-5",
       "behavior": "moon-gate",
-      "course_sha256": "dd1f0cb424c4afe286e38765d5cd2533c02f752b81b79c023250463908b2f635",
-      "pixels_sha256": "837e06805048cf23329f0e27989dc4ddebc9358281fe0da8c6a87c2d27af6fc9"
+      "course_sha256": "14337f753e85c4a768502ca8960fcc29b7e97c546561fe9a3c99a30920c9b13c",
+      "pickups_sha256": "89babf19334d29cb4335c907e77830d3ea1455a679d48e73555d1e2efcf06829",
+      "pixels_sha256": "9ca53523e9d5e19f2aa721b9ab7bbdef10609d8e5b0c7f97ee491fdb0c3a825a"
     },
     {
       "id": "chapter-6-level-4",
@@ -575,8 +618,9 @@
       ],
       "motif": "chapter-6",
       "behavior": "moon-gate",
-      "course_sha256": "7fdd2541d29308ef355ec72e69e44122e8e508f788aadf728f0e5c771a632e71",
-      "pixels_sha256": "e4ce67f06e42f6748b1bc48fbf70cfeb2b95485ec6d9c067d0a4a2ffe43983c8"
+      "course_sha256": "472cae7f36fa7e0c4d4f3241046005ae9970c291f4ae432708dec1fe59259b9c",
+      "pickups_sha256": "40c3ef62a3461be1e3ab6d522f7a17dd993abf3017ed2697506a479579ebdb36",
+      "pixels_sha256": "d51472ebab18f4d798e2d567f1368c292d424cee238e1ddd6544fd6b63130fcf"
     },
     {
       "id": "chapter-6-level-5",
@@ -588,8 +632,9 @@
       ],
       "motif": "chapter-6",
       "behavior": "moon-gate",
-      "course_sha256": "b579802d53a788823bfed0a70075daca6e87afae6c9afc55a78154c8aea4c1ee",
-      "pixels_sha256": "748fa1895df1e27e09567acbc96c0e28ec208c5bc13dbaac192415479688d90c"
+      "course_sha256": "dce851327d907ccaee2bccdc94fd10beb4fc5df0daa8b1284f7be086fc82357d",
+      "pickups_sha256": "ac403224b10e1fd7f41061180aab81926dac7b6354c69a9285530e07a95a6855",
+      "pixels_sha256": "7feb50978c21051eeffcebd10640f5af019e90cbd721938b3720f779bef61b0d"
     },
     {
       "id": "chapter-6-level-6",
@@ -599,10 +644,11 @@
         128,
         128
       ],
-      "motif": "chapter-6",
+      "motif": "hazard-5",
       "behavior": "moon-gate",
-      "course_sha256": "03981ebdfe6355f15a1d5b4f2ec3af958fe49dc64a331e8e71895f4780817551",
-      "pixels_sha256": "67f053013776d5d19b4d47f8791bea55af885e9350d3da9ed92582f8f9ca1de2"
+      "course_sha256": "65acd67b6f7a847d1a77e0c843ef39a2fdb02d94066bb051c37a170e27acb644",
+      "pickups_sha256": "8982201abf000a2a91fff0c69964226848141327ef8c8be839b8ef7edb356cae",
+      "pixels_sha256": "b9e1bb61a7831f5c5f7dee980d7d19b1962308dc29e1f6afbafdf93eed32d425"
     },
     {
       "id": "chapter-6-level-7",
@@ -614,8 +660,9 @@
       ],
       "motif": "chapter-6",
       "behavior": "moon-gate",
-      "course_sha256": "df587485e205853db72996b2dea8bd3daec8a3f00b3c1c0b273f8f08056c0589",
-      "pixels_sha256": "9704398022cc7b6f0c06aed9f77d76f47d7ecf3f793c924e290426edfc017524"
+      "course_sha256": "239fe296f49efbd9021c948714ad5ba29c4361fcb9755adcb2fa6de281c6c9ac",
+      "pickups_sha256": "df43add2859f271a80d2352ddb3f7aeb9eecbca3aa3f7de8e689342cf3b6988e",
+      "pixels_sha256": "938086232209722e7aef4022ec2d76cd025d4c90e49781645dbf04d6288810c2"
     },
     {
       "id": "chapter-6-level-8",
@@ -626,9 +673,10 @@
         128
       ],
       "motif": "chapter-6",
-      "behavior": "moon-gate",
-      "course_sha256": "8a7bac989f6e41f27818bac4d850e5584dbc3d2b06d6f43f2c139c649471565b",
-      "pixels_sha256": "6a81bba93c9d9ecf8914988387ad930425b213e2e95d1e68d19634effb47bc9d"
+      "behavior": "cloud-current",
+      "course_sha256": "a4f5eedc8c0d69d09bcd45491bad62536bfb53912fff475382a570af44d92458",
+      "pickups_sha256": "fe56dc18ac454fe18353c568629ad5160a932401e4ceb843c282195fa40e549a",
+      "pixels_sha256": "fddd73754d87ec724a84e2b93d7a20d108b771b3c204b0ed32d44993c41e52e2"
     }
   ]
 }

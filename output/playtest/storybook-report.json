@@ -1,0 +1,127 @@
+{
+  "screens": [
+    "startup-artwork-loading",
+    "home",
+    "chapter-map",
+    "level-route",
+    "briefing",
+    "chapter-1-playing",
+    "paused",
+    "chapter-1-complete",
+    "ad-unavailable",
+    "failed-result",
+    "map-320x568",
+    "map-390x844",
+    "map-768x1024"
+  ],
+  "levels": [
+    {
+      "index": 1,
+      "id": "chapter-1-level-1",
+      "state": "result",
+      "completed": true,
+      "distance": 3240,
+      "collected": 3,
+      "stars": 3
+    },
+    {
+      "index": 2,
+      "id": "chapter-1-level-2",
+      "state": "result",
+      "completed": true,
+      "distance": 4049.533333333268,
+      "collected": 3,
+      "stars": 3
+    },
+    {
+      "index": 3,
+      "id": "chapter-1-level-3",
+      "state": "result",
+      "completed": true,
+      "distance": 4701.566666666541,
+      "collected": 3,
+      "stars": 3
+    },
+    {
+      "index": 4,
+      "id": "chapter-1-level-4",
+      "state": "result",
+      "completed": true,
+      "distance": 5376.000000000126,
+      "collected": 4,
+      "stars": 3
+    },
+    {
+      "index": 5,
+      "id": "chapter-1-level-5",
+      "state": "result",
+      "completed": true,
+      "distance": 5489.63333333314,
+      "collected": 4,
+      "stars": 3
+    },
+    {
+      "index": 6,
+      "id": "chapter-1-level-6",
+      "state": "result",
+      "completed": true,
+      "distance": 6060.0000000001655,
+      "collected": 5,
+      "stars": 3
+    },
+    {
+      "index": 7,
+      "id": "chapter-1-level-7",
+      "state": "result",
+      "completed": true,
+      "distance": 6656.000000000122,
+      "collected": 5,
+      "stars": 3
+    },
+    {
+      "index": 8,
+      "id": "chapter-1-level-8",
+      "state": "result",
+      "completed": true,
+      "distance": 8208.000000000578,
+      "collected": 6,
+      "stars": 3
+    }
+  ],
+  "errors": [],
+  "requests_failed": [],
+  "startup_artwork_mean_difference": [
+    0.0002485207100591716,
+    0.00022485207100591715,
+    0.0001972386587771203
+  ],
+  "progress": {
+    "version": 2,
+    "totalStars": 24,
+    "moonlight": 33,
+    "unlockedLevel": 9,
+    "levelStars": {
+      "chapter-1-level-1": 3,
+      "chapter-1-level-2": 3,
+      "chapter-1-level-3": 3,
+      "chapter-1-level-4": 3,
+      "chapter-1-level-5": 3,
+      "chapter-1-level-6": 3,
+      "chapter-1-level-7": 3,
+      "chapter-1-level-8": 3
+    },
+    "levelBestProgress": {
+      "chapter-1-level-1": 100,
+      "chapter-1-level-2": 100,
+      "chapter-1-level-3": 100,
+      "chapter-1-level-4": 100,
+      "chapter-1-level-5": 100,
+      "chapter-1-level-6": 100,
+      "chapter-1-level-7": 100,
+      "chapter-1-level-8": 100
+    },
+    "unlockedSkins": [
+      "default"
+    ]
+  }
+}

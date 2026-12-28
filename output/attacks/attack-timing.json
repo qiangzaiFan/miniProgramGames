@@ -1,0 +1,59 @@
+[
+  {
+    "view": [
+      320,
+      568
+    ],
+    "dpr": 2,
+    "cpuThrottle": 1,
+    "errors": [],
+    "frames": 366,
+    "fps": 60.0,
+    "p95_ms": 16.8,
+    "peak": 16,
+    "completedLoops": 3,
+    "levelId": "chapter-1-level-7",
+    "attack": "split",
+    "hit": null,
+    "pool": 20,
+    "playing": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "cpuThrottle": 4,
+    "errors": [],
+    "frames": 366,
+    "fps": 60.0,
+    "p95_ms": 16.8,
+    "peak": 16,
+    "completedLoops": 3,
+    "levelId": "chapter-1-level-7",
+    "attack": "split",
+    "hit": null,
+    "pool": 20,
+    "playing": true
+  },
+  {
+    "view": [
+      768,
+      1024
+    ],
+    "dpr": 1,
+    "cpuThrottle": 1,
+    "errors": [],
+    "frames": 396,
+    "fps": 60.0,
+    "p95_ms": 16.8,
+    "peak": 16,
+    "completedLoops": 3,
+    "levelId": "chapter-1-level-7",
+    "attack": "split",
+    "hit": null,
+    "pool": 20,
+    "playing": true
+  }
+]

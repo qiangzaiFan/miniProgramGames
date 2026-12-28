@@ -1,17 +1,36 @@
-// Pass the single function below as automation_evaluate.fnSource.
-// Tests restore the previous local progress and sound preference afterward.
+// Run node tools/acceptance_wechat_flow.js and pass its output as automation_evaluate.fnSource.
+// Generate a standalone function from the same tap fixtures used by the browser checks.
+if (require.main === module) {
+  const taps = {};
+  for (const chapter of ['one', 'two', 'three', 'four', 'five', 'six']) {
+    const fixture = require('../tests/fixtures/chapter-' + chapter + '-replays.json');
+    for (const replay of fixture.replays) taps[replay.levelId] = replay.taps;
+  }
+  if (Object.keys(taps).length !== 48) throw Error('Run node tools/record_chapter_one.cjs --missing first.');
+  process.stdout.write(acceptanceWeChatFlow.toString().replace('REPLAY_FIXTURES', JSON.stringify(taps)));
+}
+
 function acceptanceWeChatFlow() {
-  var w = GameGlobal.__gameContextWindow, cc = w.cc, m = w.__acceptanceMoon;
-  if (!m || !m.artworkReady) return { ready: false };
-  var previous = JSON.parse(JSON.stringify(m.info.progress));
-  var raw = m.progressStore.storage.getItem(m.progressStore.key);
-  var enabled = m.enabled, muted = m.info.muted, best = m.info.best;
+  var w = GameGlobal.__gameContextWindow, cc = w.cc, m;
+  cc.director.getScene().walk(function (node) {
+    var controller = node.getComponent('MoonFlight');
+    if (controller) m = controller;
+  });
+  if (!m || !m.artworkReady || m.info.screen !== 'home') return { ready: false };
+  var replays = REPLAY_FIXTURES;
+  // Keep automated completions and events separate from player progress and analytics.
+  var oldStore = m.progressStore, oldMetrics = m.metrics, oldInfo = m.info, enabled = m.enabled;
+  var data = {}, storage = {
+    getItem: function (key) { return data[key] || null; },
+    setItem: function (key, value) { data[key] = value; }
+  };
   var report = { ready: true, levels: [], checks: [], bounds: [m.flight.ceiling, m.flight.floor] };
   try {
     m.enabled = false;
-    m.info.muted = true;
-    m.info.progress = { version: 2, totalStars: 0, moonlight: 0, unlockedLevel: 1, levelStars: {}, unlockedSkins: previous.unlockedSkins };
-    cc.sys.localStorage.removeItem(m.progressStore.key);
+    m.progressStore = new oldStore.constructor(storage);
+    m.metrics = new oldMetrics.constructor(storage);
+    m.metrics.launch();
+    m.info = Object.assign({}, oldInfo, { muted: true, progress: m.progressStore.load() });
     m.returnHome(); m.openMap();
     report.checks.push({ id: 1, passed: /^map$/.test(m.info.screen) });
     m.openLevels(2);
@@ -20,17 +39,18 @@ function acceptanceWeChatFlow() {
       m.openLevels(chapter);
       for (var index = 1; index <= 8; index++) {
         m.startSelectedLevel(index); m.beginSelectedLevel();
-        var f = m.flight, ticks = 0;
-        while (/^playing$/.test(f.state) && ticks++ < 20000) {
-          var next = f.pairs.find(function (p) { return p.x + Math.max(p.skyWidth, p.groundWidth) / 2 > 111; });
-          var item = f.collectibles.find(function (i) { return !i.collected && i.x > 91 && i.x < 301; });
-          var target = item ? item.y : next ? next.center : 356;
-          if (f.y > target + 14 && f.velocity > 0) f.flap();
+        var f = m.flight, ticks = 0, taps = replays[f.levelId], tapIndex = 0;
+        if (!taps) throw Error('Missing recorded input for ' + f.levelId);
+        for (var prep = 0; f.state === 'countdown' && prep < 360; prep++) f.tick();
+        while (f.state === 'playing' && ticks < 20000) {
+          if (taps[tapIndex] === ticks) { m.playerFlap(); tapIndex++; }
           f.tick();
+          ticks++;
         }
         m.refresh();
         report.levels.push({ chapter: chapter, index: index, id: f.levelId, completed: f.completed,
-          stars: m.info.resultStars, collected: f.collected, target: f.targetCollectibles, ticks: ticks });
+          stars: m.info.resultStars, collected: f.collected, target: f.targetCollectibles, ticks: ticks,
+          score: f.score, gates: m.currentLevel.course.length });
       }
       m.nextLevel();
       report.checks.push({ id: chapter + 2, passed: /^levels$/.test(m.info.screen) && m.info.selectedChapter === Math.min(6, chapter + 1) });
@@ -46,20 +66,23 @@ function acceptanceWeChatFlow() {
     for (var t = 0; t < 360; t++) m.flight.tick();
     m.flight.y = m.flight.floor;
     for (var k = 0; k < 120; k++) m.flight.tick();
-    report.checks.push({ id: 11, passed: /^reviveOffer$/.test(m.flight.state) });
+    report.checks.push({ id: 11, passed: m.flight.state === 'reviveOffer' && m.stage.node('Quick Retry').activeInHierarchy &&
+      m.stage.node('Revive Button').activeInHierarchy === m.info.adReady });
     m.giveUpAfterDeath();
     report.checks.push({ id: 12, passed: /^result$/.test(m.flight.state) });
     m.retryCurrent();
-    report.checks.push({ id: 13, passed: /^playing$/.test(m.flight.state) && m.flight.distance === 0 });
+    report.checks.push({ id: 13, passed: m.flight.state === 'countdown' && m.flight.preparing &&
+      m.flight.countdown === 1.8 && m.flight.distance === 0 });
     m.startEndless();
     report.checks.push({ id: 14, passed: /^endless$/.test(m.flight.mode) && !m.currentLevel });
   } finally {
-    if (raw === null) cc.sys.localStorage.removeItem(m.progressStore.key);
-    else cc.sys.localStorage.setItem(m.progressStore.key, raw);
-    m.info.progress = previous; m.info.muted = muted; m.info.best = best;
-    m.save(); m.returnHome(); m.enabled = enabled;
+    m.progressStore = oldStore; m.metrics = oldMetrics; m.info = oldInfo;
+    m.returnHome(); m.enabled = enabled;
     report.restored = true;
   }
-  report.passed = report.levels.length === 48 && report.levels.every(function (r) { return r.completed && r.stars === 3 && r.collected === r.target; }) && report.checks.every(function (r) { return r.passed; });
+  report.passed = report.progress.stars === 144 && report.progress.unlocked === 49 && report.levels.length === 48 &&
+    report.levels.every(function (r) { return r.id === 'chapter-' + r.chapter + '-level-' + r.index &&
+      r.completed && r.stars === 3 && r.target > 0 && r.collected === r.target && r.score === r.gates; }) &&
+      report.checks.every(function (r) { return r.passed; });
   return report;
 }

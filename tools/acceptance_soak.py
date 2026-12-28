@@ -1,11 +1,12 @@
-"""Two minutes of live Cocos rendering and physics; no forced wins or invincibility."""
+"""At least two minutes and five full courses of Cocos rendering and physics."""
 from functools import partial
 from http.server import ThreadingHTTPServer
 from threading import Thread
 import json
-from acceptance_browser import ROOT, OUT, CHROME, Quiet, BOOT, PILOT
+from acceptance_browser import ROOT, OUT, CHROME, Quiet, BOOT
 from playwright.sync_api import sync_playwright
 
+OUT.mkdir(parents=True,exist_ok=True)
 server=ThreadingHTTPServer(('127.0.0.1',8178),partial(Quiet,directory=str(ROOT/'build/web-mobile')))
 Thread(target=server.serve_forever,daemon=True).start()
 report={'duration_target_seconds':120,'errors':[],'samples':[]}
@@ -20,17 +21,33 @@ try:
         page.wait_for_function('!!cc.director.getScene()')
         page.evaluate(BOOT)
         page.wait_for_function('moon.artworkReady')
-        page.evaluate("""()=>{moon.info.muted=true;moon.music?.stop();moon.startLevel(catalog[0].levels[0]);
+        seconds=page.evaluate("""()=>{
+          moon.info.muted=true;moon.music?.stop();
+          const courses=catalog.map(c=>c.levels[0]);
+          // Cocos may advance multiple fixed steps during a frame. Queue each
+          // recorded click on its own step without changing the frame clock.
+          const tick=moon.flight.tick.bind(moon.flight);
+          moon.flight.tick=()=>{
+            const f=moon.flight;
+            if(f.state==='playing'&&replayTaps[f.levelId].has(Math.round(f.elapsed*120)))moon.playerFlap();
+            tick();
+          };
+          moon.startLevel(courses[0]);
           window.metrics={frames:0,last:performance.now(),started:performance.now(),slow50:0,max:0,completed:0,deaths:0,index:0};
           window.autopilot=()=>{const f=moon.flight,m=metrics,now=performance.now(),delta=now-m.last;
             m.last=now;m.frames++;if(delta>50)m.slow50++;m.max=Math.max(m.max,delta);
-            if(f.state==='playing'){%s}else if(f.state==='result'||f.state==='reviveOffer'){
-              if(f.completed)m.completed++;else m.deaths++;m.index++;
-              moon.startLevel(catalog[m.index%%6].levels[m.index%%8]);}
+            if(f.state==='result'||f.state==='reviveOffer'){
+              if(f.completed&&f.collected===f.targetCollectibles&&moon.info.resultStars===3)m.completed++;
+              else m.deaths++;
+              m.index++;
+              moon.startLevel(courses[m.index%courses.length]);}
           };cc.director.on(cc.Director.EVENT_BEFORE_UPDATE,autopilot);
-        }""" % PILOT)
-        for i in range(6):
-            page.wait_for_timeout(20000)
+          const fiveRuns=courses.slice(0,5).reduce((t,l)=>t+1.8+l.finishDistance/l.speed,0);
+          return Math.max(120,Math.ceil(fiveRuns)+10);
+        }""")
+        report['duration_target_seconds']=seconds
+        for i,t in enumerate(range(0,seconds,20)):
+            page.wait_for_timeout(min(20,seconds-t)*1000)
             sample=page.evaluate("""()=>({...metrics,elapsed:performance.now()-metrics.started,
               chapter:moon.currentLevel.chapter,state:moon.flight.state,distance:moon.flight.distance,
               nodes:moon.stage.nodes.size,pairViews:moon.stage.pairs.length})""")
